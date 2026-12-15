@@ -122,6 +122,7 @@ app = FastAPI(
         {"name": "classify", "description": "Description in, NAICS code or a hold out (costs TypeSafe credits)."},
         {"name": "naics", "description": "The official NAICS 2022 text: full-text search, or look up a code. "
                                          "No model call."},
+        {"name": "agents", "description": "Jev off's classical agents and their PEAS specs. No model call."},
         {"name": "service", "description": "Health and the eval descriptions. No model call."},
     ],
 )
@@ -325,6 +326,41 @@ class SingleOut(BaseModel):
     measure: str = Field(description="What the confidence is.")
 
 
+class AgentOut(BaseModel):
+    """The classical agent that decided (its PEAS spec: GET /v1/agents)."""
+
+    name: str = Field(description="panel, search, tree_walk, ...")
+    architecture: str = Field(description="AIMA's: simple-reflex, model-based-reflex, goal-based, utility, learning.")
+    model_config = ConfigDict(json_schema_extra={"examples": [{"name": "tree_walk", "architecture": "goal-based"}]})
+
+
+class AgentSpecOut(BaseModel):
+    """A classical agent's PEAS spec, as its backend/agents/classical/<name>/agent.yaml declares it."""
+
+    name: str = Field(description="The agent's name (its config directory).")
+    goal: str = Field(description="What the agent is for, in one sentence.")
+    architecture: str = Field(description="AIMA's agent architecture.")
+    algorithm: str = Field(description="How it decides.")
+    performance: dict[str, Any] = Field(description="Its own performance measure, and the eval it is measured on.")
+    environment: dict[str, Any] = Field(description="Its task environment: classification and data source.")
+    sensors: list[dict[str, Any]] = Field(description="What it perceives: name, type, and where from.")
+    actuators: list[dict[str, Any]] = Field(description="What it can do: propose, emit a code, hold, ...")
+    thresholds: list[str] = Field(description="The questions.py bars it uses (values: CALIBRATION.md).")
+    problem: dict[str, Any] | None = Field(default=None, description="Goal-based agents: the formal search problem.")
+    parts: dict[str, Any] | None = Field(default=None, description="The learning agent's four parts.")
+    model: None = Field(default=None, description="Always null: classical agents call no model.")
+    model_config = ConfigDict(json_schema_extra={"examples": [{
+        "name": "tree_walk", "goal": "Reach the industry (a leaf of the NAICS tree) by the most probable path.",
+        "architecture": "goal-based", "algorithm": "uniform-cost search (best-first on path cost; AIMA 3.4.2)",
+        "performance": {"metrics": ["the goal it reaches is the gold industry"], "eval": "evals/full_naics.json"},
+        "environment": {"type": "fully observable, deterministic, sequential, static, discrete"},
+        "sensors": [{"name": "read_description", "type": "text"}],
+        "actuators": [{"name": "propose"}, {"name": "hold", "type": "escalation"}],
+        "thresholds": ["CLASSICAL_TREE_ACT_PROBABILITY"],
+        "problem": {"states": "NAICS nodes", "goal_test": "the node is an industry (a leaf)"}, "parts": None,
+        "model": None}]})
+
+
 class DecisionOut(BaseModel):
     """Jev off's learned check: a logistic regression on features code computed (classical.decide), its weights
     learned on the evals. Code acts when all three experts agree, or when P(right) clears the bar; the fit checks
@@ -336,6 +372,9 @@ class DecisionOut(BaseModel):
     features: dict[str, float] = Field(description="The features the regression read (classical.DECISION_FEATURES).")
     vetoed: Literal["theme", "exclusion"] | None = Field(description="A fit check that would hold the candidate.")
     exclusion: ExclusionOut | None = Field(default=None, description="The candidate's closest Census exclusion.")
+    expected_utility: dict[str, float] | None = Field(default=None, description=(
+        "EU(act) and EU(hold) for the candidate, with U(right) = 1, U(hold) = 0, and U(wrong) derived from the bar "
+        "(-bar / (1 - bar)): acting when EU(act) >= EU(hold) is acting at P(right) >= the bar."))
 
 
 class ThemeOut(BaseModel):
@@ -407,6 +446,8 @@ class ClassicalOut(BaseModel):
                                          "enough specific words to reach it).")
     single: SingleOut | None = Field(default=None, description="classical_tree and classical_search: the one expert "
                                      "that decided, its confidence, and its bar.")
+    agent: AgentOut | None = Field(default=None, description="The classical agent that decided (null on a hold "
+                                   "before any agent was consulted).")
     readings: list[ReadingOut] = Field(default_factory=list, description="Words the Census text lacks, read as the "
                                        "Census words they abbreviate; every expert read them.")
 
@@ -1171,6 +1212,26 @@ CODE = PathParam(description="A NAICS 2022 code (2 to 6 digits, or a range secto
 
 
 @router.get(
+    "/agents", dependencies=_PROTECTED, response_model=list[AgentSpecOut], tags=["agents"],
+    summary="The classical agents (Jev off)", response_description="Each agent's PEAS spec, coordinator first.",
+    description=(
+        "Jev off is a set of classical agents (no model): the panel (utility-based coordinator), the search agent "
+        "(simple reflex), the index agent (model-based reflex), the tree-walk agent (goal-based: uniform-cost "
+        "search), the assist agent, and the offline learning agent. Each is declared by a PEAS config, "
+        "`backend/agents/classical/<name>/agent.yaml`; design and justification: docs/CLASSICAL_AGENTS_PEAS.md. "
+        "**No model call, no cost.**"
+    ),
+)
+def list_agents() -> list[dict[str, Any]]:
+    from jev_naics.agents.peas import list_classical_agents
+
+    return [{"name": s.name, "goal": s.goal, "architecture": s.architecture, "algorithm": s.algorithm,
+             "performance": s.performance, "environment": s.environment, "sensors": s.sensors,
+             "actuators": s.actuators, "thresholds": list(s.thresholds), "problem": s.problem, "parts": s.parts,
+             "model": None} for s in list_classical_agents()]
+
+
+@router.get(
     "/naics/search", dependencies=_PROTECTED, response_model=SearchOut,
     responses={**_AUTH_ERRORS, 422: _err("q is blank or too long, or limit is outside 1-50."),
                503: _err("The search database is not configured or not reachable, or service authentication "
@@ -1312,6 +1373,7 @@ def health(response: Response) -> dict:
 # function name, via generate_unique_id_function on both includes.
 _OPERATION_IDS = {
     "classify_endpoint": "classify",
+    "list_agents": "listAgents",
     "consensus_endpoint": "consensus",
     "triage_endpoint": "triage",
     "tree_first_endpoint": "treeFirst",

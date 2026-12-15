@@ -26,10 +26,15 @@ the agent's safety comes from its design, and a model is one way, not the only w
 
 ## Jev on or off, and Run all
 
-Both tabs have a **Jev on / Jev off** toggle; it offers only the runs of that kind. With Jev off on Classify there are
-three: the **expert vote** (three classical experts and the learned check), the **classical tree walk** (the
-uniform-cost search alone), and **search only**. Each sits beside its Jev counterpart: search + tree fallback, search
-+ Jev pick, and Jev's tree walk. **Run all** runs all six on one description and lists them side by side, with how
+Both tabs have a **Jev on / Jev off** toggle; it offers only the runs of that kind. With Jev off, every run is a
+classical agent with its own PEAS spec (`backend/agents/classical/`), labelled by its architecture: on Classify the
+**panel · utility** (it consults the search, index, and tree-walk agents, then acts when they agree or the expected
+utility of acting beats holding), the **tree-walk agent · goal-based** (uniform-cost search alone), and the **search
+agent · simple reflex**; on Live assist the **assist agent · model-based reflex**. Each sits beside its Jev
+counterpart: search + tree fallback, search + Jev pick, and Jev's tree walk. A **"The classical agents (PEAS)"**
+panel lists every agent's goal, architecture, algorithm, performance measure, sensors, and actuators (and the
+tree-walk agent's search problem), from `GET /v1/agents`; the strip's Decide box names the agent that decided and,
+for the panel, EU(act) against EU(hold). **Run all** runs all six on one description and lists them side by side, with how
 many agree and how many of those needed no model.
 
 Run all follows the toggle: with Jev off it runs only the three no-model runs, so Jev is never called. A hold shows

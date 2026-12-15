@@ -78,7 +78,7 @@ AGENTS = {"search": "simple-reflex", "index": "model-based-reflex", "tree_walk":
 def test_every_classical_agent_has_a_complete_peas_config(name, architecture) -> None:
     from jev_naics.agents.peas import load_classical_agent
 
-    spec = load_classical_agent(name)
+    spec = load_classical_agent(name, check_paths=True)  # in a source checkout, its eval file must exist
     assert (spec.name, spec.architecture, spec.decider) == (name, architecture, "classical")
     assert spec.performance["metrics"] and spec.environment["type"] and spec.sensors and spec.actuators
     assert spec.goal  # the agent's goal, in one sentence
@@ -114,13 +114,29 @@ def test_an_incomplete_or_wrong_config_is_refused(tmp_path, broken, error) -> No
     (tmp_path / "bad").mkdir()
     (tmp_path / "bad" / "agent.yaml").write_text(yaml.safe_dump(good), encoding="utf-8")
     with pytest.raises(AgentSpecError, match=error):
-        load_classical_agent("bad", root=tmp_path)
+        load_classical_agent("bad", root=tmp_path, check_paths=True)
+
+
+def test_a_served_image_loads_the_specs_without_the_experiments_they_name(tmp_path) -> None:
+    import shutil
+
+    from jev_naics.agents.peas import ROOT, list_classical_agents
+
+    shutil.copytree(ROOT, tmp_path / "classical")  # the specs alone, as the image ships them
+    names = [s.name for s in list_classical_agents(tmp_path / "classical")]
+    assert names == ["panel", "search", "index", "tree_walk", "assist", "learning"]
 
 
 # ---- the NAICS agents: each matches its PEAS config; the panel decides as before ---------------------------------
 
 def test_each_agent_declares_the_architecture_its_peas_config_names() -> None:
-    from jev_naics.agents.naics import AssistAgent, IndexAgent, Panel, SearchAgent, TreeWalkAgent
+    from jev_naics.agents.naics import (
+        AssistAgent,
+        IndexAgent,
+        Panel,
+        SearchAgent,
+        TreeWalkAgent,
+    )
     from jev_naics.agents.peas import load_classical_agent
 
     for agent in (SearchAgent(), IndexAgent(), TreeWalkAgent(), Panel(), AssistAgent()):
@@ -172,3 +188,39 @@ def test_the_response_names_the_agent_that_decided() -> None:
                                ("search", "search", "simple-reflex")):
         r = classify_classical(VET_TEXT, searcher=searcher(["541940", "812910", "621999"]), expert=expert)
         assert r.classical["agent"] == {"name": name, "architecture": arch}
+
+
+# ---- the API shows the agents: who decided, its expected utilities, and every agent's PEAS spec -----------------
+
+@pytest.fixture
+def api():
+    from fastapi.testclient import TestClient
+    from jev_naics.api.app import app, get_searcher
+    from test_classical import searcher
+
+    app.dependency_overrides[get_searcher] = lambda: searcher(["541940", "812910", "621999"])
+    yield TestClient(app)
+    app.dependency_overrides.clear()
+
+
+def test_a_classical_response_names_its_agent_and_the_panels_expected_utility(api) -> None:
+    from test_classical import VET_TEXT
+
+    body = api.post("/v1/classify", json={"description": VET_TEXT, "mode": "classical"}).json()
+    assert body["classical"]["agent"] == {"name": "panel", "architecture": "utility"}
+    eu = body["classical"]["decision"]["expected_utility"]
+    assert eu["hold"] == 0.0 and eu["u_wrong"] == -1.5 and "act" in eu
+    tree = api.post("/v1/classify", json={"description": VET_TEXT, "mode": "classical_tree"}).json()
+    assert tree["classical"]["agent"] == {"name": "tree_walk", "architecture": "goal-based"}
+
+
+def test_the_agents_endpoint_serves_every_agents_peas_spec(api) -> None:
+    from jev_naics.agents.peas import list_classical_agents
+
+    body = api.get("/v1/agents").json()
+    assert [a["name"] for a in body] == [s.name for s in list_classical_agents()]
+    tree = next(a for a in body if a["name"] == "tree_walk")
+    assert tree["architecture"] == "goal-based" and "uniform-cost search" in tree["algorithm"]
+    assert tree["goal"] and tree["performance"] and tree["environment"] and tree["sensors"] and tree["actuators"]
+    assert tree["problem"]["goal_test"].startswith("the node is an industry")
+    assert next(a for a in body if a["name"] == "panel")["model"] is None  # no model: classical

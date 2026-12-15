@@ -1,6 +1,179 @@
 {
  "components": {
   "schemas": {
+   "AgentOut": {
+    "description": "The classical agent that decided (its PEAS spec: GET /v1/agents).",
+    "examples": [
+     {
+      "architecture": "goal-based",
+      "name": "tree_walk"
+     }
+    ],
+    "properties": {
+     "architecture": {
+      "description": "AIMA's: simple-reflex, model-based-reflex, goal-based, utility, learning.",
+      "title": "Architecture",
+      "type": "string"
+     },
+     "name": {
+      "description": "panel, search, tree_walk, ...",
+      "title": "Name",
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "architecture"
+    ],
+    "title": "AgentOut",
+    "type": "object"
+   },
+   "AgentSpecOut": {
+    "description": "A classical agent's PEAS spec, as its backend/agents/classical/<name>/agent.yaml declares it.",
+    "examples": [
+     {
+      "actuators": [
+       {
+        "name": "propose"
+       },
+       {
+        "name": "hold",
+        "type": "escalation"
+       }
+      ],
+      "algorithm": "uniform-cost search (best-first on path cost; AIMA 3.4.2)",
+      "architecture": "goal-based",
+      "environment": {
+       "type": "fully observable, deterministic, sequential, static, discrete"
+      },
+      "goal": "Reach the industry (a leaf of the NAICS tree) by the most probable path.",
+      "name": "tree_walk",
+      "performance": {
+       "eval": "evals/full_naics.json",
+       "metrics": [
+        "the goal it reaches is the gold industry"
+       ]
+      },
+      "problem": {
+       "goal_test": "the node is an industry (a leaf)",
+       "states": "NAICS nodes"
+      },
+      "sensors": [
+       {
+        "name": "read_description",
+        "type": "text"
+       }
+      ],
+      "thresholds": [
+       "CLASSICAL_TREE_ACT_PROBABILITY"
+      ]
+     }
+    ],
+    "properties": {
+     "actuators": {
+      "description": "What it can do: propose, emit a code, hold, ...",
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Actuators",
+      "type": "array"
+     },
+     "algorithm": {
+      "description": "How it decides.",
+      "title": "Algorithm",
+      "type": "string"
+     },
+     "architecture": {
+      "description": "AIMA's agent architecture.",
+      "title": "Architecture",
+      "type": "string"
+     },
+     "environment": {
+      "additionalProperties": true,
+      "description": "Its task environment: classification and data source.",
+      "title": "Environment",
+      "type": "object"
+     },
+     "goal": {
+      "description": "What the agent is for, in one sentence.",
+      "title": "Goal",
+      "type": "string"
+     },
+     "model": {
+      "description": "Always null: classical agents call no model.",
+      "title": "Model",
+      "type": "null"
+     },
+     "name": {
+      "description": "The agent's name (its config directory).",
+      "title": "Name",
+      "type": "string"
+     },
+     "parts": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "The learning agent's four parts.",
+      "title": "Parts"
+     },
+     "performance": {
+      "additionalProperties": true,
+      "description": "Its own performance measure, and the eval it is measured on.",
+      "title": "Performance",
+      "type": "object"
+     },
+     "problem": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Goal-based agents: the formal search problem.",
+      "title": "Problem"
+     },
+     "sensors": {
+      "description": "What it perceives: name, type, and where from.",
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Sensors",
+      "type": "array"
+     },
+     "thresholds": {
+      "description": "The questions.py bars it uses (values: CALIBRATION.md).",
+      "items": {
+       "type": "string"
+      },
+      "title": "Thresholds",
+      "type": "array"
+     }
+    },
+    "required": [
+     "name",
+     "goal",
+     "architecture",
+     "algorithm",
+     "performance",
+     "environment",
+     "sensors",
+     "actuators",
+     "thresholds"
+    ],
+    "title": "AgentSpecOut",
+    "type": "object"
+   },
    "AskedOut": {
     "description": "One node asked at a level: its children were the options.",
     "properties": {
@@ -812,6 +985,17 @@
    "ClassicalOut": {
     "description": "Jev off: what each classical expert named, and the numbers behind the vote. No model ran.",
     "properties": {
+     "agent": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/AgentOut"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "The classical agent that decided (null on a hold before any agent was consulted)."
+     },
      "decision": {
       "anyOf": [
        {
@@ -1541,6 +1725,21 @@
        }
       ],
       "description": "The candidate's closest Census exclusion."
+     },
+     "expected_utility": {
+      "anyOf": [
+       {
+        "additionalProperties": {
+         "type": "number"
+        },
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "EU(act) and EU(hold) for the candidate, with U(right) = 1, U(hold) = 0, and U(wrong) derived from the bar (-bar / (1 - bar)): acting when EU(act) >= EU(hold) is acting at P(right) >= the bar.",
+      "title": "Expected Utility"
      },
      "features": {
       "additionalProperties": {
@@ -3302,6 +3501,38 @@
  },
  "openapi": "3.1.0",
  "paths": {
+  "/agents": {
+   "get": {
+    "deprecated": true,
+    "description": "Jev off is a set of classical agents (no model): the panel (utility-based coordinator), the search agent (simple reflex), the index agent (model-based reflex), the tree-walk agent (goal-based: uniform-cost search), the assist agent, and the offline learning agent. Each is declared by a PEAS config, `backend/agents/classical/<name>/agent.yaml`; design and justification: docs/CLASSICAL_AGENTS_PEAS.md. **No model call, no cost.**",
+    "operationId": "legacy_listAgents",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/AgentSpecOut"
+         },
+         "title": "Response Legacy Listagents",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Each agent's PEAS spec, coordinator first."
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "The classical agents (Jev off)",
+    "tags": [
+     "agents"
+    ]
+   }
+  },
   "/classify": {
    "post": {
     "deprecated": true,
@@ -3759,6 +3990,37 @@
     "summary": "Look up a NAICS code",
     "tags": [
      "naics"
+    ]
+   }
+  },
+  "/v1/agents": {
+   "get": {
+    "description": "Jev off is a set of classical agents (no model): the panel (utility-based coordinator), the search agent (simple reflex), the index agent (model-based reflex), the tree-walk agent (goal-based: uniform-cost search), the assist agent, and the offline learning agent. Each is declared by a PEAS config, `backend/agents/classical/<name>/agent.yaml`; design and justification: docs/CLASSICAL_AGENTS_PEAS.md. **No model call, no cost.**",
+    "operationId": "listAgents",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/AgentSpecOut"
+         },
+         "title": "Response Listagents",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Each agent's PEAS spec, coordinator first."
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "The classical agents (Jev off)",
+    "tags": [
+     "agents"
     ]
    }
   },
@@ -4846,6 +5108,10 @@
   {
    "description": "The official NAICS 2022 text: full-text search, or look up a code. No model call.",
    "name": "naics"
+  },
+  {
+   "description": "Jev off's classical agents and their PEAS specs. No model call.",
+   "name": "agents"
   },
   {
    "description": "Health and the eval descriptions. No model call.",

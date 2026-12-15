@@ -153,3 +153,19 @@ def test_a_single_expert_run_shows_that_expert_and_its_own_bar() -> None:
     f = flow(r, {"surface": "classify"})
     assert f["boxes"][2]["title"] == "Decide: the tree expert alone (no model)" and f["boxes"][2]["badge"] == "0 model calls"
     assert gates(f)[3] == ("The tree expert's path probability clears 0.25", "fail")
+
+
+def test_the_decide_box_names_the_agent_and_its_expected_utility() -> None:
+    c = {**classical("auto_act"), "agent": {"name": "panel", "architecture": "utility"},
+         "decision": {"candidate": "541940", "probability": 0.82, "bar": 0.6, "vetoed": None,
+                      "expected_utility": {"act": 0.55, "hold": 0.0, "u_wrong": -1.5}}}
+    r = {"mode": "classical", "gate": "auto_act", "code": "541940", "title": "V", "calls": 0, "hold_reason": None,
+         "finalists": [], "classical": c}
+    decide = flow(r, {"surface": "classify"})["boxes"][2]
+    assert decide["title"] == "Decide: the panel (utility, multi-agent; no model)"
+    assert "EU(act) 0.55 vs EU(hold) 0.00" in decide["lines"]
+    single = {**classical("low_probability"), "agent": {"name": "tree_walk", "architecture": "goal-based"},
+              "single": {"expert": "tree", "candidate": "541940", "confidence": 0.11, "bar": 0.25,
+                         "measure": "path probability"}}
+    r2 = {**r, "mode": "classical_tree", "gate": "hold", "hold_reason": "low_probability", "classical": single}
+    assert flow(r2, {"surface": "classify"})["boxes"][2]["title"] == "Decide: the tree-walk agent alone (goal-based; no model)"

@@ -1,3 +1,5 @@
+import { agentTitle } from "./agents.js";
+
 // "How the agent decided": the PEAS loop as five boxes, filled only from the API's response (nothing is
 // invented). Environment -> Sensors -> Decide -> Gates -> Actuator. Decide is the one slot that changes between
 // Jev and Jev off; the rest is the same agent code either way. agentFlow is pure, so node can test it; the
@@ -88,15 +90,20 @@ export function agentFlow(r, ctx = {}) {
       ...(r.mode === "hybrid" ? ["NAICS tree, if search is unsure"] : [])];
   }
 
+  const agentName = c && c.agent ? agentTitle(c.agent.name).toLowerCase() : null;
+  const eu = c && c.decision && c.decision.expected_utility;
   const decide = c && c.single ? {
-    title: `Decide: the ${c.single.expert} expert alone (no model)`,
+    title: c.agent ? `Decide: the ${agentName} alone (${c.agent.architecture}; no model)`
+      : `Decide: the ${c.single.expert} expert alone (no model)`,
     lines: [`${c.single.expert} → ${c.single.candidate || "none"}`,
       `${c.single.measure} ${c.single.confidence.toFixed(2)} (bar ${c.single.bar})`],
     badge: "0 model calls",
   } : c ? {
-    title: "Decide: three classical experts vote (no model)",
+    title: c.agent ? `Decide: the ${agentName} (${c.agent.architecture}, multi-agent; no model)`
+      : "Decide: three classical experts vote (no model)",
     lines: [...EXPERTS.map((e) => `${e} → ${c.votes?.[e] || "abstained"}`),
-      ...(c.decision ? [`learned P(right) ${c.decision.probability.toFixed(2)} for ${c.decision.candidate}`] : [])],
+      ...(c.decision ? [`learned P(right) ${c.decision.probability.toFixed(2)} for ${c.decision.candidate}`] : []),
+      ...(eu ? [`EU(act) ${eu.act.toFixed(2)} vs EU(hold) ${eu.hold.toFixed(2)}`] : [])],
     badge: "0 model calls",
   } : {
     title: assist ? "Jev answers the checks and picks from closed lists" : "Jev picks from the closed list code built",

@@ -1,5 +1,6 @@
 import { initAssist } from "./assist.js";
 import { agentFlow, renderFlow, renderTreeSearch } from "./flow.js";
+import { agentCard } from "./agents.js";
 import { finalistsHeading } from "./labels.js";
 import { isClassical, jevBadge, resultText, runSummary, runsFor, versusAnswer } from "./runs.js";
 
@@ -305,6 +306,8 @@ $("jevSeg").addEventListener("click", (event) => {
   for (const b of $("jevSeg").querySelectorAll("button")) b.setAttribute("aria-checked", String(b === button));
   const runs = [...$("modeSeg").querySelectorAll("button")];
   for (const b of runs) b.hidden = b.dataset.jev !== jev;
+  $("agents-card").hidden = jev !== "off";
+  if (jev === "off") loadAgents();
   const current = runs.find((b) => b.dataset.mode === mode);
   if (current.hidden) selectMode(runs.find((b) => !b.hidden));
 });
@@ -369,6 +372,25 @@ async function runAll() {
 }
 
 $("runAll").addEventListener("click", runAll);
+
+// The classical agents panel: each agent's PEAS spec (GET /v1/agents), loaded once, when Jev off is first chosen.
+let agentsLoaded = false;
+function loadAgents() {
+  if (agentsLoaded) return;
+  agentsLoaded = true;
+  api("GET", "/agents").then((specs) => {
+    $("agents").replaceChildren(...specs.map((spec) => {
+      const card = agentCard(spec);
+      const box = el("div", "agent");
+      const head = el("p", "agent-title", card.title + " ");
+      head.append(el("span", "agent-arch", card.badge));
+      const dl = el("dl");
+      for (const [k, v] of card.rows) dl.append(el("dt", "", k), el("dd", "", v));
+      box.append(head, dl);
+      return box;
+    }));
+  }).catch((error) => { agentsLoaded = false; $("agents").replaceChildren(el("p", "muted small", error.message)); });
+}
 $("runs").addEventListener("click", (event) => {
   const tr = event.target.closest("tr");
   const x = tr && runResults[Number(tr.dataset.index)];

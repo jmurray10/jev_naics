@@ -241,3 +241,13 @@ table.runs td.vs.right, table.runs td.vs.correct-hold { color: var(--ok); }
 table.runs td.vs.wrong { color: var(--bad); }
 table.runs td.vs.held-pick-right { color: var(--warn); }
 table.runs td.vs.held-pick-wrong, table.runs td.vs.held { color: var(--muted); }
+
+/* The classical agents panel (Jev off): one card per agent's PEAS spec. */
+.agents-card summary { cursor: pointer; }
+.agents { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-top: 12px; }
+.agent { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px 12px; font-size: 12.5px; }
+.agent-title { font-weight: 600; font-size: 13.5px; margin-bottom: 6px; }
+.agent-arch { font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: var(--ok-soft); color: var(--ok); margin-left: 4px; }
+.agent dl { display: grid; grid-template-columns: 92px 1fr; gap: 3px 8px; margin: 0; }
+.agent dt { color: var(--muted); }
+.agent dd { margin: 0; overflow-wrap: anywhere; }

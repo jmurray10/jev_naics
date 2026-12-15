@@ -118,6 +118,12 @@ most probable children and their edge probabilities, the child it took, the path
 number of nodes expanded out of the whole tree. The page draws it like Jev's tree walk. Every number is the
 search's own.
 
+**The agents, on the page and the API.** Each Jev-off response names the agent that decided (`classical.agent`:
+name and architecture) and the panel's expected utilities; `GET /v1/agents` serves every classical agent's PEAS spec
+from `backend/agents/classical/` (the API image copies those files; the loader checks their eval paths in source
+checkouts only, since the image does not ship the experiments). The page labels each Jev-off run as its agent and
+shows the specs in a panel. Design: docs/CLASSICAL_AGENTS_PEAS.md.
+
 **Single-expert runs and Run all.** `classical_tree` and `classical_search` run one classical expert alone, each
 acting only when its own confidence (the tree's path probability, search's score margin) clears a measured bar
 (CALIBRATION.md, "Single-expert runs and Run all"); the page's Jev on / off toggle and Run all set them beside their

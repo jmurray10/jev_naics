@@ -65,6 +65,11 @@
   framework; the search agent, simple reflex; the index agent, model-based reflex; the tree-walk agent, goal-based,
   uniform-cost search over `NaicsTreeProblem`; the panel, utility-based multi-agent coordinator; the assist agent) and
   a PEAS config per agent in `backend/agents/classical/`. Every decision identical to before on 8,108 descriptions.
+- **The agents on the page and the API (phase 4 of docs/CLASSICAL_AGENTS_PEAS.md):** Jev-off runs are labelled as
+  their agents (panel · utility, tree-walk agent · goal-based, search agent · simple reflex; assist agent ·
+  model-based reflex); a "The classical agents (PEAS)" panel from the new `GET /v1/agents`; each response's
+  `classical.agent` and the panel's `expected_utility`; the strip names the deciding agent. The API image now copies
+  `backend/agents/`.
 - **Docs and pictures:** docs/HOW_THE_AGENT_NAVIGATES.md (the strip, the tree-search view, the Jev off pipeline,
   the HVAC example, the algorithms and their sources); diagrams 07-jev-off-method and 08-how-agents-navigate;
   screenshots in docs/media/jev-off-*.png.

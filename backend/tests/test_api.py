@@ -20,7 +20,7 @@ def test_swagger_is_complete_searchable_and_in_order() -> None:
     spec = app.openapi()
     assert openapi_problems(spec) == []
     assert app.swagger_ui_parameters == SWAGGER_UI
-    assert [t["name"] for t in spec["tags"]] == ["classify", "naics", "service"]
+    assert [t["name"] for t in spec["tags"]] == ["classify", "naics", "agents", "service"]
 
 
 def test_full_classification_returns_the_code_path_and_how_it_got_there(client) -> None:

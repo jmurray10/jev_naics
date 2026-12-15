@@ -7,9 +7,9 @@ export const RUNS = [
   { mode: "hybrid", label: "Search + tree fallback", jev: true },
   { mode: "search", label: "Search + Jev pick", jev: true },
   { mode: "full", label: "Tree walk (Jev)", jev: true },
-  { mode: "classical", label: "Expert vote", jev: false },
-  { mode: "classical_tree", label: "Tree walk (classical)", jev: false },
-  { mode: "classical_search", label: "Search only (classical)", jev: false },
+  { mode: "classical", label: "Panel · utility", jev: false },
+  { mode: "classical_tree", label: "Tree-walk agent · goal-based", jev: false },
+  { mode: "classical_search", label: "Search agent · simple reflex", jev: false },
 ];
 
 export const isClassical = (mode) => String(mode || "").startsWith("classical");

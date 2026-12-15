@@ -7,6 +7,8 @@ COPY backend/pyproject.toml backend/README.md ./
 COPY backend/src ./src
 COPY backend/evals ./evals
 COPY backend/transcripts ./transcripts
+# The classical agents' PEAS specs (GET /v1/agents); specs only, no data.
+COPY backend/agents ./agents
 RUN pip install --no-cache-dir -e ".[api]"
 # Run unprivileged (JEV-56). The code stays root-owned and read-only to this user; nothing is
 # written at run time (JEV_DECIDER=record is a developer step, never run in the image).

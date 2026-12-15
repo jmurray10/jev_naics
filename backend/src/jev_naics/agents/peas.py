@@ -38,9 +38,13 @@ class AgentSpec:
     thresholds: tuple[str, ...]
     algorithm: str
     path: Path
+    problem: dict[str, Any] | None = None  # goal-based agents: the formal search problem (AIMA 3.1)
+    parts: dict[str, Any] | None = None  # the learning agent: its four parts (AIMA 2.4.6)
 
 
-def load_classical_agent(name: str, root: Path = ROOT) -> AgentSpec:
+def load_classical_agent(name: str, root: Path = ROOT, check_paths: bool = False) -> AgentSpec:
+    """Load and validate one agent's config. `check_paths` also requires its eval file to exist: on in the tests and
+    any source checkout; off when serving, since an image ships the specs but not the experiments they name."""
     path = root / name / "agent.yaml"
     raw = yaml.safe_load(path.read_text(encoding="utf-8"))
     agent = (raw or {}).get("agent") or {}
@@ -60,9 +64,20 @@ def load_classical_agent(name: str, root: Path = ROOT) -> AgentSpec:
     if not agent["performance"].get("metrics"):
         raise AgentSpecError(f"{path}: performance.metrics is required")
     evaluation = agent["performance"].get("eval")
-    if evaluation and not (path.parent / evaluation).resolve().exists():
+    if check_paths and evaluation and not (path.parent / evaluation).resolve().exists():
         raise AgentSpecError(f"{path}: performance.eval {evaluation!r} does not exist")
     return AgentSpec(name=agent["name"], goal=agent["goal"], architecture=agent["architecture"],
                      performance=agent["performance"], environment=agent["environment"], sensors=agent["sensors"],
                      actuators=agent["actuators"], decider=judgment["decider"], thresholds=thresholds,
-                     algorithm=judgment.get("algorithm", ""), path=path)
+                     algorithm=judgment.get("algorithm", ""), path=path, problem=agent.get("problem"),
+                     parts=agent.get("parts"))
+
+
+ORDER = ("panel", "search", "index", "tree_walk", "assist", "learning")
+
+
+def list_classical_agents(root: Path = ROOT) -> list[AgentSpec]:
+    """Every classical agent's spec, the coordinator first, then the agents it consults, then the rest."""
+    names = sorted((d.name for d in root.iterdir() if (d / "agent.yaml").is_file()),
+                   key=lambda n: (ORDER.index(n) if n in ORDER else len(ORDER), n))
+    return [load_classical_agent(n, root) for n in names]

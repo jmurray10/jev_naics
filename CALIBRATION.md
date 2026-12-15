@@ -683,11 +683,11 @@ vote's candidate, or Jev's most probable finalist) was the gold code: the page n
 | Search + tree fallback | on | 32 | 0 | 0 | 0 | 1 | 33 |
 | Search + Jev pick | on | 32 | 0 | 0 | 0 | 1 | 33 |
 | Tree walk (Jev) | on | 29 | 0 | 1 | 2 | 1 | 175 |
-| Expert vote | off | 16 | 0 | 6 | 10 | 1 | 0 |
-| Tree walk (classical) | off | 0 | 0 | 22 | 10 | 1 | 0 |
-| Search only (classical) | off | 1 | 0 | 20 | 11 | 1 | 0 |
+| Panel (the expert vote) | off | 16 | 0 | 6 | 10 | 1 | 0 |
+| Tree-walk agent, alone | off | 0 | 0 | 22 | 10 | 1 | 0 |
+| Search agent, alone | off | 1 | 0 | 20 | 11 | 1 | 0 |
 
-Search + Jev pick and search only read the same 10 candidates from the same code; only the decision differs. Search's
+Search + Jev pick and the search agent alone read the same 10 candidates from the same code; only the decision differs. Search's
 top pick was already right 21 times, but its own confidence (the score margin), like the tree's path probability,
 does not separate right picks from wrong ones, so the only bar that keeps dev clean holds nearly everything. Jev's
 contribution is the calibrated judgment between candidates that are already in the closed list. The classical route

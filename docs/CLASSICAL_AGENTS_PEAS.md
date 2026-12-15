@@ -1,7 +1,8 @@
 # Classical agents for NAICS, specified first (PEAS, then architecture)
 
-**Status: spec for review (design, justification, and phased plan).** Phase 0 (the spike) and phase 1 (the
-structure, proved identical) are done on a local branch; phases 2 to 4 wait for review. See section 8. It follows the checklist in the AI agents notes
+**Status: spec for review (design, justification, and phased plan).** Done on a local branch: phase 0 (the spike),
+phase 1 (the structure, proved identical), and phase 4 (the agents on the page and the API). Phases 2 and 3 wait for
+review. See section 8. It follows the checklist in the AI agents notes
 (concept 02) and *Artificial Intelligence: A Modern Approach* (Russell and Norvig), the pre-LLM source those notes build on:
 
 1. write the PEAS spec; 2. classify the environment; 3. decide what is an agent (concept 07: only something with its
@@ -117,7 +118,7 @@ loader validates these files (`decider: classical`); the Jev loader copied from 
 
 ## 5. What changes and what does not
 
-- **No behaviour change from the restructure.** The panel is today's expert vote and learned check; the three
+- **No behaviour change from the restructure.** The panel is the expert vote and learned check as they were; the three
   agents are today's experts; the assist agent is today's Live assist with Jev off. A regression check must show
   identical results on the dev sets and the tune split. A spike already shows the goal-based formulation (a generic
   AIMA problem and uniform-cost search) gives the same industry, path probability, and node count as today's tree
@@ -203,6 +204,19 @@ tree-search view (51 to 52, 47 to 48): two frontier paths had exactly equal cost
 by insertion order where the old code broke them by node name; both reach the same industry. The API's schema is
 unchanged; the regression harness passes. The response's `classical` block adds the deciding agent's name and
 architecture, and the panel's decision adds its expected utilities.
+
+**Phase 4 plan (2026-12-15), done before phases 2 and 3 because it does not depend on the design choice.** Spike:
+the API image copies only `backend/src`, `evals`, and `transcripts`, so the PEAS configs were not in it, and two
+configs name `experiments/classical/regress.py` (never shipped) as their eval. Steps: the loader checks eval paths in
+tests and source checkouts only, and lists every agent; the image copies `backend/agents/`; the API adds
+`classical.agent`, the decision's `expected_utility`, and `GET /v1/agents` (each agent's PEAS spec); the page labels
+the Jev-off runs as agents with their architecture, names the deciding agent and its expected utilities in the
+strip, and shows a "The classical agents" panel built from `/v1/agents`.
+
+**Phase 4 result (2026-12-15).** `GET /v1/agents` serves the six specs (coordinator first); each Jev-off response
+carries `classical.agent` and the panel's `expected_utility`; the API image copies `backend/agents/`. The page labels
+the runs as agents with their architecture, names the deciding agent and EU(act) against EU(hold) in the strip, and
+shows a "The classical agents (PEAS)" panel under Jev off. No decision changed.
 
 **Sealed data, honestly:** every ExioNAICS split has been read at least once in aggregate. Phase 2 will split the
 validation rows (never read row by row) into a choosing half and a held-back half, and say so; the gold-labelled refine
