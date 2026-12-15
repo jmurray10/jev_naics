@@ -1,7 +1,8 @@
 # Classical agents for NAICS, specified first (PEAS, then architecture)
 
 **Status: revision 2, approved 2026-12-15 with the section 10 recommendations; phases 1 (retrieval) and 2
-(ranking) built and measured in shadow, and the design amended by them (section 8, "Phase 1 result", "Phase 2
+(ranking) built and measured in shadow; phase 3 built the flow as a comparison run (`classical_flow`), with the panel
+still deciding, because the coder codes 2 of dev's must-hold cases (section 8, "Phase 3"); and the design amended by them (section 8, "Phase 1 result", "Phase 2
 result"): the flat vector retriever replaces the tree's beam, the classifier moves from retrieval to the ranker, and
 two ranker features (coverage, activity fit) were measured and dropped.** Revision 1 (the three experts and a voting
 panel) is built, measured, and still what `mode="classical"` runs; section 2 shows, stage by stage on every labelled case, why it falls short of the
@@ -236,6 +237,53 @@ sector (303 of 531 tune misses with the gold in the list), and Census-derived wo
 sector model trained on company text names the right sector far more often (55% against 37%) but moves the pick by
 only 0.6 points. The ranker's real contribution to the next phase is a P(right) far better than the order alone
 (log-loss 0.0742 against 0.0801), which is what the coder decides on.
+
+### Phase 3, first result (2026-12-15): the coder alone does not keep the must-hold cases held
+
+Built: the orchestrator (`jev_naics/agents/pipeline.py`, run from `backend/agents/classical/pipeline.yaml`: reader,
+the three retrievers in parallel, fusion, the ranker, the coder, each checked before the next node takes its
+output), the coder (`jev_naics/agents/coder.py`), and an agent config per node. Measured (CALIBRATION.md, "Revision
+2, phase 3"):
+
+- The ranker's P is well calibrated on validation (expected calibration error 0.0125) but to *matching a noisy
+  label on a company profile*: it never passes about 0.65, and on the clean dev text it under-states (P 0.3 to 0.4 is
+  right 78% of the time). A utility bar needs P(correct), which no large labelled set provides.
+- So the coder has its own confidence model (a reject option): a logistic regression over the top pick's evidence,
+  how specific the text is, and how ambiguous the list is, trained on tune and the dev sets (gold weighted up).
+- At bar 0.5 it beats the panel on real text (validation: 566 coded, 311 label matches, 55%, against the panel's 438
+  and 212, 48%) and on dev's codes (36 right, 0 wrong, against 33 and 0), **but codes 2 of dev's 20 must-hold cases**
+  ("We help businesses. Call us for more information." as temporary help; a confusable marketing pair). The bar that
+  holds them (0.775) leaves 14 right on dev. Two deciders as nodes (panel or coder, hold on conflict) reproduce the
+  panel.
+
+Decision (review, 2026-12-15): the panel stays Jev off's decider; the flow ships as a comparison run
+(`classical_flow`); and a codability agent is added to the flow (below). The coder replaces the panel only when the
+flow keeps every dev case right or held, and beats the panel on validation and on a blind set.
+
+### The codability agent (phase 3b, designed 2026-12-15)
+
+| | |
+|---|---|
+| **Goal** | decide whether the description can support a code at all: it states an activity specific enough, one activity, not a pair the text cannot separate |
+| **Performance** | correct holds (must-hold cases held) without holding codable ones; measured on the dev sets and refine_shortmodern (trained on, cross-fitted) and refine_v2 (blind for revision 2, run once) |
+| **Environment** | the description, the reader's output, and the ranker's list (same classification as the flow) |
+| **Actuators** | pass to the coder, or hold (code-owned, reason `too_vague` with what was missing) |
+| **Sensors** | specificity (specific words, rarest IDF, IDF mass, the share of words the Census text lacks, the share of tokens that are numbers or money); whether a theme was found and its size; dispersion (entropy of the ranker's P, sectors among its five best); confusability (the top two in one industry group, and their P ratio) |
+| **Architecture** | model-based reflex, its model learned: a logistic regression for P(codable) |
+
+Why a separate agent (concept 07): it has its own performance measure (correct holds), different from the coder's
+(right codes at the bar) and the ranker's (pick accuracy); "can this text be coded" is a property of the text, not of
+any one candidate. Data: must-hold cases are few (dev 20, refine_shortmodern 12), so the model is small (about ten
+features, L2) and its bar is chosen on cross-fitted predictions, then checked once on refine_v2 (15 must-hold of 119),
+which neither the coder nor the codability agent has seen. Flow: reader, retrieve, fusion, ranker, **codability**,
+coder.
+
+**Result (2026-12-15): not adopted.** Only 11 must-hold cases reach it (the vagueness gate stops the rest, all 12 of
+refine_shortmodern's included); no bar kept the gold sets clean, and it held 9 of 4,998 validation rows. It is not in
+the flow; refine_v2 stays unread. The classical remedy for too few examples is the learning agent's problem generator:
+the held descriptions nearest the coder's bar, labelled by a person (codable, and which code, or not), then refit. The
+coder replaces the panel when the flow keeps every dev case right or held and beats the panel on validation and a
+blind set. Numbers: CALIBRATION.md, "Revision 2, phase 3".
 
 ## 9. What changes for the user of the page
 

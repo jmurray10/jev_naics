@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- **Jev off, revision 2, phase 3: the flow, as a comparison run.** `mode: "classical_flow"` (and
+  `method="classical_flow"`) runs revision 2 as nodes from `backend/agents/classical/pipeline.yaml`: the reader, three
+  retrievers in parallel, fusion, the ranker, and the coder (`jev_naics/agents/pipeline.py`, `agents/coder.py`), each
+  node's output checked before the next takes it, failing closed. The response's `classical.flow` carries the trace,
+  each retriever's top five, and the ranked candidates with their largest feature contributions. Five new PEAS
+  configs. The coder acts on a learned confidence (`CODER_WEIGHTS`, `CODER_ACT_PROBABILITY`). Revision 1's panel stays
+  Jev off's decider: the coder beats it on validation (311 label matches against 212) but codes 2 of dev's 20
+  must-hold cases. A codability agent was measured and not adopted (CALIBRATION.md, "Revision 2, phase 3").
 - **Jev off, revision 2, phase 2 (shadow): the ranker.** `jev_naics/agents/ranker.py` orders the closed list by a
   logistic regression over 16 code-computed features per candidate (`RANKER_WEIGHTS`, fitted on ExioNAICS tune).
   Pick accuracy on validation 0.253, against revision 1's panel 0.220, the flat classifier 0.194, and the fused

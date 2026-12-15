@@ -515,9 +515,13 @@ def tree_text(text: str) -> str:
 
 def classify_classical(description: str, *, searcher: Searcher, data: SearchData | None = None,
                        tree: NaicsTree | None = None, k: int = SEARCH_K, expert: str | None = None) -> FullResult:
-    """Jev off. With `expert` ("tree" or "search") one expert alone decides instead of the vote: its pick, judged by
-    its own confidence against a measured bar (the tree's path probability, search's score margin), through the
-    same vagueness, theme, and exclusion checks. No model either way."""
+    """Jev off. By default (or `expert="panel"`) revision 1's panel decides: the three experts' vote. "flow" is revision
+    2's flow (retrieve, rank, code; classify_flow), a comparison run until it holds the dev sets' must-hold cases
+    (docs/CLASSICAL_AGENTS_PEAS.md, phase 3). "tree" or "search" is one expert alone, its pick judged by its own
+    confidence against a measured bar (the tree's path probability, search's score margin), through the same
+    vagueness, theme, and exclusion checks. No model in any of them."""
+    if expert == "flow":
+        return classify_flow(description, searcher=searcher, data=data, tree=tree, k=k)
     data, tree = data or load_search_data(), tree or load_tree()
     started = time.perf_counter()
     rows: list[dict[str, Any]] = []
@@ -590,7 +594,7 @@ def classify_classical(description: str, *, searcher: Searcher, data: SearchData
     if len(words) < CLASSICAL_MIN_SPECIFIC_WORDS:
         return hold("too_vague", f"Only {len(words)} specific word{'' if len(words) == 1 else 's'} "
                     f"({', '.join(words) or 'none'}); at least {CLASSICAL_MIN_SPECIFIC_WORDS} are needed.")
-    agent = AGENTS[expert]() if expert else panel
+    agent = AGENTS[expert]() if expert in AGENTS else panel
     detail["agent"] = {"name": agent.name, "architecture": agent.architecture}
     action = agent.program(percept)
     # The actuators: emit a code from the closed list, or hold (code-owned).
@@ -600,6 +604,75 @@ def classify_classical(description: str, *, searcher: Searcher, data: SearchData
         result.probability = action.probability
         return result
     return hold(action.reason, action.why)
+
+
+# ---- revision 2: the flow (agents/pipeline.py) ------------------------------------------------------------------
+
+FLOW_SHOWN = 10  # how many ranked candidates the response lists (display only; not a threshold)
+
+
+def classify_flow(description: str, *, searcher: Searcher, data: SearchData | None = None,
+                  tree: NaicsTree | None = None, k: int = SEARCH_K) -> FullResult:
+    """Jev off, revision 2: the reader, three retrievers in parallel, fusion, the ranker, and the coder, run as nodes by
+    the orchestrator (pipeline.yaml). Holds, all code-owned: service_error (search failed, or a node's output failed
+    its check), no_match (no retriever found an industry), too_vague (as revision 1), low_probability (the coder's
+    P(right) for the best candidate is under its bar; the response names the candidate and a shortlist)."""
+    from jev_naics.agents import pipeline as F
+    from jev_naics.agents.ranker import explain
+
+    data, tree = data or load_search_data(), tree or load_tree()
+    started = time.perf_counter()
+    detail: dict[str, Any] = {"votes": {}, "specific_words": [], "tree_path": [], "tree_probability": None,
+                              "exclusion": None, "outcome": None, "min_specific_words": CLASSICAL_MIN_SPECIFIC_WORDS,
+                              "readings": read_abbreviations(description), "agent": {"name": "coder",
+                                                                                     "architecture": "utility"}}
+    rows: list[dict[str, Any]] = []
+
+    def done(**kwargs) -> FullResult:
+        detail["outcome"] = kwargs["hold_reason"] or kwargs["gate"]
+        return FullResult(probability=None, path_score=None, finalists=rows, model=None, calls=0,
+                          seconds=round(time.perf_counter() - started, 3), classical=detail, **kwargs)
+
+    def hold(reason: str, why: str) -> FullResult:
+        return done(gate="hold", code=None, title=None, path=[], hold_reason=reason, reason=why)
+
+    try:
+        flow = F.run(description, searcher=searcher, search_k=k, data=data)
+    except F.FlowError as exc:
+        return hold("service_error", f"A step of the flow failed its check: {exc}. Held (fail closed).")
+    r = flow.retrieval
+    detail["specific_words"] = flow.words
+    detail["flow"] = {"trace": flow.trace,
+                      "retrievers": {n: [{"code": c, "score": round(s, 4)} for c, s in lst[:5]]
+                                     for n, lst in r.lists.items()},
+                      "fused": [c for c, _ in r.fused[:FLOW_SHOWN]], "ranked": []}
+    if r.errors:
+        return hold("service_error", f"The search failed: {r.errors.get('search', 'error')}")
+    if not r.fused:
+        return hold("no_match", "No NAICS industry's official text matches these words.")
+    if len(flow.words) < CLASSICAL_MIN_SPECIFIC_WORDS:
+        return hold("too_vague", f"Only {len(flow.words)} specific word{'' if len(flow.words) == 1 else 's'} "
+                    f"({', '.join(flow.words) or 'none'}); at least {CLASSICAL_MIN_SPECIFIC_WORDS} are needed.")
+    rank_of = {name: {c: n for n, (c, _s) in enumerate(lst, start=1)} for name, lst in r.lists.items()}
+    for x in flow.ranked[:FLOW_SHOWN]:
+        rows.append({"code": x.code, "title": data.industries[x.code].title, "p": round(x.p, 4), "fit": None,
+                     "path_score": None, "search_rank": rank_of.get("search", {}).get(x.code),
+                     "search_score": None, "source": "ranker", "index_score": None, "votes": []})
+        detail["flow"]["ranked"].append({"code": x.code, "title": data.industries[x.code].title, "p": round(x.p, 4),
+                                         "why": explain(x)})
+    d = flow.decision
+    detail["decision"] = {"candidate": d.code, "probability": round(d.probability, 4), "bar": d.bar,
+                          "features": d.features, "vetoed": None, "expected_utility": d.expected_utility}
+    title = data.industries[d.code].title
+    if d.act:
+        result = done(gate="auto_act", code=d.code, title=title, path=tree.path(d.code), hold_reason=None,
+                      reason=f"The ranker put {d.code} ({title}) first; the coder's P(right) {d.probability:.2f} "
+                      f"reaches the bar {d.bar}.")
+        result.probability = round(d.probability, 4)
+        return result
+    others = ", ".join(c["code"] for c in d.shortlist[1:4])
+    return hold("low_probability", f"The ranker's best candidate is {d.code} ({title}), but the coder's P(right) "
+                f"{d.probability:.2f} is under the bar {d.bar}; a person decides (next: {others}).")
 
 
 # ---- the learned decision (CLASSICAL_DECISION = 1): a utility-based agent's P(right) ------------------------

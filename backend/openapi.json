@@ -1018,6 +1018,17 @@
       ],
       "description": "On agreement: the agreed industry's closest Census exclusion."
      },
+     "flow": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/FlowOut"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "classical_flow (revision 2): the flow's nodes, each retriever's candidates, and the ranker's order. Null for the revision 1 runs."
+     },
      "min_specific_words": {
       "anyOf": [
        {
@@ -1196,6 +1207,7 @@
        "full",
        "tree",
        "classical",
+       "classical_flow",
        "classical_tree",
        "classical_search"
       ],
@@ -1330,6 +1342,7 @@
        "full",
        "tree",
        "classical",
+       "classical_flow",
        "classical_tree",
        "classical_search"
       ],
@@ -1706,12 +1719,12 @@
     "description": "Jev off's learned check: a logistic regression on features code computed (classical.decide), its weights\nlearned on the evals. Code acts when all three experts agree, or when P(right) clears the bar; the fit checks\nstill apply. No model call: the probability is arithmetic over these features.",
     "properties": {
      "bar": {
-      "description": "CLASSICAL_ACT_PROBABILITY: P must reach it when the experts do not all agree.",
+      "description": "The panel: CLASSICAL_ACT_PROBABILITY, which P must reach when the experts do not all agree. The coder: CODER_ACT_PROBABILITY.",
       "title": "Bar",
       "type": "number"
      },
      "candidate": {
-      "description": "The code two or more experts named, else search's top.",
+      "description": "The panel: the code two or more experts named, else search's top. classical_flow's coder: the ranker's best candidate.",
       "title": "Candidate",
       "type": "string"
      },
@@ -1745,7 +1758,7 @@
       "additionalProperties": {
        "type": "number"
       },
-      "description": "The features the regression read (classical.DECISION_FEATURES).",
+      "description": "The features the regression read (the panel: classical.DECISION_FEATURES; the coder: agents.coder.CONFIDENCE_FEATURES).",
       "title": "Features",
       "type": "object"
      },
@@ -2226,6 +2239,168 @@
      "config_version"
     ],
     "title": "FinalizeOut",
+    "type": "object"
+   },
+   "FlowCandidateOut": {
+    "description": "A candidate one retriever proposed, with that retriever's own score.",
+    "properties": {
+     "code": {
+      "description": "The NAICS 2022 industry.",
+      "title": "Code",
+      "type": "string"
+     },
+     "score": {
+      "description": "The retriever's score: full-text rank, index coverage, or cosine.",
+      "title": "Score",
+      "type": "number"
+     }
+    },
+    "required": [
+     "code",
+     "score"
+    ],
+    "title": "FlowCandidateOut",
+    "type": "object"
+   },
+   "FlowContributionOut": {
+    "description": "One feature's push on a ranked candidate's score (weight times value).",
+    "properties": {
+     "contribution": {
+      "description": "Its weight times its value, on the log-odds scale.",
+      "title": "Contribution",
+      "type": "number"
+     },
+     "feature": {
+      "description": "The ranker feature (agents/ranker.FEATURES).",
+      "title": "Feature",
+      "type": "string"
+     }
+    },
+    "required": [
+     "feature",
+     "contribution"
+    ],
+    "title": "FlowContributionOut",
+    "type": "object"
+   },
+   "FlowOut": {
+    "description": "Jev off's flow, revision 2: three retrievers in parallel, fusion, the ranker, the coder. No model ran.",
+    "properties": {
+     "fused": {
+      "description": "The closed candidate list's first ten, in fusion order.",
+      "items": {
+       "type": "string"
+      },
+      "title": "Fused",
+      "type": "array"
+     },
+     "ranked": {
+      "description": "The candidates in the ranker's order (first ten).",
+      "items": {
+       "$ref": "#/components/schemas/FlowRankedOut"
+      },
+      "title": "Ranked",
+      "type": "array"
+     },
+     "retrievers": {
+      "additionalProperties": {
+       "items": {
+        "$ref": "#/components/schemas/FlowCandidateOut"
+       },
+       "type": "array"
+      },
+      "description": "Each retriever's top five.",
+      "title": "Retrievers",
+      "type": "object"
+     },
+     "trace": {
+      "description": "Each node in order, with the agents it ran and its time.",
+      "items": {
+       "$ref": "#/components/schemas/FlowStepOut"
+      },
+      "title": "Trace",
+      "type": "array"
+     }
+    },
+    "required": [
+     "trace",
+     "retrievers",
+     "fused",
+     "ranked"
+    ],
+    "title": "FlowOut",
+    "type": "object"
+   },
+   "FlowRankedOut": {
+    "description": "A candidate as the ranker ordered it.",
+    "properties": {
+     "code": {
+      "description": "The NAICS 2022 industry.",
+      "title": "Code",
+      "type": "string"
+     },
+     "p": {
+      "description": "The ranker's P(right) for it.",
+      "title": "P",
+      "type": "number"
+     },
+     "title": {
+      "description": "Its official title.",
+      "title": "Title",
+      "type": "string"
+     },
+     "why": {
+      "description": "The features that moved its score most.",
+      "items": {
+       "$ref": "#/components/schemas/FlowContributionOut"
+      },
+      "title": "Why",
+      "type": "array"
+     }
+    },
+    "required": [
+     "code",
+     "title",
+     "p",
+     "why"
+    ],
+    "title": "FlowRankedOut",
+    "type": "object"
+   },
+   "FlowStepOut": {
+    "description": "One node of Jev off's flow (backend/agents/classical/pipeline.yaml), as it ran.",
+    "properties": {
+     "agents": {
+      "description": "The agents the node ran (their PEAS specs: GET /v1/agents).",
+      "items": {
+       "type": "string"
+      },
+      "title": "Agents",
+      "type": "array"
+     },
+     "kind": {
+      "description": "sensor, parallel (several agents at once), component, or agent.",
+      "title": "Kind",
+      "type": "string"
+     },
+     "ms": {
+      "description": "How long the node took, in milliseconds.",
+      "title": "Ms",
+      "type": "number"
+     },
+     "node": {
+      "description": "reader, retrieve, fusion, ranker, or coder.",
+      "title": "Node",
+      "type": "string"
+     }
+    },
+    "required": [
+     "node",
+     "kind",
+     "agents",
+     "ms"
+    ],
+    "title": "FlowStepOut",
     "type": "object"
    },
    "FullTextHitOut": {

@@ -7,6 +7,7 @@
 hybrid, search, and classical need the NAICS search database (NAICS_DATABASE_URL); tree does not. The
 decider is live Jev with TYPESAFE_API_KEY, else recorded replay (JEV_DECIDER selects record modes).
 method="classical" is Jev off: no model, no key, no recording; three classical experts vote (classical.py).
+method="classical_flow" is revision 2's flow (retrievers, a ranker, a coder; classical.classify_flow), a comparison.
 method="classical_tree" and "classical_search" run one classical expert alone (the tree search, or search), each
 with its own measured bar; also no model.
 """
@@ -24,9 +25,10 @@ from jev_naics.search_pick import SEARCH_TRANSCRIPT, Searcher, classify_search
 
 __version__ = "0.1.1"
 
-Method = Literal["hybrid", "search", "tree", "classical", "classical_tree", "classical_search"]
-# The no-model methods (Jev off): the vote, and one classical expert alone. None makes a model call.
-CLASSICAL_METHODS = {"classical": None, "classical_tree": "tree", "classical_search": "search"}
+Method = Literal["hybrid", "search", "tree", "classical", "classical_flow", "classical_tree", "classical_search"]
+# The no-model methods (Jev off): the flow (revision 2), the vote, and one classical expert alone. No model call.
+CLASSICAL_METHODS = {"classical": None, "classical_flow": "flow", "classical_tree": "tree",
+                     "classical_search": "search"}
 NaicsResult = FullResult
 _TRANSCRIPTS = {"hybrid": HYBRID_TRANSCRIPT, "search": SEARCH_TRANSCRIPT, "tree": FULL_TRANSCRIPT}
 
@@ -61,7 +63,8 @@ def _require_database(method: str) -> Searcher:
 def classify(description: str, *, method: Method = "hybrid", decider: Decider | None = None,
              searcher: Searcher | None = None) -> NaicsResult:
     if method not in (*_TRANSCRIPTS, *CLASSICAL_METHODS):
-        raise ValueError(f"method must be hybrid, search, tree, classical, classical_tree, or classical_search; "
+        raise ValueError(f"method must be hybrid, search, tree, classical, classical_flow, classical_tree, or "
+                         "classical_search; "
                          f"got {method!r}")
     if method in CLASSICAL_METHODS:
         from jev_naics.classical import classify_classical

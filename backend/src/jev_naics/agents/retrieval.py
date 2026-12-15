@@ -57,6 +57,7 @@ class Retrieval:
     lists: dict[str, Ranked]  # each retriever's ranked list
     fused: Ranked  # the closed candidate list, by reciprocal-rank-fusion score
     errors: dict[str, str] = field(default_factory=dict)  # a retriever that failed (search's service error)
+    read: str = ""  # what search reads: the description and its readings' Census words (the vagueness gate's text)
 
     def rank(self, retriever: str, code: str) -> int | None:
         """The code's 1-based rank in one retriever's list (or "fused"), None when absent."""
@@ -229,4 +230,4 @@ def retrieve(description: str, *, searcher: Searcher, search_k: int, use: tuple[
         lists["vector"] = vector_retriever(text)
     if "hierarchy" in use:
         lists["hierarchy"] = hierarchy_retriever(text)
-    return Retrieval(text=text, lists=lists, fused=reciprocal_rank_fusion(lists, c, k), errors=errors)
+    return Retrieval(text=text, read=read, lists=lists, fused=reciprocal_rank_fusion(lists, c, k), errors=errors)

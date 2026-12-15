@@ -783,6 +783,47 @@ the 531, the pick is in another sector in 303, the same sector 60, the same subs
 102; 250 of the 531 rows carry several labels, and about 30% of labels are wrong (JEV-57). For scale, Jev on the
 large split coded 57 to 60% with about half matching a label (E14).
 
+### Revision 2, phase 3 (2026-12-15): the coder and the flow (a comparison run, not the decider)
+
+The flow (`agents/pipeline.py`, nodes from `backend/agents/classical/pipeline.yaml`: reader, three retrievers in
+parallel, fusion, the ranker, the coder; each node's output checked before the next takes it) runs as
+`mode: "classical_flow"`. Revision 1's panel stays Jev off's decider. `experiments/classical/coder.py`.
+
+| Constant | Value |
+|---|---|
+| `CODER_ACT_PROBABILITY` | 0.5 |
+
+**The ranker's P is calibrated, but to the wrong thing for a decision.** On validation the ranker's P for its top
+candidate is well calibrated against label matches (expected calibration error 0.0125; Platt scaling a = 0.93,
+b = -0.015, a near no-op), but it never passes about 0.65 (the labels are noisy) and on the gold dev text it
+under-states badly (P 0.3 to 0.4: right 78%). Platt scaling on the 61 gold cases instead, leave-one-out: at the
+utility bar 0.6, 42 right and 8 wrong. P orders candidates well; it does not say when to act.
+
+**The coder's own confidence model** (a reject option): a logistic regression over 14 features of the top pick
+(the ranker's P, its margin and share, how many retrievers put it first, theme coverage, the exclusion) and of the
+text and list (specific words, rarest IDF, IDF mass, coverage of the top candidate, entropy of the ranker's P, sectors
+among the five best). Trained on tune (1,000) and the dev sets past the vagueness gate (72, weighted 3); L2 1.0 by
+5-fold CV log-loss (0.5155 / 0.5111 / 0.5092 / 0.5252 at 0.01 / 0.1 / 1 / 10). The specificity and ambiguity features
+were added after the first fit coded 4 dev must-hold cases at every bar under 0.775; with them, 2.
+
+| Decider | Dev right | Dev wrong | Dev must-hold coded | Validation coded | Label matches |
+|---|---|---|---|---|---|
+| revision 1's panel | 33 | 0 | 0 | 438 | 212 (48.4%) |
+| coder, bar 0.5 (cross-fitted on dev) | 35 | 0 | 2 | 566 | 311 (54.9%) |
+| coder, bar 0.775 (the lowest with nothing wrong on dev) | 15 | 0 | 0 | 44 | 25 |
+| panel or coder, hold on conflict, 0.775 | 33 | 0 | 0 | 445 | 216 |
+
+The two must-hold cases the coder codes: "We help businesses. Call us for more information." (as 561320, temporary
+help: P 0.71) and a confusable marketing pair from the assist dev set (541613: P 0.69). The panel held them only
+because its experts disagreed.
+
+**The codability agent, measured and not adopted** (`experiments/classical/codability.py`): an agent to judge whether
+the text can support a code at all (specificity, numbers and money, the theme's size, dispersion, confusability; a
+logistic regression trained on the dev sets and refine_shortmodern, must-hold as negatives, and tune as codable).
+Only 11 must-hold cases pass the vagueness gate (all 12 of refine_shortmodern's are stopped by it), too few to learn
+from: no bar kept the gold sets clean (at 0.5 it holds one of the two dev cases and lets the other through), and on
+validation it held 9 of 4,998. Not added to the flow; refine_v2, its planned blind check, was not read.
+
 ## The eval sets these thresholds are checked against
 
 Quoted from `backend/README.md`'s history sections (JEV-48, JEV-50, JEV-52, JEV-53), all live on

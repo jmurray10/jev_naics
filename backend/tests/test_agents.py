@@ -124,7 +124,8 @@ def test_a_served_image_loads_the_specs_without_the_experiments_they_name(tmp_pa
 
     shutil.copytree(ROOT, tmp_path / "classical")  # the specs alone, as the image ships them
     names = [s.name for s in list_classical_agents(tmp_path / "classical")]
-    assert names == ["panel", "search", "index", "tree_walk", "assist", "learning"]
+    assert names == ["panel", "search", "index", "tree_walk", "assist", "learning",
+                     "search_retriever", "index_retriever", "vector_retriever", "ranker", "coder"]
 
 
 # ---- the NAICS agents: each matches its PEAS config; the panel decides as before ---------------------------------

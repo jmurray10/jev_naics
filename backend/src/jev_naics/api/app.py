@@ -211,7 +211,8 @@ class ClassifyIn(BaseModel):
     """A description of what the business does."""
 
     description: str = Field(max_length=4000, description="The description of operations. Must not be blank.")
-    mode: Literal["hybrid", "search", "full", "tree", "classical", "classical_tree", "classical_search"] = Field(
+    mode: Literal["hybrid", "search", "full", "tree", "classical", "classical_flow", "classical_tree",
+                  "classical_search"] = Field(
         default="hybrid", description="hybrid: search first; only when search holds because the right industry may "
         "be missing, the tree walk adds its finalists and Jev picks once over both (1 call, about 7 on a "
         "fallback). search: full-text search, then Jev picks among the results (one call). full: walk all of "
@@ -366,10 +367,13 @@ class DecisionOut(BaseModel):
     learned on the evals. Code acts when all three experts agree, or when P(right) clears the bar; the fit checks
     still apply. No model call: the probability is arithmetic over these features."""
 
-    candidate: str = Field(description="The code two or more experts named, else search's top.")
+    candidate: str = Field(description="The panel: the code two or more experts named, else search's top. "
+                           "classical_flow's coder: the ranker's best candidate.")
     probability: float = Field(description="P(right) for the candidate, from the learned weights.")
-    bar: float = Field(description="CLASSICAL_ACT_PROBABILITY: P must reach it when the experts do not all agree.")
-    features: dict[str, float] = Field(description="The features the regression read (classical.DECISION_FEATURES).")
+    bar: float = Field(description="The panel: CLASSICAL_ACT_PROBABILITY, which P must reach when the experts do not "
+                       "all agree. The coder: CODER_ACT_PROBABILITY.")
+    features: dict[str, float] = Field(description="The features the regression read (the panel: "
+                                       "classical.DECISION_FEATURES; the coder: agents.coder.CONFIDENCE_FEATURES).")
     vetoed: Literal["theme", "exclusion"] | None = Field(description="A fit check that would hold the candidate.")
     exclusion: ExclusionOut | None = Field(default=None, description="The candidate's closest Census exclusion.")
     expected_utility: dict[str, float] | None = Field(default=None, description=(
@@ -421,6 +425,47 @@ class TreeSearchOut(BaseModel):
     levels: list[TreeSearchLevelOut] = Field(description="Sector to industry.")
 
 
+class FlowStepOut(BaseModel):
+    """One node of Jev off's flow (backend/agents/classical/pipeline.yaml), as it ran."""
+
+    node: str = Field(description="reader, retrieve, fusion, ranker, or coder.")
+    kind: str = Field(description="sensor, parallel (several agents at once), component, or agent.")
+    agents: list[str] = Field(description="The agents the node ran (their PEAS specs: GET /v1/agents).")
+    ms: float = Field(description="How long the node took, in milliseconds.")
+
+
+class FlowCandidateOut(BaseModel):
+    """A candidate one retriever proposed, with that retriever's own score."""
+
+    code: str = Field(description="The NAICS 2022 industry.")
+    score: float = Field(description="The retriever's score: full-text rank, index coverage, or cosine.")
+
+
+class FlowContributionOut(BaseModel):
+    """One feature's push on a ranked candidate's score (weight times value)."""
+
+    feature: str = Field(description="The ranker feature (agents/ranker.FEATURES).")
+    contribution: float = Field(description="Its weight times its value, on the log-odds scale.")
+
+
+class FlowRankedOut(BaseModel):
+    """A candidate as the ranker ordered it."""
+
+    code: str = Field(description="The NAICS 2022 industry.")
+    title: str = Field(description="Its official title.")
+    p: float = Field(description="The ranker's P(right) for it.")
+    why: list[FlowContributionOut] = Field(description="The features that moved its score most.")
+
+
+class FlowOut(BaseModel):
+    """Jev off's flow, revision 2: three retrievers in parallel, fusion, the ranker, the coder. No model ran."""
+
+    trace: list[FlowStepOut] = Field(description="Each node in order, with the agents it ran and its time.")
+    retrievers: dict[str, list[FlowCandidateOut]] = Field(description="Each retriever's top five.")
+    fused: list[str] = Field(description="The closed candidate list's first ten, in fusion order.")
+    ranked: list[FlowRankedOut] = Field(description="The candidates in the ranker's order (first ten).")
+
+
 class ClassicalOut(BaseModel):
     """Jev off: what each classical expert named, and the numbers behind the vote. No model ran."""
 
@@ -448,6 +493,8 @@ class ClassicalOut(BaseModel):
                                      "that decided, its confidence, and its bar.")
     agent: AgentOut | None = Field(default=None, description="The classical agent that decided (null on a hold "
                                    "before any agent was consulted).")
+    flow: FlowOut | None = Field(default=None, description="classical_flow (revision 2): the flow's nodes, each "
+                                 "retriever's candidates, and the ranker's order. Null for the revision 1 runs.")
     readings: list[ReadingOut] = Field(default_factory=list, description="Words the Census text lacks, read as the "
                                        "Census words they abbreviate; every expert read them.")
 
@@ -455,7 +502,8 @@ class ClassicalOut(BaseModel):
 class ClassifyOut(BaseModel):
     """The result: a NAICS code, or a hold, and how Jev got there."""
 
-    mode: Literal["hybrid", "search", "full", "tree", "classical", "classical_tree", "classical_search"] = Field(
+    mode: Literal["hybrid", "search", "full", "tree", "classical", "classical_flow", "classical_tree",
+                  "classical_search"] = Field(
         description="Which classifier ran: echoes what was sent (full and tree are the same walk).")
     gate: Literal["auto_act", "hold"] = Field(description="auto_act: code emitted. hold: a person decides.")
     code: str | None = Field(description="The NAICS 2022 code; null on a hold.")

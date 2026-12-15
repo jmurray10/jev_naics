@@ -52,6 +52,7 @@ Three methods, one set of gates (see [DESIGN.md](DESIGN.md)):
 | search | Postgres full-text search of the official Census text, then Jev picks among the top 10 | 1 |
 | tree | Jev walks the NAICS tree from the 20 sectors down, keeping the 3 best paths, then picks among the finalists | about 5 |
 | classical (**Jev off**: the panel) | No model: search, the Census index, and a best-first tree search each name an industry; code acts when all three agree, or two agree and a learned check (logistic regression over code-computed features) clears its bar. A baseline that shows what Jev adds | 0 |
+| classical_flow (**Jev off**, revision 2) | No model: three retrievers (search, the Census index, a TF-IDF vector over every industry), fused, ranked by a learned ranker, and a coder that acts on a learned confidence; a comparison run while the panel decides (docs/CLASSICAL_AGENTS_PEAS.md) | 0 |
 | classical_tree, classical_search (**Jev off**) | No model: one classical expert alone, the tree search or search, acting only when its own confidence clears a measured bar; it holds nearly everything, which shows why the vote and Jev matter | 0 |
 
 The API and the page call the tree walk `full` (`mode: "full"`); the library and this README call

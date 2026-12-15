@@ -217,6 +217,20 @@ RANKER_WEIGHTS: dict[str, float] = {
     "theme_coverage": 0.526, "exclusion": 0.6976,
 }
 
+# CODER_WEIGHTS and CODER_ACT_PROBABILITY (agents/coder.py): the coder's confidence model (a logistic regression
+# over agents.coder.CONFIDENCE_FEATURES) and its act bar. Weights fitted 2026-12-15 by experiments/classical/coder.py
+# on ExioNAICS tune (1,000) and the dev sets (72 past the vagueness gate, weighted CLASSICAL_DECISION_GOLD_WEIGHT);
+# L2 1.0 by 5-fold CV log-loss. The bar serves the comparison run (classical_flow), not Jev off's decision: at 0.5
+# the dev sets' cross-fitted outcome is 35 right, 0 wrong codes, 2 must-hold cases coded; validation 566 coded, 311
+# label matches (55%), against the panel's 438 and 212. The bar that holds both must-hold cases, 0.775, leaves 15
+# right on dev (CALIBRATION.md, "Revision 2, phase 3").
+CODER_WEIGHTS: dict[str, float] = {
+    "bias": -2.4267, "rank_logit": 0.4621, "margin": 1.8034, "share": 2.5224, "first_in": 0.5831, "retrievers": 0.4411,
+    "theme_coverage": 0.4118, "exclusion": -0.3546, "words": -0.3454, "max_idf": 0.2863, "idf_mass": 0.0571,
+    "coverage": 2.0541, "entropy": -1.4902, "sectors": 0.7517,
+}
+CODER_ACT_PROBABILITY = 0.5
+
 # ---- Spelling (JEV-52): code corrects typed words before search; no model call ---------------------
 # A word that is not in the Census text is corrected to the Census word with the fewest edits (at most
 # SPELL_MAX_EDITS, Levenshtein), then the highest trigram similarity (at least SPELL_MIN_SIMILARITY).

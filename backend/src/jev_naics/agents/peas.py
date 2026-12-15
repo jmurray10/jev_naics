@@ -73,7 +73,9 @@ def load_classical_agent(name: str, root: Path = ROOT, check_paths: bool = False
                      parts=agent.get("parts"))
 
 
-ORDER = ("panel", "search", "index", "tree_walk", "assist", "learning")
+# Revision 1 (the panel decides) first, then revision 2's flow in node order (backend/agents/classical/pipeline.yaml).
+ORDER = ("panel", "search", "index", "tree_walk", "assist", "learning",
+         "search_retriever", "index_retriever", "vector_retriever", "ranker", "coder")
 
 
 def list_classical_agents(root: Path = ROOT) -> list[AgentSpec]:
