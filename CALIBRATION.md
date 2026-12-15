@@ -187,7 +187,14 @@ mostly confident (probability 0.77 to 1.00, fit 0.43 to 0.92), so no threshold r
 0.50**; they are now measured on the refine verify step, and the cost of tightening is quoted above. Not a claim that wrong
 codes are controlled by the gate: they are not.
 
-## Jev off (classical.py, 2026-12-14): three classical experts and a unanimous vote; no model
+## Jev off (classical.py, 2026-12-14): classical experts, no model
+
+In the order they were built, each measured before the next: the first version (below); on Live assist;
+refinements (reading, pick-lists); the theme check; the blind refine_v2 run; at scale on ExioNAICS (and three ideas
+spiked); the learned decision and the regression harness (rounds 1 and 2); round 3 (reading real text, the software
+question); single-expert runs and Run all; Run all on the 33 examples.
+
+### The first version: three classical experts and a unanimous vote
 
 | Constant | Value |
 |---|---|
@@ -409,7 +416,7 @@ digitizer, "app" as appliances); a list of common English words would stop that,
 this set, so it is recorded, not fixed. Where Jev's judgement matters most is exactly these: whether a business sells
 software or the service, and reading short and ordinary wording.
 
-## Jev off at scale (2026-12-14): ExioNAICS, and three more ideas from the course notes
+### Jev off at scale (2026-12-14): ExioNAICS, and three more ideas from the course notes
 
 Jev off makes no model call, so it can be evaluated on far more text than Jev: the public
 [ExioNAICS](https://huggingface.co/datasets/Yvnminc/ExioNAICS) dataset on Hugging Face (apache-2.0; 13,669 distinct

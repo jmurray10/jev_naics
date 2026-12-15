@@ -327,17 +327,30 @@ agent architectures survive the arrival of LLMs, with one component swapped.
 
 ## Docs
 
+**How it works**
 - [DESIGN.md](DESIGN.md): architecture, methods, gates, failure modes
 - [PEAS.md](PEAS.md): the agent as performance, environment, actuators, sensors
+- [docs/HOW_THE_AGENT_NAVIGATES.md](docs/HOW_THE_AGENT_NAVIGATES.md): the page's pictures of the agent, Jev on and off, Run all
+- [docs/diagrams/](docs/diagrams/README.md): every diagram, with its Mermaid source
+
+**Evidence**
 - [CALIBRATION.md](CALIBRATION.md): every threshold, its value, and how it was measured
-- [DATA.md](DATA.md): the Census sources, checksums, and what is derived from them
+- [experiments/EXPERIMENT.md](experiments/EXPERIMENT.md): every experiment, its method, and what it decided
+- [DATA.md](DATA.md): the Census sources, checksums, the word list, and what is derived from them
+
+**Running it**
 - [db/README.md](db/README.md): building the Postgres database
 - [DEPLOY.md](DEPLOY.md): production on AWS: the images, RDS, every variable, deploy order, rollback
 - [SECURITY.md](SECURITY.md): reporting a vulnerability, keys, what evals may hold, the leak scan
+
+**Contributing**
 - [CONTRIBUTING.md](CONTRIBUTING.md): what is worth sending, and the rules a change has to keep
 - [CHANGELOG.md](CHANGELOG.md): what changed, release by release
-- [experiments/EXPERIMENT.md](experiments/EXPERIMENT.md): every experiment, its method, and what it decided
 - [AGENTS.md](AGENTS.md) / [CLAUDE.md](CLAUDE.md): rules for coding agents working in this repo
+- [NOTICE](NOTICE) and [LICENSE](LICENSE): the MIT licence and what it does not cover
+
+**Specs and future work**
+- [docs/CLASSICAL_AGENTS_PEAS.md](docs/CLASSICAL_AGENTS_PEAS.md): the Jev-off side as classical PEAS agents (spec for review)
 - [docs/CUSTOM_CLASS_CODES.md](docs/CUSTOM_CLASS_CODES.md): extending to class codes
 - [docs/specs/2026-09-30-repo-design.md](docs/specs/2026-09-30-repo-design.md): the design for this repo
 

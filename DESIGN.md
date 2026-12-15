@@ -24,7 +24,7 @@ either names one NAICS 2022 industry or hands the case to a person with a reason
 
 ![The classifier as a PEAS agent](docs/diagrams/01-peas-agent.png)
 
-## The three methods
+## The methods
 
 ### search (find, then judge)
 
