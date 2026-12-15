@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **The page shows the flow (revision 2, phase 4).** A new run, **Flow · retrieve, rank, code**
+  (`classical_flow`), in Run all; its strip shows the ranker's top three and the coder's P(right) and gates, and a
+  "How the flow ranked the candidates" view shows each node and the ranked candidates with their largest features.
+  `GET /v1/agents` adds `group` (`panel` or `flow`); the agents panel shows the two groups. Finalists' `source` may be
+  `ranker`. On the 33 examples the flow is 20 right and 1 wrong (the must-hold case) against the panel's 16 and 0.
 - **Jev off, revision 2, phase 3: the flow, as a comparison run.** `mode: "classical_flow"` (and
   `method="classical_flow"`) runs revision 2 as nodes from `backend/agents/classical/pipeline.yaml`: the reader, three
   retrievers in parallel, fusion, the ranker, and the coder (`jev_naics/agents/pipeline.py`, `agents/coder.py`), each

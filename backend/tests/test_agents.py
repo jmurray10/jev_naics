@@ -225,3 +225,24 @@ def test_the_agents_endpoint_serves_every_agents_peas_spec(api) -> None:
     assert tree["goal"] and tree["performance"] and tree["environment"] and tree["sensors"] and tree["actuators"]
     assert tree["problem"]["goal_test"].startswith("the node is an industry")
     assert next(a for a in body if a["name"] == "panel")["model"] is None  # no model: classical
+
+
+def test_each_agent_is_in_the_panel_or_the_flow(api) -> None:
+    body = {a["name"]: a["group"] for a in api.get("/v1/agents").json()}
+    assert {n for n, g in body.items() if g == "flow"} == {"search_retriever", "index_retriever", "vector_retriever",
+                                                          "ranker", "coder"}
+    assert body["panel"] == "panel" and body["tree_walk"] == "panel"
+
+
+def test_the_flow_runs_through_the_api_as_classical_flow(api) -> None:
+    from test_classical import VET_TEXT
+
+    response = api.post("/v1/classify", json={"description": VET_TEXT, "mode": "classical_flow"})
+    assert response.status_code == 200, response.text
+    body = response.json()
+    c = body["classical"]
+    assert body["mode"] == "classical_flow" and body["calls"] == 0 and body["model"] is None
+    assert c["agent"] == {"name": "coder", "architecture": "utility"}
+    assert [s["node"] for s in c["flow"]["trace"]] == ["reader", "retrieve", "fusion", "ranker", "coder"]
+    assert c["flow"]["ranked"] and c["flow"]["ranked"][0]["code"] == c["decision"]["candidate"]
+    assert set(c["flow"]["retrievers"]) == {"search", "index", "vector"}

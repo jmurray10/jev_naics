@@ -285,6 +285,17 @@ the held descriptions nearest the coder's bar, labelled by a person (codable, an
 coder replaces the panel when the flow keeps every dev case right or held and beats the panel on validation and a
 blind set. Numbers: CALIBRATION.md, "Revision 2, phase 3".
 
+### Phase 4 result (2026-12-15): the page
+
+The flow is a run on the page, **Flow · retrieve, rank, code** (`mode: "classical_flow"`), in Run all with Jev off
+and Jev on. Its strip fills the Decide slot with the ranker's top three and the coder's P(right) and expected
+utilities, and its gates are the flow's (search ran, industries matched, specific words, the coder's bar); a second
+view, "How the flow ranked the candidates", lists each node as it ran and the ranked candidates with the features
+that moved each. A hold names the coder's candidate (`heldPick`). `GET /v1/agents` gives each agent a `group`
+(`panel` or `flow`, from `pipeline.yaml`), and the agents panel shows the two groups. On the 33 examples: the flow 20
+right, 1 wrong (the must-hold case), 6 held with the right pick, 6 held with a wrong one; the panel 16, 0, 6, 10.
+Live assist stays on the panel (section 10's question 4 assumed the coder would decide; it does not yet).
+
 ## 9. What changes for the user of the page
 
 The Jev-off run becomes the coder (retrieve, rank, decide); its strip shows the stages (candidates from each

@@ -287,9 +287,10 @@ class FinalistOut(BaseModel):
                             "between (one search result) or the pick was malformed.")
     path_score: float | None = Field(default=None, description="full: its path score from the walk.")
     search_rank: int | None = Field(default=None, description="search: its place in the results (1 = best).")
-    source: Literal["search", "tree"] | None = Field(
+    source: Literal["search", "tree", "ranker"] | None = Field(
         default=None, description="hybrid fallback: where the candidate came from (tree: a walk finalist search "
-        "never returned; it has no search rank or score).")
+        "never returned; it has no search rank or score). classical_flow: ranker (the candidate's place in the "
+        "ranker's order; `p` is its P(right)).")
     search_score: float | None = Field(default=None, description="search: its full-text score.")
     fit: float | None = Field(description="Probability this industry describes the business.")
     index_score: float | None = Field(default=None, description="classical: how fully the description holds its "
@@ -349,6 +350,9 @@ class AgentSpecOut(BaseModel):
     thresholds: list[str] = Field(description="The questions.py bars it uses (values: CALIBRATION.md).")
     problem: dict[str, Any] | None = Field(default=None, description="Goal-based agents: the formal search problem.")
     parts: dict[str, Any] | None = Field(default=None, description="The learning agent's four parts.")
+    group: Literal["panel", "flow"] = Field(description="panel: revision 1, Jev off's decider (mode classical). flow: "
+                                            "revision 2, a node of backend/agents/classical/pipeline.yaml "
+                                            "(mode classical_flow, a comparison run).")
     model: None = Field(default=None, description="Always null: classical agents call no model.")
     model_config = ConfigDict(json_schema_extra={"examples": [{
         "name": "tree_walk", "goal": "Reach the industry (a leaf of the NAICS tree) by the most probable path.",
@@ -359,7 +363,7 @@ class AgentSpecOut(BaseModel):
         "actuators": [{"name": "propose"}, {"name": "hold", "type": "escalation"}],
         "thresholds": ["CLASSICAL_TREE_ACT_PROBABILITY"],
         "problem": {"states": "NAICS nodes", "goal_test": "the node is an industry (a leaf)"}, "parts": None,
-        "model": None}]})
+        "group": "panel", "model": None}]})
 
 
 class DecisionOut(BaseModel):
@@ -1263,17 +1267,23 @@ CODE = PathParam(description="A NAICS 2022 code (2 to 6 digits, or a range secto
     "/agents", dependencies=_PROTECTED, response_model=list[AgentSpecOut], tags=["agents"],
     summary="The classical agents (Jev off)", response_description="Each agent's PEAS spec, coordinator first.",
     description=(
-        "Jev off is a set of classical agents (no model): the panel (utility-based coordinator), the search agent "
-        "(simple reflex), the index agent (model-based reflex), the tree-walk agent (goal-based: uniform-cost "
-        "search), the assist agent, and the offline learning agent. Each is declared by a PEAS config, "
+        "Jev off is a set of classical agents (no model). Revision 1 (`group: panel`, Jev off's decider): the panel "
+        "(utility-based coordinator), the search agent (simple reflex), the index agent (model-based reflex), the "
+        "tree-walk agent (goal-based: uniform-cost search), the assist agent, and the offline learning agent. "
+        "Revision 2 (`group: flow`, the classical_flow comparison run): the nodes of "
+        "`backend/agents/classical/pipeline.yaml`, three retrievers, the ranker, and the coder. Each is declared by a "
+        "PEAS config, "
         "`backend/agents/classical/<name>/agent.yaml`; design and justification: docs/CLASSICAL_AGENTS_PEAS.md. "
         "**No model call, no cost.**"
     ),
 )
 def list_agents() -> list[dict[str, Any]]:
     from jev_naics.agents.peas import list_classical_agents
+    from jev_naics.agents.pipeline import load_pipeline
 
-    return [{"name": s.name, "goal": s.goal, "architecture": s.architecture, "algorithm": s.algorithm,
+    flow = {a for node in load_pipeline() for a in node.agents}
+    return [{"name": s.name, "group": "flow" if s.name in flow else "panel", "goal": s.goal,
+             "architecture": s.architecture, "algorithm": s.algorithm,
              "performance": s.performance, "environment": s.environment, "sensors": s.sensors,
              "actuators": s.actuators, "thresholds": list(s.thresholds), "problem": s.problem, "parts": s.parts,
              "model": None} for s in list_classical_agents()]

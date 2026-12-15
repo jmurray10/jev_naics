@@ -93,6 +93,16 @@ it took, and how few of the tree's 2,126 nodes it expanded (8 for the vet clinic
 Jev's tree walk, so the two can be compared, and it shows where classical search goes wrong too: on a
 cabinet shop it scores Retail above Manufacturing at the first level.
 
+**The flow (Jev off, revision 2), a comparison run.** **Flow · retrieve, rank, code** runs Jev off as
+agents in nodes (`backend/agents/classical/pipeline.yaml`): three retrievers in parallel (search, the
+Census index, every industry's text by TF-IDF cosine), fused into one closed list, a learned ranker that
+gives each candidate a P(right), and a coder that acts on its own learned confidence or holds with the
+ranker's shortlist. Its view shows each node as it ran and the ranked candidates with the features that
+moved them. It codes more right answers than the panel (20 against 16 on the 33 examples; 311 against
+212 label matches on 5,000 company profiles) but codes some descriptions that should be held, so the
+panel still decides Jev off. The agents panel groups the two sets of agents. Design and every number:
+docs/CLASSICAL_AGENTS_PEAS.md, CALIBRATION.md "Revision 2".
+
 **Classical algorithms doing a model's job.** Jev knows "vet" means veterinary. Jev off learns it
 from the Census text alone: binary search finds the Census words "vet" begins, and the Lesk algorithm
 picks the one whose industries share the description's other words ("small animals" → veterinary,

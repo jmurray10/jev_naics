@@ -169,3 +169,45 @@ def test_the_decide_box_names_the_agent_and_its_expected_utility() -> None:
                          "measure": "path probability"}}
     r2 = {**r, "mode": "classical_tree", "gate": "hold", "hold_reason": "low_probability", "classical": single}
     assert flow(r2, {"surface": "classify"})["boxes"][2]["title"] == "Decide: the tree-walk agent alone (goal-based; no model)"
+
+
+FLOW = {"votes": {}, "specific_words": ["vet", "dog", "cat"], "outcome": "low_probability", "min_specific_words": 3,
+        "agent": {"name": "coder", "architecture": "utility"},
+        "decision": {"candidate": "541940", "probability": 0.42, "bar": 0.5, "features": {}, "vetoed": None,
+                     "expected_utility": {"act": -0.16, "hold": 0.0, "u_wrong": -1.0}},
+        "flow": {"trace": [{"node": "reader", "kind": "sensor", "agents": [], "ms": 0.0},
+                           {"node": "retrieve", "kind": "parallel",
+                            "agents": ["search_retriever", "index_retriever", "vector_retriever"], "ms": 21.5},
+                           {"node": "fusion", "kind": "component", "agents": [], "ms": 0.1},
+                           {"node": "ranker", "kind": "agent", "agents": ["ranker"], "ms": 9.0},
+                           {"node": "coder", "kind": "agent", "agents": ["coder"], "ms": 0.4}],
+                 "retrievers": {"search": [{"code": "541940", "score": 0.9}], "index": [], "vector": []},
+                 "fused": ["541940", "812910"],
+                 "ranked": [{"code": "541940", "title": "Veterinary Services", "p": 0.31,
+                             "why": [{"feature": "rel_vector", "contribution": 0.99}]},
+                            {"code": "812910", "title": "Pet Care (except Veterinary) Services", "p": 0.12,
+                             "why": []}]}}
+
+
+def test_the_flow_fills_the_decide_slot_with_the_ranker_and_the_coder() -> None:
+    r = {"mode": "classical_flow", "gate": "hold", "code": None, "title": None, "calls": 0, "model": None,
+         "hold_reason": "low_probability", "finalists": [], "classical": FLOW}
+    f = flow(r, {"surface": "classify", "words": 9})
+    decide = f["boxes"][2]
+    assert decide["title"].startswith("Decide: the flow") and decide["badge"] == "0 model calls"
+    assert decide["lines"][:2] == ["1. 541940 (P 31%)", "2. 812910 (P 12%)"]
+    assert "coder P(right) 0.42 for 541940" in decide["lines"]
+    assert gates(f) == [("Search ran", "pass"), ("Industries matched", "pass"),
+                        ("At least 3 specific Census words", "pass"), ("The coder's P(right) ≥ 0.5", "fail")]
+    assert "Vector retriever" in " ".join(f["boxes"][1]["lines"])
+
+
+def test_the_flow_ranking_lists_the_nodes_and_the_ranked_candidates() -> None:
+    module = (WEB / "js" / "flow.js").resolve().as_uri()
+    code = (f"import {{ flowRanking }} from {json.dumps(module)};\n"
+            f"console.log(JSON.stringify(flowRanking({json.dumps(FLOW)})));")
+    out = subprocess.run(["node", "--input-type=module", "-e", code], capture_output=True, text=True, encoding="utf-8")
+    got = json.loads(out.stdout)
+    assert got["nodes"][1] == "retrieve (search_retriever, index_retriever, vector_retriever) · 21.5 ms"
+    assert [x["code"] for x in got["ranked"]] == ["541940", "812910"] and got["ranked"][0]["kept"]
+    assert got["ranked"][0]["why"] == "rel vector +0.99"

@@ -1,6 +1,6 @@
 import { initAssist } from "./assist.js";
-import { agentFlow, renderFlow, renderTreeSearch } from "./flow.js";
-import { agentCard } from "./agents.js";
+import { agentFlow, flowRanking, renderFlow, renderFlowRanking, renderTreeSearch } from "./flow.js";
+import { agentCard, agentGroups } from "./agents.js";
 import { finalistsHeading } from "./labels.js";
 import { isClassical, jevBadge, resultText, runSummary, runsFor, versusAnswer } from "./runs.js";
 
@@ -63,6 +63,8 @@ function renderVerdict(r) {
     ? "The answer does not fit what the business does, by the Census text."
     : single && r.hold_reason === "low_probability"
     ? `The ${single.expert} expert's ${single.measure} did not clear its bar.`
+    : r.classical && r.classical.flow && r.hold_reason === "low_probability"
+    ? "The coder's confidence in the ranker's best candidate did not clear its bar."
     : HOLD[r.hold_reason];
   const badge = jevBadge(r);
   $("jev-badge").className = "jev-badge " + badge.kind;
@@ -80,7 +82,17 @@ function renderVerdict(r) {
   }));
   // Jev off reports the experts' votes and its learned check's P(right); no model, no fit probability.
   const c = r.classical;
-  const facts = (c ? [
+  const top = (name) => ((c && c.flow && c.flow.retrievers[name]) || [])[0];
+  const facts = (c && c.flow ? [
+    ["search", (top("search") || {}).code || "–"],
+    ["index", (top("index") || {}).code || "–"],
+    ["vector", (top("vector") || {}).code || "–"],
+    ["specific words", c.specific_words.length],
+    c.decision && ["coder P(right)", c.decision.probability.toFixed(2)],
+    ["calls", r.calls],
+    r.seconds && ["time", r.seconds.toFixed(1) + "s"],
+    ["model", "none (Jev off)"],
+  ] : c ? [
     ["search", c.votes.search || "–"],
     ["index", c.votes.index || "–"],
     ["tree", c.votes.tree || "–"],
@@ -122,16 +134,28 @@ const WALK_NOTE = "Each level is one call: every kept path's node is asked at on
 export const FLOW_NOTE = {
   jev: "Code built the closed list and owns every gate and action; Jev filled the one highlighted slot.",
   off: "No model ran. The same agent, with its one swappable slot filled by three classical experts.",
+  flow: "No model ran. The same agent, with its one swappable slot filled by a flow of classical agents.",
 };
 
 function renderAgent(r, description) {
   const f = agentFlow(r, { surface: "classify", words: description.split(/\s+/).filter(Boolean).length });
   $("flow-card").hidden = !f;
-  $("flow-note").textContent = f ? (f.jev ? FLOW_NOTE.jev : FLOW_NOTE.off) : "";
+  $("flow-note").textContent = f ? (f.jev ? FLOW_NOTE.jev : r.classical && r.classical.flow ? FLOW_NOTE.flow
+    : FLOW_NOTE.off) : "";
   renderFlow($("flow"), f);
 }
 
 function renderWalk(r) {
+  const ranking = flowRanking(r.classical);
+  if (ranking) {
+    // Jev off's flow: the nodes as they ran, then the ranker's order, with what moved each candidate.
+    $("walk-card").hidden = false;
+    $("walk-title").textContent = "How the flow ranked the candidates (no model)";
+    $("walk-note").textContent = "Three retrievers proposed candidates in parallel; fusion made one closed list; the " +
+      "ranker gave each a P(right) from code-computed features (the largest are listed under each); the coder then " +
+      "acted on the highlighted one or held. Bars are the ranker's own numbers, not a model's.";
+    return renderFlowRanking($("walk"), ranking);
+  }
   const ts = r.classical && r.classical.tree_search;
   if (ts) {
     // Jev off's tree expert: a uniform-cost search, drawn like Jev's walk so the two can be compared.
@@ -379,15 +403,22 @@ function loadAgents() {
   if (agentsLoaded) return;
   agentsLoaded = true;
   api("GET", "/agents").then((specs) => {
-    $("agents").replaceChildren(...specs.map((spec) => {
-      const card = agentCard(spec);
-      const box = el("div", "agent");
-      const head = el("p", "agent-title", card.title + " ");
-      head.append(el("span", "agent-arch", card.badge));
-      const dl = el("dl");
-      for (const [k, v] of card.rows) dl.append(el("dt", "", k), el("dd", "", v));
-      box.append(head, dl);
-      return box;
+    $("agents").replaceChildren(...agentGroups(specs).map((group) => {
+      const section = el("section", "agent-group");
+      section.append(el("h3", "", group.title), el("p", "muted small", group.note));
+      const grid = el("div", "agents-grid");
+      grid.append(...group.specs.map((spec) => {
+        const card = agentCard(spec);
+        const box = el("div", "agent");
+        const head = el("p", "agent-title", card.title + " ");
+        head.append(el("span", "agent-arch", card.badge));
+        const dl = el("dl");
+        for (const [k, v] of card.rows) dl.append(el("dt", "", k), el("dd", "", v));
+        box.append(head, dl);
+        return box;
+      }));
+      section.append(grid);
+      return section;
     }));
   }).catch((error) => { agentsLoaded = false; $("agents").replaceChildren(el("p", "muted small", error.message)); });
 }

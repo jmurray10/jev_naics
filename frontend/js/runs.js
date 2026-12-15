@@ -8,6 +8,7 @@ export const RUNS = [
   { mode: "search", label: "Search + Jev pick", jev: true },
   { mode: "full", label: "Tree walk (Jev)", jev: true },
   { mode: "classical", label: "Panel · utility", jev: false },
+  { mode: "classical_flow", label: "Flow · retrieve, rank, code", jev: false },
   { mode: "classical_tree", label: "Tree-walk agent · goal-based", jev: false },
   { mode: "classical_search", label: "Search agent · simple reflex", jev: false },
 ];
@@ -40,11 +41,11 @@ export function runSummary(rows) {
 }
 
 // Run all follows the Jev toggle: Jev off runs only the no-model runs, so it never makes a Jev call; Jev on runs all
-// six, so the two kinds can be compared.
+// seven, so the two kinds can be compared.
 export const runsFor = (jev) => RUNS.filter((x) => jev === "on" || !x.jev);
 
-// What a run had picked before it held: a single expert's pick, the vote's candidate, or Jev's most probable
-// finalist. A hold is not "nothing": it is a pick that did not clear its bar or a check.
+// What a run had picked before it held: a single expert's pick, the vote's or the coder's candidate, or Jev's most
+// probable finalist. A hold is not "nothing": it is a pick that did not clear its bar or a check.
 export function heldPick(r) {
   if (!r || (r.gate === "auto_act" && r.code)) return null;
   const c = r.classical || {};

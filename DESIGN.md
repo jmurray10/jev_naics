@@ -122,7 +122,10 @@ search's own.
 name and architecture) and the panel's expected utilities; `GET /v1/agents` serves every classical agent's PEAS spec
 from `backend/agents/classical/` (the API image copies those files; the loader checks their eval paths in source
 checkouts only, since the image does not ship the experiments). The page labels each Jev-off run as its agent and
-shows the specs in a panel. Design: docs/CLASSICAL_AGENTS_PEAS.md.
+shows the specs in a panel, in two groups: revision 1 (the panel, Jev off's decider) and revision 2's flow
+(`group: flow`, the nodes of `backend/agents/classical/pipeline.yaml`, run by `mode: "classical_flow"`, whose
+response's `classical.flow` carries each node's trace and the ranked candidates). Design:
+docs/CLASSICAL_AGENTS_PEAS.md.
 
 **Single-expert runs and Run all.** `classical_tree` and `classical_search` run one classical expert alone, each
 acting only when its own confidence (the tree's path probability, search's score margin) clears a measured bar

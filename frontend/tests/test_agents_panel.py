@@ -45,3 +45,13 @@ def test_every_agent_has_a_readable_name() -> None:
     for name, title in (("panel", "Panel"), ("search", "Search agent"), ("index", "Index agent"),
                         ("tree_walk", "Tree-walk agent"), ("assist", "Assist agent"), ("learning", "Learning agent")):
         assert call("agentTitle", name) == title
+
+
+def test_the_agents_are_grouped_into_the_panel_and_the_flow() -> None:
+    specs = [{"name": "panel", "group": "panel"}, {"name": "ranker", "group": "flow"},
+             {"name": "coder", "group": "flow"}, {"name": "learning"}]
+    groups = call("agentGroups", specs)
+    assert [g["key"] for g in groups] == ["panel", "flow"]
+    assert [s["name"] for s in groups[0]["specs"]] == ["panel", "learning"]
+    assert [s["name"] for s in groups[1]["specs"]] == ["ranker", "coder"]
+    assert call("agentTitle", "vector_retriever") == "Vector retriever"

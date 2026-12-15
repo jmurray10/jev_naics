@@ -29,6 +29,20 @@ function classicalGates(c) {
   return ordered(specs, fired === "auto_act" ? null : fired);
 }
 
+// The flow's gates (classical.classify_flow), in the order it checks them.
+function flowGates(c) {
+  const n = (c.specific_words || []).length;
+  const d = c.decision;
+  const specs = [
+    ["Search ran", ["service_error"]],
+    ["Industries matched", ["no_match"]],
+    [`At least ${c.min_specific_words ?? 3} specific Census words (${n})`, ["too_vague"]],
+    [d ? `The coder's P(right) ≥ ${d.bar} (P ${d.probability.toFixed(2)})` : "The coder's P(right) clears its bar",
+      ["low_probability"]],
+  ];
+  return ordered(specs, c.outcome === "auto_act" ? null : c.outcome);
+}
+
 // Gates whose order is known: before the one that fired passed, after it were not reached.
 function ordered(specs, fired) {
   const at = fired ? specs.findIndex(([, reasons]) => reasons.includes(fired)) : -1;
@@ -76,7 +90,12 @@ export function agentFlow(r, ctx = {}) {
     lines: ["The broker's description", ...(ctx.words ? [`${ctx.words} words`] : [])] };
 
   let sensors;
-  if (c) {
+  if (c && c.flow) {
+    sensors = ["Search retriever: Postgres full-text", "Index retriever: Census index entries",
+      "Vector retriever: every industry's text", "Fused into one closed list (reciprocal rank fusion)",
+      `${(c.specific_words || []).length} specific Census words`,
+      ...(c.readings || []).map((x) => `read "${x.typed}" as ${x.read.join(", ")} (Lesk)`)];
+  } else if (c) {
     sensors = [searched ? `Postgres full-text search: ${searched} candidate${searched === 1 ? "" : "s"}` : "Postgres full-text search",
       "Census index entries", "NAICS tree: 1,012 industries", `${(c.specific_words || []).length} specific Census words`,
       ...(c.readings || []).map((x) => `read "${x.typed}" as ${x.read.join(", ")} (Lesk)`)];
@@ -92,7 +111,13 @@ export function agentFlow(r, ctx = {}) {
 
   const agentName = c && c.agent ? agentTitle(c.agent.name).toLowerCase() : null;
   const eu = c && c.decision && c.decision.expected_utility;
-  const decide = c && c.single ? {
+  const decide = c && c.flow ? {
+    title: "Decide: the flow, the ranker then the coder (utility; no model)",
+    lines: [...(c.flow.ranked || []).slice(0, 3).map((x, i) => `${i + 1}. ${x.code} (P ${pct(x.p)})`),
+      ...(c.decision ? [`coder P(right) ${c.decision.probability.toFixed(2)} for ${c.decision.candidate}`] : []),
+      ...(eu ? [`EU(act) ${eu.act.toFixed(2)} vs EU(hold) ${eu.hold.toFixed(2)}`] : [])],
+    badge: "0 model calls",
+  } : c && c.single ? {
     title: c.agent ? `Decide: the ${agentName} alone (${c.agent.architecture}; no model)`
       : `Decide: the ${c.single.expert} expert alone (no model)`,
     lines: [`${c.single.expert} → ${c.single.candidate || "none"}`,
@@ -112,7 +137,7 @@ export function agentFlow(r, ctx = {}) {
     badge: `${calls} Jev call${calls === 1 ? "" : "s"}`,
   };
 
-  const gates = c ? classicalGates(c) : assist ? jevAssistGates(r) : jevClassifyGates(r);
+  const gates = c && c.flow ? flowGates(c) : c ? classicalGates(c) : assist ? jevAssistGates(r) : jevClassifyGates(r);
 
   let action;
   if (assist) {
@@ -209,4 +234,46 @@ export function renderTreeSearch(container, ts) {
     box.append(nodes);
     return box;
   }));
+}
+
+// The flow (classical_flow), node by node, then the ranker's order: each candidate's P(right) and the features that
+// moved it most. Every number is the response's own (code that ran), never a model's.
+export function flowRanking(c) {
+  if (!c || !c.flow) return null;
+  const nodes = (c.flow.trace || []).map((s) => `${s.node}${s.agents.length ? ` (${s.agents.join(", ")})` : ""} · ` +
+    `${s.ms} ms`);
+  const picked = c.decision && c.decision.candidate;
+  const ranked = (c.flow.ranked || []).map((x) => ({ code: x.code, title: x.title, p: x.p, kept: x.code === picked,
+    why: (x.why || []).slice(0, 3).map((w) => `${w.feature.replace(/_/g, " ")} ${w.contribution >= 0 ? "+" : ""}` +
+      `${w.contribution.toFixed(2)}`).join(" · ") }));
+  return { nodes, ranked };
+}
+
+export function renderFlowRanking(container, f) {
+  if (!f) {
+    container.replaceChildren();
+    return;
+  }
+  const head = el("div", "level");
+  head.append(el("p", "level-head", "Nodes, in order"));
+  for (const line of f.nodes) head.append(el("p", "flow-line", line));
+  const list = el("div", "level");
+  list.append(el("p", "level-head", "The ranker's order (P(right) per candidate)"));
+  const node = el("div", "node");
+  for (const x of f.ranked) {
+    const row = el("div", "opt" + (x.kept ? " kept" : ""));
+    const name = el("span", "name", x.title);
+    name.title = x.why ? `${x.title}: ${x.why}` : x.title;
+    const bar = el("div", "bar");
+    const fill = el("span");
+    fill.style.width = Math.max(1, Math.round(x.p * 100)) + "%";
+    bar.append(fill);
+    const mid = el("div");
+    mid.append(name, bar);
+    if (x.why) mid.append(el("p", "muted small", x.why));
+    row.append(el("code", "", x.code), mid, el("span", "p", pct(x.p)));
+    node.append(row);
+  }
+  list.append(node);
+  container.replaceChildren(head, list);
 }

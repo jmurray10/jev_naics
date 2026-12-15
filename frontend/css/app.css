@@ -244,7 +244,9 @@ table.runs td.vs.held-pick-wrong, table.runs td.vs.held { color: var(--muted); }
 
 /* The classical agents panel (Jev off): one card per agent's PEAS spec. */
 .agents-card summary { cursor: pointer; }
-.agents { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-top: 12px; }
+.agents { display: grid; gap: 18px; margin-top: 12px; }
+.agent-group h3 { font-size: 14px; margin: 0 0 2px; }
+.agents-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-top: 8px; }
 .agent { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px 12px; font-size: 12.5px; }
 .agent-title { font-weight: 600; font-size: 13.5px; margin-bottom: 6px; }
 .agent-arch { font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: var(--ok-soft); color: var(--ok); margin-left: 4px; }

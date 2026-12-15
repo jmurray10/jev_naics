@@ -47,6 +47,7 @@
        "type": "fully observable, deterministic, sequential, static, discrete"
       },
       "goal": "Reach the industry (a leaf of the NAICS tree) by the most probable path.",
+      "group": "panel",
       "name": "tree_walk",
       "performance": {
        "eval": "evals/full_naics.json",
@@ -98,6 +99,15 @@
      "goal": {
       "description": "What the agent is for, in one sentence.",
       "title": "Goal",
+      "type": "string"
+     },
+     "group": {
+      "description": "panel: revision 1, Jev off's decider (mode classical). flow: revision 2, a node of backend/agents/classical/pipeline.yaml (mode classical_flow, a comparison run).",
+      "enum": [
+       "panel",
+       "flow"
+      ],
+      "title": "Group",
       "type": "string"
      },
      "model": {
@@ -169,7 +179,8 @@
      "environment",
      "sensors",
      "actuators",
-     "thresholds"
+     "thresholds",
+     "group"
     ],
     "title": "AgentSpecOut",
     "type": "object"
@@ -2034,7 +2045,8 @@
        {
         "enum": [
          "search",
-         "tree"
+         "tree",
+         "ranker"
         ],
         "type": "string"
        },
@@ -2042,7 +2054,7 @@
         "type": "null"
        }
       ],
-      "description": "hybrid fallback: where the candidate came from (tree: a walk finalist search never returned; it has no search rank or score).",
+      "description": "hybrid fallback: where the candidate came from (tree: a walk finalist search never returned; it has no search rank or score). classical_flow: ranker (the candidate's place in the ranker's order; `p` is its P(right)).",
       "title": "Source"
      },
      "title": {
@@ -3679,7 +3691,7 @@
   "/agents": {
    "get": {
     "deprecated": true,
-    "description": "Jev off is a set of classical agents (no model): the panel (utility-based coordinator), the search agent (simple reflex), the index agent (model-based reflex), the tree-walk agent (goal-based: uniform-cost search), the assist agent, and the offline learning agent. Each is declared by a PEAS config, `backend/agents/classical/<name>/agent.yaml`; design and justification: docs/CLASSICAL_AGENTS_PEAS.md. **No model call, no cost.**",
+    "description": "Jev off is a set of classical agents (no model). Revision 1 (`group: panel`, Jev off's decider): the panel (utility-based coordinator), the search agent (simple reflex), the index agent (model-based reflex), the tree-walk agent (goal-based: uniform-cost search), the assist agent, and the offline learning agent. Revision 2 (`group: flow`, the classical_flow comparison run): the nodes of `backend/agents/classical/pipeline.yaml`, three retrievers, the ranker, and the coder. Each is declared by a PEAS config, `backend/agents/classical/<name>/agent.yaml`; design and justification: docs/CLASSICAL_AGENTS_PEAS.md. **No model call, no cost.**",
     "operationId": "legacy_listAgents",
     "responses": {
      "200": {
@@ -4170,7 +4182,7 @@
   },
   "/v1/agents": {
    "get": {
-    "description": "Jev off is a set of classical agents (no model): the panel (utility-based coordinator), the search agent (simple reflex), the index agent (model-based reflex), the tree-walk agent (goal-based: uniform-cost search), the assist agent, and the offline learning agent. Each is declared by a PEAS config, `backend/agents/classical/<name>/agent.yaml`; design and justification: docs/CLASSICAL_AGENTS_PEAS.md. **No model call, no cost.**",
+    "description": "Jev off is a set of classical agents (no model). Revision 1 (`group: panel`, Jev off's decider): the panel (utility-based coordinator), the search agent (simple reflex), the index agent (model-based reflex), the tree-walk agent (goal-based: uniform-cost search), the assist agent, and the offline learning agent. Revision 2 (`group: flow`, the classical_flow comparison run): the nodes of `backend/agents/classical/pipeline.yaml`, three retrievers, the ranker, and the coder. Each is declared by a PEAS config, `backend/agents/classical/<name>/agent.yaml`; design and justification: docs/CLASSICAL_AGENTS_PEAS.md. **No model call, no cost.**",
     "operationId": "listAgents",
     "responses": {
      "200": {
