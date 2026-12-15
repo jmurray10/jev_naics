@@ -123,9 +123,11 @@ def test_the_assist_dev_set_matches_its_measurement() -> None:
 # Measured 2026-12-14 (CALIBRATION.md, "Jev off on Live assist"): expected status -> Jev off's status.
 # With the reading and the experts' pick-list: ok-dental moved from PARTIAL to the pick-list, 621210 first. With
 # the theme check, conf-sw is no longer coded: the theme pick-list offers Software Publishers. With the learned
-# decision (round 2), ok-dental is coded 621210 (8 of 11 clear cases coded right, as Jev's assist does; 0 wrong).
-MEASURED = {"NEEDS_INFO->NEEDS_INFO": 13, "NEEDS_INFO->PARTIAL": 1, "CODED->CODED": 8,
-            "CODED->AMBIGUOUS": 1, "CODED->NEEDS_INFO": 2, "AMBIGUOUS_OR_PARTIAL->NEEDS_INFO": 2,
+# decision (round 2), ok-dental is coded 621210. Round 3: ok-hvac and ok-coffee coded right, and ok-saas gets the
+# software-or-service question offering 513210: 9 of 11 clear cases coded right (Jev's assist: 8), the other two on
+# a pick-list that offers the right code, 0 wrong.
+MEASURED = {"NEEDS_INFO->NEEDS_INFO": 13, "NEEDS_INFO->PARTIAL": 1, "CODED->CODED": 9,
+            "CODED->AMBIGUOUS": 2, "AMBIGUOUS_OR_PARTIAL->NEEDS_INFO": 2,
             "AMBIGUOUS_OR_PARTIAL->AMBIGUOUS": 1, "NEEDS_INFO_OR_PARTIAL->NEEDS_INFO": 1,
             "NEEDS_INFO_OR_PARTIAL->PARTIAL": 1}
 
@@ -208,3 +210,14 @@ def test_a_theme_veto_offers_the_industries_that_cover_the_theme() -> None:
     assert (r.status, r.naics, r.picklist["id"]) == ("AMBIGUOUS", None, "theme")
     assert r.picklist["options"][0]["code"] == "238220"
     assert "721310" not in [o["code"] for o in r.picklist["options"]]
+
+
+def test_software_sold_to_an_industry_gets_the_software_or_service_question() -> None:
+    from jev_naics.classical import SOFTWARE_QUESTION
+    from jev_naics.search_eval import with_readings
+
+    r = assess_classical("We sell subscriptions to our own cloud software that schedules appointments for hair salons.",
+                         searcher=with_readings(saved_searcher(ASSIST_CANDIDATES)))
+    assert (r.status, r.naics, r.picklist["id"], r.picklist["question"]) == (
+        "AMBIGUOUS", None, "software_or_service", SOFTWARE_QUESTION)
+    assert r.picklist["options"][0]["code"] == "513210"

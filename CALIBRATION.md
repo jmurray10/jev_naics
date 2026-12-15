@@ -560,6 +560,81 @@ fresh sealed split. The gold-labelled blind sets, reported only: refine_v2 22 ->
 refine_techenabled 8 right and 5 wrong either way, refine_shortmodern 8 -> 13 right (0 wrong either way). No set
 gained a wrong code.
 
+### Round 3 (2026-12-14): reading real text, a dictionary, and the software question
+
+| Constant | Value |
+|---|---|
+| `CLASSICAL_SPELL_MIN_CHARS` | 5 |
+| `CLASSICAL_SPELL_MAX_EDITS` | 2 (one edit below 9 letters) |
+| `CLASSICAL_READ_ENGLISH_SHARE` | 0.45 |
+| `CLASSICAL_DECISION_GOLD_WEIGHT` | 3 |
+| `CLASSICAL_SOFTWARE_VETO` | 0 (measured negative) |
+
+**Why.** On 1,000 real ExioNAICS tune profiles the reading fired 283 times, nearly all noise: "Inc." read as
+*included* 141 times, "org" as *organizations* 49, names read as words (Mack as *mackinaws*), "his" as *historical*.
+Its abbreviation channel was set on short synthetic text and had never met a company profile.
+
+**What changed in the reading** (`classical.read_abbreviations`), each a classical technique, each measured on the
+dev sets and the tune split only:
+
+| Change | Technique | Tune readings |
+|---|---|---|
+| skip a word capitalized mid-sentence (a name), and company boilerplate (inc, llc, org, ...) | named-entity cue (NLP M14) | |
+| the Census word read must itself be specific (IDF at least 2.5) | the vagueness rule's own measure | |
+| a spelling channel: the Census word within 1-2 edits ("vetrinary", "clinc", "resturant", "plumbng") | dynamic-programming edit distance (algos M8) | |
+| never "correct" an English word (Webster's 2nd, web2, public domain): "since" was read as *sine*, "three" as *tree* | the dictionary a noisy-channel corrector needs (NLP M3) | 283 -> 137 |
+| an English word ("fit", "his", "character") is an abbreviation only when its sense is at least 0.45 of the description's specific-word IDF; "vet" beside "small animals" is 1.00 | Lesk share | -> 62 |
+| a compound of two dictionary words ("wastewater", "tabletop") is no typo | word segmentation by matching (NLP M2) | -> 44 |
+| two edits only from 9 letters ("espresso", an 8-letter word the 1934 dictionary lacks, was read as *express*) | the dev typos' lengths | |
+
+What is left on tune is mostly right (British spellings such as *characterised*, *gov* as government, *metro*)
+with a few short names (SMI, UTI). The word list is rebuilt from any `web2` copy with:
+
+```
+python3 -c "import gzip; w=sorted({x.strip().lower() for x in open('/usr/share/dict/web2') if x.strip().isalpha() and len(x.strip())>=3}); open('backend/src/jev_naics/data/english_words.txt.gz','wb').write(gzip.compress('\n'.join(w).encode(),9,mtime=0))"
+```
+
+**The software signal.** Two features, `sw_cue` (the text sells software: software, platform, SaaS, app, cloud,
+subscription, API) and `sw_mismatch` (it does, but the candidate is not a software industry). In the regression they
+passed the harness only at a higher bar with fewer validation matches, so they stay out of it (`classical.SIGNALS`)
+and drive one thing: on Live assist, a hold whose candidate mismatches asks "Do customers subscribe to or license your
+own software, or do you provide the service yourselves?" (513210, or the candidate). A Classify veto on the same signal
+(`CLASSICAL_SOFTWARE_VETO`) lost a right dev code and 5 validation matches, so it is off.
+
+**Refitting.** The new reading changed features, so the weights were refit on the current pipeline. A plain refit
+passed only at 0.60 with 200-202 matches. Gold dev rows have clean labels and the ExioNAICS rows noisy ones (about
+30% wrong), so each gold row now counts `CLASSICAL_DECISION_GOLD_WEIGHT` times in the log-loss, a standard answer to
+label noise; chosen with the bar on validation under the harness:
+
+| Gold weight, bar | Dev right / wrong | Validation coded | Matches | Rate |
+|---|---|---|---|---|
+| 1, 0.60 | 30 / 0 | 412 | 202 | 49% |
+| **3, 0.60** | **33 / 0** | **437** | **211** | **48%** |
+| 5, 0.65 | 32 / 0 | 432 | 203 | 47% |
+| round 2 (baseline) | 30 / 0 | 417 | 196 | 47% |
+
+With 72 gold rows each refit moves a borderline dev case or two (gold 5 passed at 0.60 before the espresso fix, not
+after), so every refit goes through the harness. The weighted-majority expert weights were re-derived too (search
+0.9697, index and tree 0.0152).
+
+**Sealed.** No fresh public NAICS set was usable: `blackmlengineer/industrybench-naics-l6-graded` (about 12,400 test
+descriptions) has a placeholder licence and no stated source, and `skwolvie/caml_naics` is the Census index itself.
+So round 3's sealed set is ExioNAICS rows 0-1,999 (`sealed3`, the rows Jev ran on), read once before in round 0. It
+was read twice in round 3: once before the espresso fix (200 coded, 78 matches) and once for the final
+configuration:
+
+| Sealed3 (2,000) | Coded | Label matches | Match rate |
+|---|---|---|---|
+| Jev off, round 0 (first version) | 145 | 52 | 36% |
+| all three agree, round-3 reading | 146 | 54 | 37% |
+| **round 3, final** | **184** | **71** | **39% (32-46)** |
+| Jev, current assist (E14) | 1,138 | 579 | 51% |
+
+**Gold-labelled blind sets** (reporting only): refine_v2 23 -> 28 right (4 wrong either way); refine_shortmodern
+8 -> 15 right (0 wrong); refine_techenabled 8 right and 5 wrong either way on Classify, while on Live assist the
+software question is asked 26 times and offers the right code (513210) in 19. **Live assist dev**: 9 of 11 clear
+cases coded right (Jev's assist: 8), the other two on a pick-list that offers the right code, 0 wrong.
+
 ## The eval sets these thresholds are checked against
 
 Quoted from `backend/README.md`'s history sections (JEV-48, JEV-50, JEV-52, JEV-53), all live on

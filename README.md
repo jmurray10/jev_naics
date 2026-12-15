@@ -109,7 +109,10 @@ run on, Jev off coded 7% with about a third matching a dataset label, against Je
 (CALIBRATION.md, "Jev off at scale"). Its decision now also has a learned check (a logistic
 regression over numbers code computes, trained on the evals; still no model), kept only as far as a
 regression harness allows: no clean dev case may become wrong. Two rounds of that loop took it from 139
-to 178 label matches on 5,669 held-out profiles, with no new wrong code on the gold-labelled sets. Details and the measured trade-offs: CALIBRATION.md,
+to 178 label matches on 5,669 held-out profiles, with no new wrong code on the gold-labelled sets. A third
+taught its reading real text (a public-domain dictionary and a spelling channel) and added a fixed
+"your own software, or the service?" question; on Live assist's dev set it now codes 9 of 11 clear
+descriptions right, one more than Jev's assist, and offers the right code on the other two. Details and the measured trade-offs: CALIBRATION.md,
 "Jev off refinements" and "The theme check".
 
 **See how the agents navigate:** [docs/HOW_THE_AGENT_NAVIGATES.md](docs/HOW_THE_AGENT_NAVIGATES.md)

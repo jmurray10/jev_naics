@@ -76,6 +76,20 @@ CLASSICAL_READ_MIN_CHARS = 3
 CLASSICAL_READ_MIN_GAIN = 5
 CLASSICAL_READ_MARGIN = 1.5
 CLASSICAL_READ_MAX = 3
+# Round 3 adds a spelling channel to the reading (classical.read_abbreviations): a typed word of at least
+# CLASSICAL_SPELL_MIN_CHARS letters that the Census text lacks, is not an English word (web2), and no abbreviation
+# explains is read as the Census word within CLASSICAL_SPELL_MAX_EDITS edits (one edit below 9 letters), by
+# dynamic-programming edit distance. Chosen 2026-12-14 from the dev sets' typos ("clinc" is 5 letters; every typo
+# 2 edits from its Census word is 9 letters or more: "vetrinary", "resturant", "vacinations", "conditoning"); at 8
+# letters "espresso", a word the 1934 dictionary lacks, was read as "express". Checked on the ExioNAICS tune split;
+# CALIBRATION.md, "Round 3".
+CLASSICAL_SPELL_MIN_CHARS = 5
+# A typed word that is itself an English word (web2) is read as an abbreviation only when its sense's Lesk overlap
+# is at least CLASSICAL_READ_ENGLISH_SHARE of the description's specific-word IDF. Measured 2026-12-14 on the dev
+# sets and the ExioNAICS tune split: the English words wrongly read ("fit", "his", "came", "character", "total",
+# "super") all had a share of 0.40 or less; "vet" beside "small animals" had 1.00 and beside "horses" 0.50.
+CLASSICAL_READ_ENGLISH_SHARE = 0.45
+CLASSICAL_SPELL_MAX_EDITS = 2
 # Jev off's fit check on the theme (classical.theme_words): semantic role labeling's split, done with a
 # hand-written pattern. The theme is the description up to its first role word (for, to, with, at, in, ...): the
 # activity and what it acts on, before the beneficiary, location, and manner. A unanimous pick whose Census text
@@ -111,34 +125,44 @@ CLASSICAL_HEAD_CHECK = 0
 CLASSICAL_DECISION = 1
 CLASSICAL_ACT_PROBABILITY = 0.6
 CLASSICAL_DECISION_L2 = 0.01
+# Round 3 (CALIBRATION.md, "Round 3"): the reading gained guards and a spelling channel, which changed some features,
+# so the weights were refit on the current pipeline. Gold dev rows have clean labels and the ExioNAICS rows noisy ones
+# (about 30% wrong), so each gold row's log-loss counts CLASSICAL_DECISION_GOLD_WEIGHT times (a weighted loss, chosen
+# with the bar on validation among 1, 3 and 5 under the harness rule): 3 at 0.60 gives dev 33 right, 0 wrong and
+# validation 437 coded, 211 matches (48%); 1 passes at 0.60 with 202, 5 only at 0.65 with 203. Each refit moves a
+# borderline dev case or two: with 72 gold rows the fit is sensitive, so every refit goes through the harness.
+CLASSICAL_DECISION_GOLD_WEIGHT = 3
+# Round 3's software veto (classical._act_on_decision), spiked behind this switch: hold when the text sells software
+# (classical._SOFTWARE_CUES) but the candidate is not a software industry. CALIBRATION.md, "Round 3".
+CLASSICAL_SOFTWARE_VETO = 0
 CLASSICAL_DECISION_WEIGHTS: dict[str, float] = {
-    "bias": -8.6213,
-    "agree2": -0.0298,
-    "agree3": 0.237,
-    "search_named": 0.4105,
-    "index_named": -0.1106,
-    "tree_named": 0.1443,
-    "search_margin": 2.2035,
-    "search_score": 1.9804,
-    "index_share": 1.4138,
-    "theme_coverage": 0.8968,
-    "tree_p": -2.6114,
-    "words": -3.8508,
-    "reading": 0.1064,
-    "top_score": 2.3633,
-    "max_idf": 0.9972,
-    "idf_mass": 4.1436,
-    "theme_n": 0.6321,
-    "oov_share": 1.2381,
-    "full_coverage": 1.5484,
+    "bias": -11.7936,
+    "agree2": -0.0178,
+    "agree3": 0.3164,
+    "search_named": 0.0272,
+    "index_named": 0.1425,
+    "tree_named": 0.4453,
+    "search_margin": 2.4331,
+    "search_score": 4.1254,
+    "index_share": 0.9716,
+    "theme_coverage": 0.9542,
+    "tree_p": -3.6652,
+    "words": -4.228,
+    "reading": 0.3891,
+    "top_score": 1.5355,
+    "max_idf": 1.2513,
+    "idf_mass": 5.8249,
+    "theme_n": 0.5898,
+    "oov_share": 1.2332,
+    "full_coverage": 3.1398,
 }
 # Jev off on Live assist orders its experts' pick-list by Go-with-Weighted-Majority (algorithms Module 12): every
-# expert starts at weight 1 and is halved on each mistake over the dev cases with a gold code (full_naics,
-# messy_dev, assist_dev: 61 cases), then normalised. Learned 2026-12-14 with the reading above: search 19
-# mistakes, tree 25, index 26, so search's weight dominates. The weights only order the broker's options; they
-# never act. search_eval.learn_expert_weights re-derives them and a test checks they match (the critic is the
-# deterministic evals, never a model).
-CLASSICAL_EXPERT_WEIGHTS = {"search": 0.9771, "index": 0.0076, "tree": 0.0153}
+# expert starts at weight 1 and is halved on each mistake over the dev cases with a gold code (full_naics, messy_dev,
+# assist_dev: 61 cases), then normalised. Learned 2026-12-14; re-derived in round 3, when the reading changed what the
+# experts read (search 0.9771 -> 0.9697): search's weight still dominates. The weights only order the broker's
+# options; they never act. search_eval.learn_expert_weights re-derives them and a test checks they match (the critic
+# is the deterministic evals, never a model).
+CLASSICAL_EXPERT_WEIGHTS = {"search": 0.9697, "index": 0.0152, "tree": 0.0152}
 # The Census-exclusion veto: hold when the description matches one of the agreed industry's own exclusions
 # (classical.phrase_score) at this or more. Of the 26 unanimous dev picks, the 24 right ones matched an
 # exclusion at most 5.93 (long-haul truckload vs 484122 less-than-truckload); the CPA firm, coded 541213 by

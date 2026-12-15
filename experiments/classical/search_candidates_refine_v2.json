@@ -7243,6 +7243,68 @@
     "snippet": "lodging; Automobile courts, lodging; Health spas (i.e., physical <b>fitness</b> facilities) with accommodations; Hotel management services (i.e., providing management … and/or other health spa facilities (i.e., resorts); Hotels, <b>membership</b>; Hotels, resort, without casinos; Hotels, seasonal, without casinos; <b>Membership</b>"
    }
   ],
+  "DENTIST OFFICE 2 DENTISTS 4 HYGEINISTS CLEANINGS FILLINGS CROWNS hygienists": [
+   {
+    "code": "621210",
+    "title": "Offices of Dentists",
+    "rank": 0.673404,
+    "snippet": "operate private or group practices in their own <b>offices</b> (e.g., centers, clinics) or in the facilities of others … dentistry. Index: DDSs' (doctors of dental surgery) <b>offices</b> (e.g., centers, clinics); Dental surgeons' <b>offices</b> (e.g., centers, clinics); <b>Dentists</b>"
+   },
+   {
+    "code": "621399",
+    "title": "Offices of All Other Miscellaneous Health Practitioners",
+    "rank": 0.596613,
+    "snippet": "comprises establishments of independent health practitioners (except physicians; <b>dentists</b>; chiropractors; optometrists; mental health specialists; physical, occupational, and speech … operate private or group practices in their own <b>offices</b> (e.g., centers, clinics) or in the facilities of others"
+   },
+   {
+    "code": "332119",
+    "title": "Metal Crown, Closure, and Other Metal Stamping (except Automotive)",
+    "rank": 0.591577,
+    "snippet": "comprises establishments primarily engaged in (1) stamping metal <b>crowns</b> and closures, such as bottle caps and home canning … lids and rings, and/or (<b>2</b>) manufacturing other unfinished metal stampings and spinning unfinished metal products (except automotive, cans"
+   },
+   {
+    "code": "561110",
+    "title": "Office Administrative Services",
+    "rank": 0.431395,
+    "snippet": "providing a range of day-to-day <b>office</b> administrative services, such as financial planning; billing and recordkeeping; personnel … except complete operation of client's business); Managing <b>offices</b> of <b>dentists</b>; Managing <b>offices</b> of physicians and surgeons; Managing"
+   },
+   {
+    "code": "339116",
+    "title": "Dental Laboratories",
+    "rank": 0.401899,
+    "snippet": "industry comprises establishments primarily engaged in manufacturing dentures, <b>crowns</b>, bridges, and orthodontic appliances customized for individual application. Index"
+   },
+   {
+    "code": "561740",
+    "title": "Carpet and Upholstery Cleaning Services",
+    "rank": 0.375972,
+    "snippet": "This industry comprises establishments primarily engaged in <b>cleaning</b> and dyeing used rugs, carpets, and upholstery. Index: Carpet <b>cleaning</b> … customers' premises; Carpet <b>cleaning</b> plants; Carpet <b>cleaning</b> services; <b>Cleaning</b> carpets; <b>Cleaning</b> plants, carpet and rug; <b>Cleaning</b> rugs; <b>Cleaning</b>"
+   },
+   {
+    "code": "541211",
+    "title": "Offices of Certified Public Accountants",
+    "rank": 0.315543,
+    "snippet": "attest to compliance with generally accepted accounting practices. <b>Offices</b> of certified public accountants (CPAs) may provide … following accounting services: (1) auditing financial statements; (<b>2</b>) designing accounting systems; (3) preparing financial statements; (<b>4</b>) developing budgets"
+   },
+   {
+    "code": "541191",
+    "title": "Title Abstract and Settlement Offices",
+    "rank": 0.312803,
+    "snippet": "This U.S. industry comprises establishments (except <b>offices</b> of lawyers and attorneys) primarily engaged in one or more … gather information relating to real estate titles; (<b>2</b>) preparing documents necessary for the transfer of the title, financing"
+   },
+   {
+    "code": "922150",
+    "title": "Parole Offices and Probation Offices",
+    "rank": 0.311665,
+    "snippet": "government establishments primarily engaged in judicially administering probation <b>offices</b>, parole <b>offices</b> and boards, and pardon boards. Index: Pardon … boards and <b>offices</b>; Parole <b>offices</b>, publicly administered; Probation <b>offices</b>, publicly administered; Public parole <b>offices</b>; Public probation <b>offices</b>; Rehabilitation"
+   },
+   {
+    "code": "541120",
+    "title": "Offices of Notaries",
+    "rank": 0.292547,
+    "snippet": "This industry comprises establishments (except <b>offices</b> of lawyers and attorneys) primarily engaged in drafting, approving, and executing legal"
+   }
+  ],
   "we do roofing resi and comm tear offs reroofs flat roofs tpo some repairs commercial": [
    {
     "code": "238160",
@@ -7367,24 +7429,30 @@
     "snippet": "seating, seats, seat frames, seat belts, and interior <b>trimmings</b>. Index: Aircraft seats manufacturing; Automobile seat covers manufacturing; Automobile … seat frames, metal, manufacturing; Automobile <b>trimmings</b>, textile, manufacturing; Motor vehicle interior systems (e.g., headliners, panels, seats, <b>trims</b>) manufacturing"
    }
   ],
-  "We do custom softwear programing and mobile app developmnt for clients, small team of 6 devs applications": [
+  "We do custom softwear programing and mobile app developmnt for clients, small team of 6 devs applications development": [
    {
     "code": "541511",
     "title": "Custom Computer Programming Services",
-    "rank": 0.837492,
+    "rank": 0.905407,
     "snippet": "primarily engaged in writing, modifying, testing, and supporting <b>software</b> to meet the needs of a particular <b>customer</b>. Index … <b>Applications</b> <b>software</b> <b>programming</b> services, <b>custom</b> computer; Computer <b>program</b> or <b>software</b> <b>development</b>, <b>custom</b>; Computer <b>programming</b> services, <b>custom</b>; Computer <b>software</b>"
    },
    {
     "code": "513210",
     "title": "Software Publishers",
-    "rank": 0.768837,
+    "rank": 0.834421,
     "snippet": "This industry comprises establishments primarily engaged in <b>software</b> <b>publishing</b>. Establishments in this industry carry out operations necessary … producing and distributing computer <b>software</b>, such as designing, providing documentation, assisting in installation, and providing support services"
    },
    {
     "code": "611430",
     "title": "Professional and Management Development Training",
-    "rank": 0.617356,
+    "rank": 0.760105,
     "snippet": "duration courses and seminars for management and professional <b>development</b>. Training for career <b>development</b> may be provided directly … individuals or through employers' training <b>programs</b>, and courses may be <b>customized</b> or modified to meet the special needs"
+   },
+   {
+    "code": "926110",
+    "title": "Administration of General Economic Programs",
+    "rank": 0.615974,
+    "snippet": "establishments primarily engaged in the administration, promotion, and <b>development</b> of economic resources, including business, industry, and tourism. Included … this industry are government establishments responsible for the <b>development</b> of general statistical data and analyses and promotion"
    },
    {
     "code": "611420",
@@ -7393,10 +7461,10 @@
     "snippet": "except computer repair), such as instruction in computer <b>programming</b>, <b>software</b> <b>applications</b>, computerized business systems, computer electronics technology, computer … diverse settings, such as the establishment's or <b>client</b>'s training facilities, educational institutions, the workplace"
    },
    {
-    "code": "926110",
-    "title": "Administration of General Economic Programs",
-    "rank": 0.544095,
-    "snippet": "establishments primarily engaged in the administration, promotion, and <b>development</b> of economic resources, including business, industry, and tourism. Included … this industry are government establishments responsible for the <b>development</b> of general statistical data and analyses and promotion"
+    "code": "925110",
+    "title": "Administration of Housing Programs",
+    "rank": 0.56368,
+    "snippet": "engaged in the administration and planning of housing <b>programs</b>. Index: Building standards agencies, government; Housing authorities, nonoperating; Housing … <b>programs</b>, planning and <b>development</b>, government"
    },
    {
     "code": "711211",
@@ -7405,90 +7473,208 @@
     "snippet": "This U.S. industry comprises professional or semiprofessional sports <b>teams</b> or clubs primarily engaged in participating in live sporting … events. Index: Baseball clubs, professional or semiprofessional; Baseball <b>teams</b>, professional or semiprofessional; Basketball clubs, professional or semiprofessional; Basketball"
    },
    {
-    "code": "925110",
-    "title": "Administration of Housing Programs",
-    "rank": 0.497568,
-    "snippet": "engaged in the administration and planning of housing <b>programs</b>. Index: Building standards agencies, government; Housing authorities, nonoperating; Housing … <b>programs</b>, planning and <b>development</b>, government"
-   },
-   {
     "code": "924110",
     "title": "Administration of Air and Water Resource and Solid Waste Management Programs",
-    "rank": 0.427628,
+    "rank": 0.450632,
     "snippet": "regulation, and enforcement of air and water resource <b>programs</b>; (2) the administration and regulation of solid waste management … <b>programs</b>; (3) the administration and regulation of water and air pollution control and prevention <b>programs</b>; (4) the administration"
    },
    {
-    "code": "518210",
-    "title": "Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services",
-    "rank": 0.42023,
-    "snippet": "infrastructure, data processing services, Web hosting services (except <b>software</b> <b>publishing</b>), and related services, including streaming support services (except … processing and specialized reports from data supplied by <b>clients</b> or provide automated data processing and data entry services"
+    "code": "925120",
+    "title": "Administration of Urban Planning and Community and Rural Development",
+    "rank": 0.446283,
+    "snippet": "engaged in the administration and planning of the <b>development</b> of urban and rural areas. Included in this industry … government zoning boards and commissions. Index: Community <b>development</b> agencies, government; County <b>development</b> agencies; Land redevelopment agencies, government; Redevelopment"
    },
    {
-    "code": "459930",
-    "title": "Manufactured (Mobile) Home Dealers",
-    "rank": 0.417912,
-    "snippet": "retailing new and/or used manufactured homes (i.e., <b>mobile</b> homes), parts, and equipment. Index: Manufactured (<b>mobile</b>) home dealers; <b>Mobile</b> … home dealers, manufactured; Used manufactured (<b>mobile</b>) home dealers"
+    "code": "923120",
+    "title": "Administration of Public Health Programs",
+    "rank": 0.422953,
+    "snippet": "planning, administration, and coordination of public health <b>programs</b> and services, including environmental health activities, mental health, categorical health … <b>programs</b>, health statistics, and immunization services. Government establishments primarily engaged in conducting public health-related inspections are included"
    }
   ],
-  "tax prep preparations": [
+  "FOOD TRUCK SELLS TACOS AND BURRITOS AT EVENTS AND OFFICE PARKS tacks": [
    {
-    "code": "541213",
-    "title": "Tax Preparation Services",
-    "rank": 0.826054,
-    "snippet": "establishments (except offices of CPAs) engaged in providing <b>tax</b> return <b>preparation</b> services without also providing accounting, bookkeeping, billing … payroll processing services. Basic knowledge of <b>tax</b> law and filing requirements is required. Index: Income <b>tax</b> compilation services"
+    "code": "722310",
+    "title": "Food Service Contractors",
+    "rank": 0.454068,
+    "snippet": "This industry comprises establishments primarily engaged in providing <b>food</b> services at institutional, governmental, commercial, or industrial locations … time. The establishments of this industry provide <b>food</b> services for the convenience of the contracting organization"
    },
    {
-    "code": "541219",
-    "title": "Other Accounting Services",
-    "rank": 0.290433,
-    "snippet": "CPAs) engaged in providing accounting services (except <b>tax</b> return <b>preparation</b> services only or payroll services only). These establishments … also provide <b>tax</b> return <b>preparation</b> or payroll services. Accountant (except CPA) offices, bookkeeper offices, and billing offices"
+    "code": "812930",
+    "title": "Parking Lots and Garages",
+    "rank": 0.430295,
+    "snippet": "This industry comprises establishments primarily engaged in providing <b>parking</b> space for motor vehicles, usually on an hourly, daily … monthly basis and/or valet <b>parking</b> services. Index: Automobile <b>parking</b> garages or lots; Garages, automobile <b>parking</b>; <b>Parking</b> garages, automobile"
    },
    {
-    "code": "541214",
-    "title": "Payroll Services",
-    "rank": 0.274046,
-    "snippet": "that information to generate paychecks, payroll reports, and <b>tax</b> filings. These establishments may use data processing and tabulating"
+    "code": "721211",
+    "title": "RV (Recreational Vehicle) Parks and Campgrounds",
+    "rank": 0.423597,
+    "snippet": "snack bars. Index: Campgrounds; Campsites; Recreational vehicle <b>parks</b>; RV (recreational vehicle) <b>parks</b>; Travel trailer campsites"
    },
    {
-    "code": "611691",
-    "title": "Exam Preparation and Tutoring",
-    "rank": 0.262916,
-    "snippet": "industry comprises establishments primarily engaged in offering <b>preparation</b> for standardized examinations and/or academic tutoring services. Index: Academic tutoring … services; Adult literacy instruction; College board <b>preparation</b> centers; College entrance exam <b>preparation</b> instruction; Exam <b>preparation</b> and tutoring online"
+    "code": "713110",
+    "title": "Amusement and Theme Parks",
+    "rank": 0.410581,
+    "snippet": "industry comprises establishments, known as amusement or theme <b>parks</b>, primarily engaged in operating a variety of attractions, such … others on a concession basis. Index: Amusement <b>parks</b> (e.g., theme, water); <b>Parks</b> (e.g., theme, water), amusement; Piers, amusement"
    },
    {
-    "code": "561410",
-    "title": "Document Preparation Services",
-    "rank": 0.249645,
-    "snippet": "secretarial services. Index: Desktop publishing services (i.e., document <b>preparation</b> services); Dictation services; Document <b>preparation</b> services; Document transcription services"
+    "code": "722330",
+    "title": "Mobile Food Services",
+    "rank": 0.401555,
+    "snippet": "this industry are establishments primarily engaged in providing <b>food</b> services from vehicles, such as hot dog carts … cream <b>trucks</b>. Index: Beverage stands, nonalcoholic, mobile; Canteens, mobile; Coffee carts, mobile; Concession snack stands, mobile; <b>Food</b> carts"
    },
    {
-    "code": "311991",
-    "title": "Perishable Prepared Food Manufacturing",
-    "rank": 0.245303,
-    "snippet": "industry comprises establishments primarily engaged in manufacturing perishable <b>prepared</b> foods, such as salads, sandwiches, <b>prepared</b> meals, fresh pizza … slaw, fresh, manufacturing; Egg noodles, fresh, manufacturing; Food, <b>prepared</b>, perishable, packaged for individual resale; Fruit, cut or peeled"
+    "code": "484210",
+    "title": "Used Household and Office Goods Moving",
+    "rank": 0.400974,
+    "snippet": "primarily engaged in providing local or long-distance <b>trucking</b> of used household, used institutional, or used commercial furniture … moving, used; Motor freight carrier, used household goods; <b>Trucking</b> used household, <b>office</b>, or institutional furniture and equipment; Used"
    },
    {
-    "code": "921130",
-    "title": "Public Finance Activities",
-    "rank": 0.24143,
-    "snippet": "financial administration activities, such as monetary policy; <b>tax</b> administration and collection; custody and disbursement of funds; debt … retirement trust fund administration. Index: Assessor's offices, <b>tax</b>; Board of Governors, Federal Reserve; Budget agencies, government; Controllers"
+    "code": "712190",
+    "title": "Nature Parks and Other Similar Institutions",
+    "rank": 0.398642,
+    "snippet": "tourist attractions); Conservation areas; Interpretive centers, nature; National <b>parks</b>; Natural wonder tourist attractions (e.g., caverns, waterfalls); Nature centers … Nature <b>parks</b>; Nature preserves; Nature reserves; <b>Parks</b>, national; <b>Parks</b>, nature; Provincial <b>parks</b>; Waterfalls (i.e., natural wonder tourist attractions"
    },
    {
-    "code": "311941",
-    "title": "Mayonnaise, Dressing, and Other Prepared Sauce Manufacturing",
-    "rank": 0.237736,
-    "snippet": "sauce, tartar sauce, Worcestershire sauce, and other <b>prepared</b> sauces (except tomato-based and gravy). Index: Cheese based salad … except cheese and sour cream based) manufacturing; Horseradish, <b>prepared</b> sauce, manufacturing; Mayonnaise manufacturing; Mayonnaise, imitation or substitute, manufacturing"
+    "code": "445298",
+    "title": "All Other Specialty Food Retailers",
+    "rank": 0.378637,
+    "snippet": "comprises establishments primarily engaged in retailing miscellaneous specialty <b>foods</b> (except fruit and vegetables, meat, fish, seafood, confections, nuts … premises. Index: Bottled water providers, direct <b>selling</b>; Coffee and tea (i.e., packaged) stores; Dairy product stores"
    },
    {
-    "code": "115112",
-    "title": "Soil Preparation, Planting, and Cultivating",
-    "rank": 0.230803,
-    "snippet": "comprises establishments primarily engaged in performing a soil <b>preparation</b> activity or crop production service, such as plowing, fertilizing … seed bed <b>preparation</b>, planting, cultivating, and crop protecting services. Index: Aerial crop dusting or spraying (i.e., using specialized"
+    "code": "711310",
+    "title": "Promoters of Performing Arts, Sports, and Similar Events with Facilities",
+    "rank": 0.365872,
+    "snippet": "promoting, and/or managing live performing arts productions, sports <b>events</b>, and similar <b>events</b>, such as state fairs, county fairs … show promoters with facilities; Arena operators; Arts <b>event</b> managers with facilities; Arts <b>event</b> organizers with facilities; Arts <b>event</b>"
    },
    {
-    "code": "561440",
-    "title": "Collection Agencies",
-    "rank": 0.228961,
-    "snippet": "services; Debt collection services; Delinquent account collection services; <b>Tax</b> collection services on a contract or fee basis"
+    "code": "711320",
+    "title": "Promoters of Performing Arts, Sports, and Similar Events without Facilities",
+    "rank": 0.35626,
+    "snippet": "promoting, and/or managing live performing arts productions, sports <b>events</b>, and similar <b>events</b>, such as state fairs, county fairs … without facilities; Air show promoters without facilities; Arts <b>event</b> managers without facilities; Arts <b>event</b> organizers without facilities; Arts"
+   }
+  ],
+  "auto body shop collison repair paint dents bumpers insurance claims collision": [
+   {
+    "code": "811121",
+    "title": "Automotive Body, Paint, and Interior Repair and Maintenance",
+    "rank": 1.188829,
+    "snippet": "This U.S. industry comprises establishments primarily engaged in <b>repairing</b> or customizing automotive vehicle and trailer <b>bodies</b> and interiors … and/or <b>painting</b> automotive vehicles and trailer <b>bodies</b>. Index: Antique and classic automotive restoration; Automotive <b>body</b> <b>shops</b>; Automotive <b>paint</b>"
+   },
+   {
+    "code": "524291",
+    "title": "Claims Adjusting",
+    "rank": 0.967849,
+    "snippet": "establishments primarily engaged in investigating, appraising, and settling <b>insurance</b> <b>claims</b>. Index: Cause-of-loss investigators, <b>insurance</b>; <b>Claims</b> adjusting … <b>insurance</b>; Fire investigators; <b>Insurance</b> <b>claims</b> adjusting; <b>Insurance</b> <b>claims</b> investigation services; <b>Insurance</b> settlement offices; Loss control consultants"
+   },
+   {
+    "code": "811198",
+    "title": "All Other Automotive Repair and Maintenance",
+    "rank": 0.708448,
+    "snippet": "industry comprises establishments primarily engaged in providing automotive <b>repair</b> and maintenance services (except mechanical and electrical <b>repair</b> … maintenance; <b>body</b>, <b>paint</b>, interior, and glass <b>repair</b>; motor oil change and lubrication; and car washing) for automotive vehicles"
+   },
+   {
+    "code": "524298",
+    "title": "All Other Insurance Related Activities",
+    "rank": 0.659666,
+    "snippet": "industry comprises establishments primarily engaged in providing <b>insurance</b> services on a contract or fee basis (except <b>insurance</b> agencies … brokerages, <b>claims</b> adjusting, and third party administration). <b>Insurance</b> advisory services, <b>insurance</b> actuarial services, and <b>insurance</b> ratemaking services"
+   },
+   {
+    "code": "524292",
+    "title": "Pharmacy Benefit Management and Other Third Party Administration of Insurance and Pension Funds",
+    "rank": 0.659109,
+    "snippet": "services and other third party administration services of <b>insurance</b> and pension funds, such as <b>claims</b> processing and other … administrative services to <b>insurance</b> carriers, employee benefit plans, and self-<b>insurance</b> funds. Index: <b>Claims</b> processing services, <b>insurance</b>, third"
+   },
+   {
+    "code": "444120",
+    "title": "Paint and Wallpaper Retailers",
+    "rank": 0.539633,
+    "snippet": "This industry comprises establishments primarily engaged in retailing <b>paint</b>, wallpaper, and related supplies. Index: <b>Paint</b> stores; Wallpaper"
+   },
+   {
+    "code": "524210",
+    "title": "Insurance Agencies and Brokerages",
+    "rank": 0.525294,
+    "snippet": "agents (i.e., brokers) in selling annuities and <b>insurance</b> policies. Index: Agencies, <b>insurance</b>; Brokerages, <b>insurance</b>; Brokers' offices, <b>insurance</b>; <b>Insurance</b> … agencies; <b>Insurance</b> brokerages; Life <b>insurance</b> agencies"
+   },
+   {
+    "code": "811122",
+    "title": "Automotive Glass Replacement Shops",
+    "rank": 0.491365,
+    "snippet": "industry comprises establishments primarily engaged in replacing, <b>repairing</b>, and/or tinting automotive vehicle glass, such as passenger car, truck … glass. Index: Automotive glass <b>shops</b>; Glass installation, automotive <b>repair</b>; Glass <b>shops</b>, automotive; Glass tinting, automotive; Glass work, automotive"
+   },
+   {
+    "code": "811430",
+    "title": "Footwear and Leather Goods Repair",
+    "rank": 0.474715,
+    "snippet": "This industry comprises establishments primarily engaged in <b>repairing</b> footwear and/or <b>repairing</b> other leather or leather-like goods without … goods, such as handbags and briefcases. Index: Boot <b>repair</b> <b>shops</b> without retailing new boots; Leather goods <b>repair</b> <b>shops</b>"
+   },
+   {
+    "code": "524114",
+    "title": "Direct Health and Medical Insurance Carriers",
+    "rank": 0.47433,
+    "snippet": "risk and assigning premiums) health and medical <b>insurance</b> policies. Group hospitalization plans and HMO establishments that provide health … medical <b>insurance</b> policies without providing health care services are included in this industry. Index: <b>Dental</b> <b>insurance</b> carriers, direct"
+   }
+  ],
+  "mini storage self storege 200 units some climate controled we rent monthly storage": [
+   {
+    "code": "531130",
+    "title": "Lessors of Miniwarehouses and Self-Storage Units",
+    "rank": 1.245447,
+    "snippet": "This industry comprises establishments primarily engaged in <b>renting</b> or leasing space for <b>self</b>-<b>storage</b>. These establishments provide secure … estate investment trusts (REITs), primarily leasing miniwarehouses and <b>self</b>-<b>storage</b> <b>units</b>; Lessors of miniwarehouses; Lessors of <b>self</b>-<b>storage</b>"
+   },
+   {
+    "code": "493110",
+    "title": "General Warehousing and Storage",
+    "rank": 0.505939,
+    "snippet": "establishments primarily engaged in operating merchandise warehousing and <b>storage</b> facilities. These establishments generally handle goods in containers, such … Index: Bonded warehousing, general merchandise; General warehousing and <b>storage</b>; Private warehousing and <b>storage</b>, general merchandise; Public warehousing"
+   },
+   {
+    "code": "531190",
+    "title": "Lessors of Other Real Estate Property",
+    "rank": 0.495117,
+    "snippet": "residential buildings and dwellings, nonresidential buildings, miniwarehouses, and <b>self</b>-<b>storage</b> <b>units</b>); Farmland rental or leasing; Flea market space"
+   },
+   {
+    "code": "493190",
+    "title": "Other Warehousing and Storage",
+    "rank": 0.494983,
+    "snippet": "comprises establishments primarily engaged in operating warehousing and <b>storage</b> facilities (except general merchandise, refrigerated, and farm product warehousing … <b>storage</b>). Index: Automobile dead <b>storage</b>; Bonded warehousing (except farm products, general merchandise, refrigerated); Bulk petroleum <b>storage</b>; Document <b>storage</b>"
+   },
+   {
+    "code": "531120",
+    "title": "Lessors of Nonresidential Buildings (except Miniwarehouses)",
+    "rank": 0.484254,
+    "snippet": "acting as lessors of buildings (except miniwarehouses and <b>self</b>-<b>storage</b> <b>units</b>) that are not used as residences … owner-lessors of nonresidential buildings; (2) establishments <b>renting</b> real estate and then acting as lessors in subleasing"
+   },
+   {
+    "code": "334112",
+    "title": "Computer Storage Device Manufacturing",
+    "rank": 0.47026,
+    "snippet": "industry comprises establishments primarily engaged in manufacturing computer <b>storage</b> devices that allow the <b>storage</b> and retrieval of data … computer disk drives, USB flash drives, and tape <b>storage</b> and backup <b>units</b>. Index: CD-ROM drives manufacturing; Direct"
+   },
+   {
+    "code": "493120",
+    "title": "Refrigerated Warehousing and Storage",
+    "rank": 0.381295,
+    "snippet": "establishments primarily engaged in operating refrigerated warehousing and <b>storage</b> facilities. Establishments primarily engaged in the <b>storage</b> of furs … establishments include blast freezing, tempering, and modified atmosphere <b>storage</b> services. Index: Bonded warehousing, refrigerated; Cold <b>storage</b> locker services"
+   },
+   {
+    "code": "493130",
+    "title": "Farm Product Warehousing and Storage",
+    "rank": 0.375398,
+    "snippet": "engaged in operating bulk farm product warehousing and <b>storage</b> facilities (except refrigerated). Grain elevators primarily engaged in <b>storage</b> … farm products (except refrigerated); Farm product warehousing and <b>storage</b> (except refrigerated); Grain elevators, <b>storage</b> only; Private warehousing"
+   },
+   {
+    "code": "336415",
+    "title": "Guided Missile and Space Vehicle Propulsion Unit and Propulsion Unit Parts Manufacturing",
+    "rank": 0.361404,
+    "snippet": "manufacturing guided missile and/or space vehicle propulsion <b>units</b> and propulsion <b>unit</b> parts and/or (2) developing and making prototypes … guided missile and space vehicle propulsion <b>units</b> and propulsion <b>unit</b> parts. Index: Developing and producing prototypes for guided"
+   },
+   {
+    "code": "336214",
+    "title": "Travel Trailer and Camper Manufacturing",
+    "rank": 0.348309,
+    "snippet": "designed to be towed by a motor <b>unit</b>, such as an automobile or a light truck. Index: Automobile … trailers, single car, manufacturing; Boat transporter trailers, single-<b>unit</b>, manufacturing; Camper <b>units</b>, slide-in, for pick-up trucks"
    }
   ],
   "Dog and cat boarding kennel with daycare and grooming. No vet on staff, no medical care. veterinary": [
@@ -7553,68 +7739,6 @@
     "snippet": "comprises establishments primarily engaged in providing ambulatory health <b>care</b> services (except offices of physicians, dentists, and other health … practitioners; outpatient <b>care</b> centers; <b>medical</b> and diagnostic laboratories; home health <b>care</b> providers; ambulances; and blood and organ banks"
    }
   ],
-  "We develop dispatch software, a platform that taxi and limo companies license for a monthly fee per vehicle. AI matches rides to cars. We do not own vehicles or employ drivers. limousine": [
-   {
-    "code": "485320",
-    "title": "Limousine Service",
-    "rank": 1.189249,
-    "snippet": "specialty and luxury passenger transportation services via <b>limousine</b> or luxury sedan generally on a reserved basis. These establishments … regular schedules. Index: Automobile rental with <b>driver</b> (except shuttle service, <b>taxis</b>); Hearse rental with <b>driver</b>; <b>Limousine</b> services (except"
-   },
-   {
-    "code": "485310",
-    "title": "Taxi and Ridesharing Services",
-    "rank": 1.046322,
-    "snippet": "taxicab organizations, ridesharing services (including arrangement services), and <b>ride</b> hailing services (including arrangement services) are included in this … industry. Index: Cab (i.e., <b>taxi</b>) services; <b>Ride</b> hailing arrangement services; <b>Ride</b> hailing services; Ridesharing arrangement services; Ridesharing services"
-   },
-   {
-    "code": "532111",
-    "title": "Passenger Car Rental",
-    "rank": 0.90344,
-    "snippet": "industry comprises establishments primarily engaged in renting passenger <b>cars</b> without <b>drivers</b>, generally for short periods of time. Index … Automobile rental; <b>Car</b> rental; <b>Car</b> rental agencies; Hearse rental without <b>driver</b>; <b>Limousine</b> rental without <b>driver</b>; Luxury automobile rental"
-   },
-   {
-    "code": "561311",
-    "title": "Employment Placement Agencies",
-    "rank": 0.742956,
-    "snippet": "industry comprises establishments primarily engaged in listing <b>employment</b> vacancies and in recruiting, referring, or placing applicants for <b>employment</b> … referred or placed are not employees of the <b>employment</b> agencies. Index: Babysitting bureaus (i.e., registries); Casting agencies"
-   },
-   {
-    "code": "532112",
-    "title": "Passenger Car Leasing",
-    "rank": 0.676891,
-    "snippet": "industry comprises establishments primarily engaged in leasing passenger <b>cars</b> without <b>drivers</b>, generally for long periods of time. Index … Automobile leasing; <b>Car</b> leasing; Fleet leasing, passenger <b>vehicle</b>; Passenger <b>car</b> leasing; Passenger truck (light duty) leasing; Passenger"
-   },
-   {
-    "code": "513210",
-    "title": "Software Publishers",
-    "rank": 0.583461,
-    "snippet": "This industry comprises establishments primarily engaged in <b>software</b> publishing. Establishments in this industry carry out operations necessary … producing and distributing computer <b>software</b>, such as designing, providing documentation, assisting in installation, and providing support services"
-   },
-   {
-    "code": "336211",
-    "title": "Motor Vehicle Body Manufacturing",
-    "rank": 0.520812,
-    "snippet": "assembled on purchased chassis and sold as complete <b>vehicles</b>. Index: Ambulance bodies manufacturing; Ambulances assembling on purchased chassis … Automobile bodies, passenger <b>car</b>, manufacturing; Automobile wrecker truck bodies manufacturing; Automobile wreckers assembling on purchased chassis; Boxes, truck"
-   },
-   {
-    "code": "518210",
-    "title": "Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services",
-    "rank": 0.48987,
-    "snippet": "infrastructure, data processing services, Web hosting services (except <b>software</b> publishing), and related services, including streaming support services (except … data entry services. Index: Application hosting (excluding <b>software</b> publishing); Automated data processing services; Cloud computing services (except <b>software</b>"
-   },
-   {
-    "code": "561330",
-    "title": "Professional Employer Organizations",
-    "rank": 0.484608,
-    "snippet": "Establishments in this industry operate in a co-<b>employment</b> relationship with client businesses or organizations and are specialized … workers' compensation, unemployment, and human resource administration. Professional <b>employer</b> organizations (PEOs) are responsible for payroll, including withholding"
-   },
-   {
-    "code": "561990",
-    "title": "All Other Support Services",
-    "rank": 0.47578,
-    "snippet": "services (except office administrative services, facilities support services, <b>employment</b> services, business support services, travel arrangement and reservation services … clearinghouse); Diving services on a contract or <b>fee</b> basis; Document shredding services; Electrical meter reading services, contract; Firefighting"
-   }
-  ],
   "We manage rental homes for out-of-town owners. Owners and tenants use our app, AI screens applicants, and we charge owners a monthly fee of 8 percent of the rent. appliances": [
    {
     "code": "532210",
@@ -7677,7 +7801,7 @@
     "snippet": "This industry comprises establishments primarily engaged in <b>renting</b> or leasing office machinery and equipment, such as computers, office … copiers), or facsimile machines. Index: Cash register <b>rental</b> or leasing; Computer peripheral equipment <b>rental</b> or leasing; Computer <b>rental</b>"
    }
   ],
-  "Licensed therapists, psychologists and LCSWs see clients by video through our app. A monthly subscription covers weekly sessions and AI helps with their notes. seedlings applications": [
+  "Licensed therapists, psychologists and LCSWs see clients by video through our app. A monthly subscription covers weekly sessions and AI helps with their notes. applications": [
    {
     "code": "561320",
     "title": "Temporary Help Services",
@@ -7737,192 +7861,6 @@
     "title": "Floor Covering Retailers",
     "rank": 0.371574,
     "snippet": "comprises establishments primarily engaged in retailing new floor <b>coverings</b>, such as rugs and carpets, laminate and vinyl floor … <b>coverings</b>, linoleum flooring, and floor tile (except ceramic tile or hardwood floor <b>coverings</b> only); or retailing new floor"
-   }
-  ],
-  "AI math practice platform we develop and license to school districts on a yearly subscription. Teachers log in, we host and update the product. mathematical": [
-   {
-    "code": "518210",
-    "title": "Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services",
-    "rank": 0.648658,
-    "snippet": "providing computing infrastructure, data processing services, Web <b>hosting</b> services (except software publishing), and related services, including streaming support … data processing and data entry services. Index: Application <b>hosting</b> (excluding software publishing); Automated data processing services; Cloud computing"
-   },
-   {
-    "code": "926130",
-    "title": "Regulation and Administration of Communications, Electric, Gas, and Other Utilities",
-    "rank": 0.558736,
-    "snippet": "government establishments primarily engaged in the administration, regulation, <b>licensing</b>, and inspection of utilities, such as communications, electric power … water supply, and sewerage. Index: Communications commissions; Communications <b>licensing</b> commissions and agencies; Energy <b>development</b> and conservation programs, government"
-   },
-   {
-    "code": "611110",
-    "title": "Elementary and Secondary Schools",
-    "rank": 0.499259,
-    "snippet": "constitutes kindergarten through 12th grade. This industry includes <b>school</b> boards and <b>school</b> <b>districts</b>. Index: Academies, elementary or secondary … Boarding <b>schools</b>, elementary or secondary; Charter <b>schools</b>; Elementary and secondary <b>schools</b>; Elementary <b>schools</b>; Finishing <b>schools</b>, secondary; High <b>schools</b>"
-   },
-   {
-    "code": "111421",
-    "title": "Nursery and Tree Production",
-    "rank": 0.484069,
-    "snippet": "comprises establishments primarily engaged in (1) growing nursery <b>products</b>, nursery stock, shrubbery, bulbs, fruit stock … with a growth and harvest cycle of 10 <b>years</b> or less for pulp or tree stock. Index: Azalea"
-   },
-   {
-    "code": "541715",
-    "title": "Research and Development in the Physical, Engineering, and Life Sciences (except Nanotechnology and Biotechnology)",
-    "rank": 0.476164,
-    "snippet": "establishments primarily engaged in conducting research and experimental <b>development</b> (except nanotechnology and biotechnology research and experimental <b>development</b> … botany, computers, chemistry, food, fisheries, forests, geology, health, <b>mathematics</b>, medicine, oceanography, pharmacy, physics, veterinary, and other allied subjects"
-   },
-   {
-    "code": "561311",
-    "title": "Employment Placement Agencies",
-    "rank": 0.457391,
-    "snippet": "Employment registries; Internet job listing services, including intermediary <b>platform</b> services; Internet resume listing services, including intermediary <b>platform</b> services … Online employment registries or listing services, including intermediary <b>platform</b> services; Placement agencies or services, employment; Referral agencies"
-   },
-   {
-    "code": "113310",
-    "title": "Logging",
-    "rank": 0.453653,
-    "snippet": "field. Index: Cutting and transporting timber; Cutting timber; <b>Log</b> harvesting; <b>Logging</b>; Pulpwood <b>logging</b> camps; Rails, rough wood, manufacturing"
-   },
-   {
-    "code": "611699",
-    "title": "All Other Miscellaneous Schools and Instruction",
-    "rank": 0.441228,
-    "snippet": "establishments primarily engaged in offering instruction (except academic <b>schools</b>, colleges, and universities; business, computer, and management instruction; technical … preparation, tutoring, and automobile driving instruction). Index: Bible <b>schools</b> (except degree granting); Bridge and other card game instruction"
-   },
-   {
-    "code": "611692",
-    "title": "Automobile Driving Schools",
-    "rank": 0.433617,
-    "snippet": "offering automobile driving instruction. Index: Automobile driving <b>schools</b>; Driver education; Driver training <b>schools</b> (except bus, heavy equipment, truck … Motorcycle driving <b>schools</b>"
-   },
-   {
-    "code": "923110",
-    "title": "Administration of Education Programs",
-    "rank": 0.425421,
-    "snippet": "included in this industry. Index: Certification of <b>schools</b> and <b>teachers</b>; County supervisors of education (except <b>school</b> boards); Education … administration; Education statistics centers, government; State education departments; <b>Teacher</b> certification bureaus; University regents or boards, government"
-   }
-  ],
-  "I drive for Uber and Lyft full time in my own car as an independent contractor. Rides come from the apps and I get paid weekly. comedians": [
-   {
-    "code": "722511",
-    "title": "Full-Service Restaurants",
-    "rank": 0.542333,
-    "snippet": "presenting live nontheatrical entertainment. Index: Bagel shops, <b>full</b> service; Brew pub restaurants, primarily serving meals, <b>full</b> service; Diners … <b>full</b> service; Doughnut shops, <b>full</b> service; Family restaurants, <b>full</b> service; Fine dining restaurants, <b>full</b> service; <b>Full</b> service restaurants"
-   },
-   {
-    "code": "711510",
-    "title": "Independent Artists, Writers, and Performers",
-    "rank": 0.520331,
-    "snippet": "This industry comprises <b>independent</b> (i.e., freelance) individuals primarily engaged in performing in artistic productions, in creating artistic … which they receive a fee. Index: Actors, <b>independent</b>; Actresses, <b>independent</b>; Animated cartoon artists, <b>independent</b>; Announcers, <b>independent</b> radio"
-   },
-   {
-    "code": "611692",
-    "title": "Automobile Driving Schools",
-    "rank": 0.507429,
-    "snippet": "industry comprises establishments primarily engaged in offering automobile <b>driving</b> instruction. Index: Automobile <b>driving</b> schools; Driver education; Driver training … schools (except bus, heavy equipment, truck); Motorcycle <b>driving</b> schools"
-   },
-   {
-    "code": "532112",
-    "title": "Passenger Car Leasing",
-    "rank": 0.500306,
-    "snippet": "industry comprises establishments primarily engaged in leasing passenger <b>cars</b> without drivers, generally for long periods of <b>time</b>. Index … Automobile leasing; <b>Car</b> leasing; Fleet leasing, passenger vehicle; Passenger <b>car</b> leasing; Passenger truck (light duty) leasing; Passenger"
-   },
-   {
-    "code": "532111",
-    "title": "Passenger Car Rental",
-    "rank": 0.485856,
-    "snippet": "industry comprises establishments primarily engaged in renting passenger <b>cars</b> without drivers, generally for short periods of <b>time</b>. Index … Automobile rental; <b>Car</b> rental; <b>Car</b> rental agencies; Hearse rental without driver; Limousine rental without driver; Luxury automobile rental"
-   },
-   {
-    "code": "512132",
-    "title": "Drive-In Motion Picture Theaters",
-    "rank": 0.472746,
-    "snippet": "industry comprises establishments primarily engaged in operating <b>drive</b>-in motion picture theaters. Index: <b>Drive</b>-in motion picture theaters … Motion picture theaters, <b>drive</b>-in; Movie theaters, <b>drive</b>-in; Open air motion picture theaters; Theaters, motion picture, <b>drive</b>"
-   },
-   {
-    "code": "488490",
-    "title": "Other Support Activities for Road Transportation",
-    "rank": 0.470677,
-    "snippet": "Bridge, tunnel, and highway operations; Bus terminal operation, <b>independent</b>; Cargo surveyors, truck transportation; <b>Driving</b> services, <b>independent</b> (e.g., automobile … truck delivery); <b>Independent</b> truck driver (except owner-operators); Inspection or weighing services, truck transportation; Loading and unloading"
-   },
-   {
-    "code": "722310",
-    "title": "Food Service Contractors",
-    "rank": 0.424296,
-    "snippet": "types of organizations for a specified period of <b>time</b>. The establishments of this industry provide food services … Management staff is always provided by food service <b>contractors</b>. Index: Airline food services <b>contractors</b>; Cafeteria food services <b>contractors</b>"
-   },
-   {
-    "code": "512131",
-    "title": "Motion Picture Theaters (except Drive-Ins)",
-    "rank": 0.422763,
-    "snippet": "primarily engaged in operating motion picture theaters (except <b>drive</b>-ins) and/or exhibiting motion pictures or videos at film … itinerant; Motion picture theaters, indoor; Movie theaters (except <b>drive</b>-in); Theaters, motion picture (except <b>drive</b>-in); Theaters, motion"
-   },
-   {
-    "code": "115115",
-    "title": "Farm Labor Contractors and Crew Leaders",
-    "rank": 0.411372,
-    "snippet": "harvesting crews; Crew leaders, farm labor; Farm labor <b>contractors</b>; Labor <b>contractors</b>, farm"
-   }
-  ],
-  "Delivery-only kitchen. We cook burgers and bowls in a commercial kitchen with no dining room, and all orders come through delivery apps. comedians": [
-   {
-    "code": "492210",
-    "title": "Local Messengers and Local Delivery",
-    "rank": 0.642239,
-    "snippet": "establishments primarily engaged in providing local messenger and <b>delivery</b> services of small items within a single metropolitan area … generally provide point-to-point pick-up and <b>delivery</b> and do not operate as part of an intercity"
-   },
-   {
-    "code": "713950",
-    "title": "Bowling Centers",
-    "rank": 0.540715,
-    "snippet": "This industry comprises establishments engaged in operating <b>bowling</b> centers. These establishments often provide food and beverage services. Index … <b>Bowling</b> alleys; <b>Bowling</b> centers; Candle pin <b>bowling</b> alleys; Candle pin <b>bowling</b> centers; Duck pin <b>bowling</b> alleys; Duck"
-   },
-   {
-    "code": "423440",
-    "title": "Other Commercial Equipment Merchant Wholesalers",
-    "rank": 0.51495,
-    "snippet": "primarily engaged in the merchant wholesale distribution of <b>commercial</b> and related machines and equipment (except photographic equipment … laboratory) merchant wholesalers; Bar equipment merchant wholesalers; Chinaware, <b>commercial</b>, merchant wholesalers; Coffee makers, <b>commercial</b>, merchant wholesalers; Coin"
-   },
-   {
-    "code": "327110",
-    "title": "Pottery, Ceramics, and Plumbing Fixture Manufacturing",
-    "rank": 0.504557,
-    "snippet": "manufacturing; Chemical stoneware (i.e., pottery products) manufacturing; China <b>cooking</b> ware manufacturing; China tableware, vitreous, manufacturing; Clay and ceramic … statuary manufacturing; Cones, pyrometric, earthenware, manufacturing; <b>Cooking</b> ware (e.g., stoneware, coarse earthenware, pottery), manufacturing; <b>Cooking</b> ware, china, manufacturing"
-   },
-   {
-    "code": "337126",
-    "title": "Household Furniture (except Wood and Upholstered) Manufacturing",
-    "rank": 0.498059,
-    "snippet": "wood), household-type, manufacturing; Cabinets, metal (i.e., bathroom, <b>kitchen</b>), manufacturing; Cabinets, metal household-type, freestanding, manufacturing; Cabinets, metal … metal, manufacturing; Dinette sets, metal household-type, manufacturing; <b>Dining</b> <b>room</b> chairs (including upholstered), metal, manufacturing; <b>Dining</b> <b>room</b> chairs"
-   },
-   {
-    "code": "337122",
-    "title": "Nonupholstered Wood Household Furniture Manufacturing",
-    "rank": 0.479669,
-    "snippet": "beds), wood, manufacturing; Desks, wood household-type, manufacturing; <b>Dining</b> <b>room</b> chairs (including upholstered), wood, manufacturing; <b>Dining</b> <b>room</b> furniture … cabinets), manufacturing; Juvenile furniture (except upholstered), wood, manufacturing; <b>Kitchen</b> chairs (e.g., upholstered), wood, manufacturing; <b>Kitchen</b> furniture, wood household"
-   },
-   {
-    "code": "332215",
-    "title": "Metal Kitchen Cookware, Utensil, Cutlery, and Flatware (except Precious) Manufacturing",
-    "rank": 0.47729,
-    "snippet": "industry comprises establishments primarily engaged in manufacturing metal <b>kitchen</b> cookware (except by casting (e.g., cast iron skillets … manufacturing; Cleavers manufacturing; Clippers, fingernail and toenail, manufacturing; <b>Cooking</b> utensils, fabricated metal, manufacturing; Cookware, fabricated metal, manufacturing; Cutlery"
-   },
-   {
-    "code": "337121",
-    "title": "Upholstered Household Furniture Manufacturing",
-    "rank": 0.445057,
-    "snippet": "springs, assembled, manufacturing; Chairs, upholstered household-type (except <b>dining</b> <b>room</b>, <b>kitchen</b>), manufacturing; Convertible sofas (except futons) manufacturing … furniture, upholstered, manufacturing; Juvenile furniture, upholstered, manufacturing; Living <b>room</b> furniture, upholstered, manufacturing; Metal framed furniture, household-type, upholstered"
-   },
-   {
-    "code": "492110",
-    "title": "Couriers and Express Delivery Services",
-    "rank": 0.440237,
-    "snippet": "surface, or combined mode courier and express <b>delivery</b> services of parcels, but not operating under a universal service … include goods and documents, but the express <b>delivery</b> services are not part of the normal mail service. These"
-   },
-   {
-    "code": "334512",
-    "title": "Automatic Environmental Control Manufacturing for Residential, Commercial, and Appliance Use",
-    "rank": 0.415898,
-    "snippet": "controls, automatic, manufacturing; Energy cutoff controls, residential and <b>commercial</b> types, manufacturing; Fan controls, temperature responsive, manufacturing; Flame safety … furnaces and boilers manufacturing; Float controls, residential and <b>commercial</b> types, manufacturing; Gas <b>burner</b> automatic controls (except valves) manufacturing"
    }
   ],
   "Coworking space. We lease two floors downtown and rent out desks and private offices on monthly memberships, with a conference room people book in our app. appliances": [
@@ -8109,68 +8047,6 @@
     "title": "Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services",
     "rank": 0.4308,
     "snippet": "infrastructure, data processing services, Web hosting services (except <b>software</b> <b>publishing</b>), and related services, including streaming support services (except … processing and specialized reports from data supplied by <b>clients</b> or provide automated data processing and data entry services"
-   }
-  ],
-  "We dig a gravel pit, wash and screen the rock and sell sand and crushed stone to contractors by the truckload. digitizer": [
-   {
-    "code": "212321",
-    "title": "Construction Sand and Gravel Mining",
-    "rank": 1.485705,
-    "snippet": "following: (1) operating commercial grade (i.e., construction) <b>sand</b> and <b>gravel</b> <b>pits</b>; (2) dredging for commercial grade <b>sand</b> … <b>gravel</b>; and (3) <b>washing</b>, <b>screening</b>, or otherwise preparing commercial grade <b>sand</b> and <b>gravel</b>. Index: Common <b>sand</b> quarrying and/or"
-   },
-   {
-    "code": "212319",
-    "title": "Other Crushed and Broken Stone Mining and Quarrying",
-    "rank": 0.89633,
-    "snippet": "developing the mine site and/or mining or quarrying <b>crushed</b> and broken <b>stone</b> (except limestone and granite); (2) preparation … primarily engaged in beneficiating (e.g., grinding and pulverizing) <b>stone</b> (except limestone and granite); and (3) establishments primarily engaged"
-   },
-   {
-    "code": "333131",
-    "title": "Mining Machinery and Equipment Manufacturing",
-    "rank": 0.875491,
-    "snippet": "breakers, mining cars, core drills, coal cutters, and <b>rock</b> drills, and (2) manufacturing mineral beneficiating machinery and equipment … mining machinery) manufacturing; Augers, mining-type, manufacturing; Bits, <b>rock</b> drill, underground mining-type, manufacturing; Breakers, coal, manufacturing; Cars"
-   },
-   {
-    "code": "423320",
-    "title": "Brick, Stone, and Related Construction Material Merchant Wholesalers",
-    "rank": 0.860841,
-    "snippet": "primarily engaged in the merchant wholesale distribution of <b>stone</b>, cement, lime, construction <b>sand</b>, and <b>gravel</b>; brick; asphalt … concrete mixtures; and/or concrete, <b>stone</b>, and structural clay products. Index: Asphalt and concrete mixtures merchant wholesalers; Bricks (except"
-   },
-   {
-    "code": "212312",
-    "title": "Crushed and Broken Limestone Mining and Quarrying",
-    "rank": 0.815423,
-    "snippet": "developing the mine site, mining or quarrying <b>crushed</b> and broken limestone (including related <b>rocks</b>, such as dolomite, cement … <b>rock</b>, marl, travertine, and calcareous tufa) and (2) preparation plants primarily engaged in beneficiating limestone (e.g., grinding"
-   },
-   {
-    "code": "212322",
-    "title": "Industrial Sand Mining",
-    "rank": 0.806661,
-    "snippet": "more of the following: (1) operating industrial grade <b>sand</b> <b>pits</b>; (2) dredging for industrial grade <b>sand</b> … <b>washing</b>, <b>screening</b>, or otherwise preparing industrial grade <b>sand</b>. Index: Abrasive <b>sand</b> quarrying and/or beneficiating; Blast <b>sand</b> quarrying and/or"
-   },
-   {
-    "code": "212313",
-    "title": "Crushed and Broken Granite Mining and Quarrying",
-    "rank": 0.750093,
-    "snippet": "developing the mine site, and/or mining or quarrying <b>crushed</b> and broken granite (including related <b>rocks</b>, such as gneiss … beneficiating granite (e.g., grinding or pulverizing). Index: Diorite <b>crushed</b> and broken <b>stone</b> mining and/or beneficiating; Gneiss <b>crushed</b>"
-   },
-   {
-    "code": "212390",
-    "title": "Other Nonmetallic Mineral Mining and Quarrying",
-    "rank": 0.713405,
-    "snippet": "otherwise beneficiating (i.e., preparing) nonmetallic minerals (except coal, <b>stone</b>, <b>sand</b>, <b>gravel</b>, clay, and ceramic and refractory minerals). Drylake … producing the specified minerals from underground and open <b>pit</b> mines. Index: Abrasive <b>stones</b> (e.g., emery, grindstones, hones, pumice"
-   },
-   {
-    "code": "484121",
-    "title": "General Freight Trucking, Long-Distance, Truckload",
-    "rank": 0.662467,
-    "snippet": "primarily engaged in providing long-distance general freight <b>truckload</b> (TL) trucking. These long-distance general freight <b>truckload</b> carrier … long-distance (TL); General freight trucking, long-distance, <b>truckload</b> (TL); Motor freight carrier, general, long-distance, <b>truckload</b>"
-   },
-   {
-    "code": "484122",
-    "title": "General Freight Trucking, Long-Distance, Less Than Truckload",
-    "rank": 0.647529,
-    "snippet": "providing long-distance, general freight, less than <b>truckload</b> (LTL) trucking. LTL carriage is characterized as multiple shipments combined … Index: General freight trucking, long-distance, less-than-<b>truckload</b> (LTL); LTL (less-than-<b>truckload</b>) long-distance freight trucking"
    }
   ]
  }

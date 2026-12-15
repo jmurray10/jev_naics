@@ -49,6 +49,12 @@
   only) guards every change; ExioNAICS validation / sealed splits. Round 1 (13 features, bar 0.65): sealed 139 ->
   144 label matches. Round 2 added six vagueness features (`CLASSICAL_DECISION_L2`; bar 0.60): dev 24 -> 30 right,
   0 wrong; sealed 178 matches; no gold set gained a wrong code.
+- **Jev off, round 3:** the reading skips names and company boilerplate, reads only specific Census words, adds a
+  spelling channel (edit distance) guarded by Webster's Second (public domain, `data/english_words.txt.gz`; NOTICE,
+  DATA.md) and compound splitting; on 1,000 real profiles readings fell from 283, nearly all noise, to 44. Software
+  signals (`sw_cue`, `sw_mismatch`) drive a Live assist software-or-service question; a Classify software veto was
+  measured negative and is off. Weights refit with gold rows weighted 3x (`CLASSICAL_DECISION_GOLD_WEIGHT`). Dev 33
+  right, 0 wrong; Live assist dev 9 of 11 clear coded right; the 2,000 Jev rows 52 -> 71 label matches.
 - **Docs and pictures:** docs/HOW_THE_AGENT_NAVIGATES.md (the strip, the tree-search view, the Jev off pipeline,
   the HVAC example, the algorithms and their sources); diagrams 07-jev-off-method and 08-how-agents-navigate;
   screenshots in docs/media/jev-off-*.png.

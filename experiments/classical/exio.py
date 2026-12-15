@@ -6,7 +6,9 @@ Splits of make_exio.py's seed-11 shuffle (its first 2,000 are exio-large, the ro
   tune   rows 2,000-2,999   the only rows used to choose anything
   rest   rows 3,000-13,668  blind, the large-scale number (run once, 2026-12-14); since then split in two:
     validation  rows 3,000-7,999   chooses among changes (aggregates were seen once, rows never)
-    sealed      rows 8,000-13,668  run once, at the end of a round of changes
+    sealed      rows 8,000-13,668  run once at the end of rounds 1 and 2 (so read twice)
+  sealed3       rows 0-1,999       round 3's sealed set: the large split again, read once before (round 0, in
+                                   aggregate), now the least-read rows; no fresh public NAICS set was usable
 A description may carry several dataset codes (45% do) and the labels are noisy (JEV-57 found about 30% wrong), so a
 code that matches any label is a "match" and one that matches none is "off-label", which is not the same as wrong.
 
@@ -26,7 +28,8 @@ from jev_naics.tree import load_tree
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / ".scratch" / "exionaics"
 SPLITS = {"large": (0, 2000), "tune": (2000, 3000), "rest": (3000, None), "validation": (3000, 8000),
-          "sealed": (8000, None)}
+          "sealed": (8000, None), "sealed3": (0, 2000)}
+SEARCH_FILE = {"validation": "rest", "sealed": "rest", "sealed3": "large"}
 csv.field_size_limit(10**9)
 
 
@@ -53,7 +56,7 @@ def split(name: str) -> list[dict]:
 
 
 def search_path(name: str) -> Path:
-    return DATA / f"search-{'rest' if name in ('validation', 'sealed') else name}.json"
+    return DATA / f"search-{SEARCH_FILE.get(name, name)}.json"
 
 
 def save(name: str) -> None:
@@ -63,8 +66,15 @@ def save(name: str) -> None:
 
     texts = [c["text"] for c in split(name)]
     texts += [reading_text(t, r) for t in texts if (r := read_abbreviations(t))]
-    saved = save_candidates(database_searcher(), list(dict.fromkeys(texts)), search_path(name))
-    print(name, len(saved["results"]), "search results saved")
+    path = search_path(name)
+    old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"results": {}}
+    missing = [t for t in dict.fromkeys(texts) if t not in old["results"]]
+    if missing:  # search only what is new (a reading changed), then merge; same database, same fingerprint
+        fresh = save_candidates(database_searcher(), missing, DATA / "search-new.json")
+        old.update({k: v for k, v in fresh.items() if k != "results"})
+        old["results"].update(fresh["results"])
+        path.write_text(json.dumps(old, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(name, len(missing), "new search results;", len(old["results"]), "saved")
 
 
 def run(name: str, tag: str = "current") -> dict:

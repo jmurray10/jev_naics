@@ -3423,68 +3423,6 @@
     "snippet": "This U.S. industry comprises establishments known as \"one-<b>hour</b>\" photofinishing labs primarily engaged in developing film and/or making … wait basis. Index: Film developing and printing, one-<b>hour</b>; One-<b>hour</b> photofinishing services; Photofinishing labs, one-<b>hour</b>; Photofinishing"
    }
   ],
-  "We operate an on-demand local delivery app. Our drivers, who use their own cars and bikes, pick up restaurant meals and groceries and deliver them to customers within the city; we charge a delivery fee per order and a monthly pass. passenger": [
-   {
-    "code": "492210",
-    "title": "Local Messengers and Local Delivery",
-    "rank": 1.875564,
-    "snippet": "This industry comprises establishments primarily engaged in providing <b>local</b> messenger and <b>delivery</b> services of small items <b>within</b> … single metropolitan area or <b>within</b> an urban center. These establishments generally provide point-to-point <b>pick</b>"
-   },
-   {
-    "code": "532111",
-    "title": "Passenger Car Rental",
-    "rank": 0.955393,
-    "snippet": "industry comprises establishments primarily engaged in renting <b>passenger</b> <b>cars</b> without <b>drivers</b>, generally for short periods of time. Index … Automobile rental; <b>Car</b> rental; <b>Car</b> rental agencies; Hearse rental without <b>driver</b>; Limousine rental without <b>driver</b>; Luxury automobile rental"
-   },
-   {
-    "code": "532112",
-    "title": "Passenger Car Leasing",
-    "rank": 0.928994,
-    "snippet": "industry comprises establishments primarily engaged in leasing <b>passenger</b> <b>cars</b> without <b>drivers</b>, generally for long periods of time. Index … Automobile leasing; <b>Car</b> leasing; Fleet leasing, <b>passenger</b> vehicle; <b>Passenger</b> <b>car</b> leasing; <b>Passenger</b> truck (light duty) leasing; <b>Passenger</b>"
-   },
-   {
-    "code": "561613",
-    "title": "Armored Car Services",
-    "rank": 0.896015,
-    "snippet": "This U.S. industry comprises establishments primarily engaged in <b>picking</b> up and <b>delivering</b> money, receipts, or other valuable items … protect such properties while in transit. Index: Armored <b>car</b> services"
-   },
-   {
-    "code": "722513",
-    "title": "Limited-Service Restaurants",
-    "rank": 0.857797,
-    "snippet": "snack and nonalcoholic beverage bars) where patrons generally <b>order</b> or select items and pay before eating. Food … consumed on premises, taken out, or <b>delivered</b> to the <b>customer</b>'s location. Some establishments in this industry"
-   },
-   {
-    "code": "492110",
-    "title": "Couriers and Express Delivery Services",
-    "rank": 0.781406,
-    "snippet": "surface, or combined mode courier and express <b>delivery</b> services of parcels, but not <b>operating</b> under a universal service … include goods and documents, but the express <b>delivery</b> services are not part of the normal mail service. These"
-   },
-   {
-    "code": "722511",
-    "title": "Full-Service Restaurants",
-    "rank": 0.744398,
-    "snippet": "engaged in providing food services to patrons who <b>order</b> and are served while seated (i.e., waiter/waitress service … entertainment. Index: Bagel shops, full service; Brew pub <b>restaurants</b>, primarily serving <b>meals</b>, full service; Diners, full service; Doughnut"
-   },
-   {
-    "code": "441120",
-    "title": "Used Car Dealers",
-    "rank": 0.623612,
-    "snippet": "This industry comprises establishments primarily engaged in retailing <b>used</b> automobiles and light trucks, such as sport utility vehicles … <b>passenger</b> and cargo vans. Index: Antique auto dealers; Automobile dealers, <b>used</b> only; Light utility truck dealers, <b>used</b> only"
-   },
-   {
-    "code": "485113",
-    "title": "Bus and Other Motor Vehicle Transit Systems",
-    "rank": 0.602992,
-    "snippet": "This U.S. industry comprises establishments primarily engaged in <b>operating</b> <b>local</b> and suburban <b>passenger</b> transportation systems <b>using</b> buses … vehicles over regular routes and on regular schedules <b>within</b> a metropolitan area and its adjacent nonurban areas. Index"
-   },
-   {
-    "code": "562111",
-    "title": "Solid Waste Collection",
-    "rank": 0.572068,
-    "snippet": "collecting and/or hauling nonhazardous solid waste (i.e., garbage) <b>within</b> a <b>local</b> area; (2) <b>operating</b> nonhazardous solid waste transfer … collecting and/or hauling mixed recyclable materials <b>within</b> a <b>local</b> area. Index: Ash collection services; Ash hauling, <b>local</b>; Garbage"
-   }
-  ],
   "We run payroll for small employers as a service. Clients send us hours and pay rates through our app, and our team generates their paychecks, payroll reports, and tax filings every pay period for a monthly per-employee fee. applications": [
    {
     "code": "541214",

@@ -71,19 +71,21 @@ def solve(a, b):
     return [m[i][n] / m[i][i] if m[i][i] else 0.0 for i in range(n)]
 
 
-def fit(xs, ys, l2, iters=25):
-    """L2-regularised logistic regression by Newton's method (the bias is not shrunk)."""
+def fit(xs, ys, l2, iters=25, weights=None):
+    """L2-regularised logistic regression by Newton's method (the bias is not shrunk). `weights` weighs each row's
+    log-loss: the gold dev rows count more than the noisy ExioNAICS labels (round 3)."""
     k = len(xs[0])
     w = [0.0] * k
+    weights = weights or [1.0] * len(xs)
     for _ in range(iters):
         grad = [0.0] * k
         hess = [[0.0] * k for _ in range(k)]
-        for x, y in zip(xs, ys):
+        for x, y, r in zip(xs, ys, weights):
             p = 1 / (1 + math.exp(-max(-30, min(30, sum(a * b for a, b in zip(w, x))))))
             for i in range(k):
-                grad[i] += (p - y) * x[i]
+                grad[i] += r * (p - y) * x[i]
                 for j in range(k):
-                    hess[i][j] += p * (1 - p) * x[i] * x[j]
+                    hess[i][j] += r * p * (1 - p) * x[i] * x[j]
         for i in range(1, k):
             grad[i] += l2 * w[i]
             hess[i][i] += l2
@@ -132,9 +134,12 @@ def main():
     dev, tune = dev_rows(), exio_rows("tune")
     train = dev + tune
     xs, ys = [x for x, _, _ in train], [y for _, y, _ in train]
+    from jev_naics.questions import CLASSICAL_DECISION_GOLD_WEIGHT
+
+    rw = [float(CLASSICAL_DECISION_GOLD_WEIGHT)] * len(dev) + [1.0] * len(tune)
     cv = cross_validate(xs, ys)
     l2 = min(cv, key=cv.get)
-    w = fit(xs, ys, l2)
+    w = fit(xs, ys, l2, weights=rw)
     weights = {f: round(v, 4) for f, v in zip(DECISION_FEATURES, w)}
     print("training rows:", len(train), "(dev", len(dev), "+ tune", len(tune), ") positives:", int(sum(ys)))
     print("5-fold CV log-loss by L2:", cv, "-> L2", l2)

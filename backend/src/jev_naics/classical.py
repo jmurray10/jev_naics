@@ -33,6 +33,7 @@ probability reported; there is no model and no fit probability.
 from __future__ import annotations
 
 import bisect
+import gzip
 import heapq
 import math
 import re
@@ -40,6 +41,7 @@ import time
 from collections import Counter
 from dataclasses import dataclass
 from functools import lru_cache
+from pathlib import Path
 from typing import Any
 
 from psycopg import Error as DatabaseError
@@ -54,11 +56,15 @@ from jev_naics.questions import (
     CLASSICAL_EXPERT_WEIGHTS,
     CLASSICAL_HEAD_CHECK,
     CLASSICAL_MIN_SPECIFIC_WORDS,
+    CLASSICAL_READ_ENGLISH_SHARE,
     CLASSICAL_READ_MARGIN,
     CLASSICAL_READ_MAX,
     CLASSICAL_READ_MIN_CHARS,
     CLASSICAL_READ_MIN_GAIN,
+    CLASSICAL_SOFTWARE_VETO,
     CLASSICAL_SPECIFIC_IDF,
+    CLASSICAL_SPELL_MAX_EDITS,
+    CLASSICAL_SPELL_MIN_CHARS,
     CLASSICAL_SPLIT_VIEWS,
     CLASSICAL_THEME_MIN_COVERAGE,
     CLASSICAL_THEME_PREDICATES,
@@ -164,19 +170,96 @@ def knowledge() -> Knowledge:
 
 # ---- a sensor: reading a word the Census text lacks -------------------------------------------------
 
+# Company boilerplate the reading must leave alone (round 3: on 1,000 ExioNAICS tune profiles, "Inc." was read as
+# "included" 141 times and "org" as "organizations" 49 times).
+_CORPORATE = frozenset("inc llc ltd corp co org com www http https plc llp lp gmbh".split())
+
+
+def _typed_words(text: str) -> list[str]:
+    """The words a reading may touch: lower-cased, not stop words or company boilerplate, and not proper nouns. A word
+    capitalized mid-sentence is a name ("Mack Trucks", "Ann & Robert"), not an abbreviation (named-entity
+    recognition's simplest cue, NLP M14); when the text has no mixed case, there is nothing to tell, so none is
+    skipped."""
+    mixed = text != text.lower() and text != text.upper()
+    out = []
+    for m in re.finditer(r"[A-Za-z]+", text):
+        word = m.group().lower()
+        if len(word) <= 2 or word in _STOP or word in _CORPORATE:
+            continue
+        before = text[: m.start()].rstrip()
+        if mixed and m.group()[0].isupper() and before and before[-1] not in ".!?:;\"'(":
+            continue
+        out.append(word)
+    return out
+
+
+ENGLISH_WORDS = Path(__file__).resolve().parent / "data" / "english_words.txt.gz"
+
+
+@lru_cache(maxsize=1)
+def english_words() -> frozenset[str]:
+    """Valid English words of three letters or more: Webster's Second International (web2, 1934, public domain; the
+    BSD /usr/share/dict/words), so the spelling channel never "corrects" a real word the Census text happens not to
+    use ("since" to sine, "three" to tree): the dictionary a noisy-channel spell corrector needs (NLP M3)."""
+    with gzip.open(ENGLISH_WORDS, "rt", encoding="utf-8") as fh:
+        return frozenset(fh.read().split())
+
+
+def is_english(word: str) -> bool:
+    """In the dictionary as written, after stripping one common inflection (web2 lists base forms), or as a compound
+    of two dictionary words of at least three letters ("wastewater", "tabletop": word segmentation by matching, NLP
+    M2), which a 1934 dictionary lacks but is no typo."""
+    words = english_words()
+    if word in words:
+        return True
+    if any(word[:i] in words and word[i:] in words for i in range(3, len(word) - 2)):
+        return True
+    for suffix, base in (("ied", "y"), ("ies", "y"), ("ing", ""), ("ing", "e"), ("ed", ""), ("ed", "e"), ("es", ""),
+                         ("s", ""), ("ly", ""), ("ally", "al"), ("ers", ""), ("er", ""), ("est", "")):
+        if word.endswith(suffix) and len(word) - len(suffix) >= 3:
+            stem_ = word[: -len(suffix)] + base
+            if stem_ in words or stem_[:-1] in words and stem_[-1] == stem_[-2]:  # committed -> commit
+                return True
+    return False
+
+
+def edit_distance(a: str, b: str, cap: int) -> int:
+    """Levenshtein distance by dynamic programming (algorithms Module 8), stopping early past `cap`."""
+    if abs(len(a) - len(b)) > cap:
+        return cap + 1
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i] + [0] * len(b)
+        for j, cb in enumerate(b, 1):
+            cur[j] = min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb))
+        if min(cur) > cap:
+            return cap + 1
+        prev = cur
+    return prev[-1]
+
+
 def read_abbreviations(text: str, k: Knowledge | None = None) -> list[dict[str, Any]]:
-    """A typed word the Census text lacks ("vet", "pharma") read as the Census word it abbreviates. Two classical
-    steps: binary search over the sorted vocabulary finds every Census word the typed word is a prefix of; the
-    Lesk algorithm picks among them, scoring each by its best industry's overlap with the rest of the
-    description (the IDF of the description's other Census words that industry's text also has). A reading needs
-    three things, else nothing is guessed: the Census word adds at least CLASSICAL_READ_MIN_GAIN letters (an
-    abbreviation, not an inflection: "sit" is not "site"); some overlap ("vet" beside "civilian jobs" is not read);
-    and a clear sense: the winning words' best industry beats every other sense by CLASSICAL_READ_MARGIN times.
-    Words that point to the same industry are one sense and are all kept (veterinary and veterinarians), at most
-    CLASSICAL_READ_MAX of them."""
+    """A typed word the Census text lacks read as the Census word it stands for, by one of two classical channels:
+    - abbreviation ("vet", "pharma"): binary search over the sorted vocabulary finds every Census word the typed
+      word is a prefix of, at least CLASSICAL_READ_MIN_GAIN letters longer; the Lesk algorithm picks the sense,
+      each scored by its best industry's overlap with the rest of the description, and the winner must have some
+      overlap and beat every other sense by CLASSICAL_READ_MARGIN times ("vet" beside "civilian jobs" is not read);
+    - spelling ("vetrinary", "clinc"): the Census words within CLASSICAL_SPELL_MAX_EDITS edits (one below 9
+      letters), by dynamic-programming edit distance, for a typed word of at least CLASSICAL_SPELL_MIN_CHARS
+      letters that is not an English word (english_words); the fewest edits win, Lesk overlap breaks a tie, and a
+      tie Lesk cannot break is not read.
+    Either way the Census word read must itself be specific (IDF at least CLASSICAL_SPECIFIC_IDF: a generic word
+    adds nothing), and proper nouns and company boilerplate are never read. Words that point to the same industry
+    are one sense and are all kept (veterinary and veterinarians), at most CLASSICAL_READ_MAX."""
     k = k or knowledge()
-    typed = [w for w in re.findall(r"[a-z]+", text.lower()) if len(w) > 2 and w not in _STOP]
-    known = [stem(w) for w in typed if stem(w) in k.industry_idf]
+    typed = _typed_words(text)
+    known = set(stem(w) for w in typed if stem(w) in k.industry_idf)
+    mass = sum(k.industry_idf[s] for s in known)
+
+    def lesk(c: str) -> tuple[float, str]:
+        return max(((sum(k.industry_idf[s] for s in known if s in k.words[i]), i) for i in k.holders[c]),
+                   default=(0.0, ""))
+
     out = []
     for word in dict.fromkeys(w for w in typed if stem(w) not in k.industry_idf):
         if len(word) < CLASSICAL_READ_MIN_CHARS:
@@ -186,19 +269,39 @@ def read_abbreviations(text: str, k: Knowledge | None = None) -> list[dict[str, 
         while at < len(k.vocab) and k.vocab[at].startswith(word):
             c = k.vocab[at]
             at += 1
-            if len(k.surface[c]) - len(word) < CLASSICAL_READ_MIN_GAIN:
-                continue
-            senses[c] = max(((sum(k.industry_idf[s] for s in set(known) if s in k.words[i]), i) for i in k.holders[c]),
-                            default=(0.0, ""))
-        if not senses:
+            if len(k.surface[c]) - len(word) >= CLASSICAL_READ_MIN_GAIN and k.industry_idf[c] >= CLASSICAL_SPECIFIC_IDF:
+                senses[c] = lesk(c)
+        if senses:
+            best, where = max(senses.values())
+            rival = max((v for v, i in senses.values() if i != where), default=0.0)
+            # A typed word that is itself English ("fit", "his", "character") is read as an abbreviation only when its
+            # sense accounts for a real share of the description ("vet" beside "small animals": all of it).
+            english_ok = not is_english(word) or best >= CLASSICAL_READ_ENGLISH_SHARE * mass
+            if best > 0 and best >= CLASSICAL_READ_MARGIN * rival and english_ok:
+                chosen = sorted(c for c, (v, i) in senses.items() if i == where and v == best)[:CLASSICAL_READ_MAX]
+                out.append({"typed": word, "read": [k.surface[c] for c in chosen], "overlap": round(best, 4),
+                            "runner_up": round(rival, 4), "kind": "abbreviation"})
             continue
-        best, where = max(senses.values())
-        rival = max((v for v, i in senses.values() if i != where), default=0.0)
-        if best <= 0 or best < CLASSICAL_READ_MARGIN * rival:
+        if len(word) < CLASSICAL_SPELL_MIN_CHARS or is_english(word):
             continue
-        chosen = sorted(c for c, (v, i) in senses.items() if i == where and v == best)[:CLASSICAL_READ_MAX]
-        out.append({"typed": word, "read": [k.surface[c] for c in chosen], "overlap": round(best, 4),
-                    "runner_up": round(rival, 4)})
+        cap = CLASSICAL_SPELL_MAX_EDITS if len(word) >= 9 else 1
+        near: dict[int, list[str]] = {}
+        for c in k.vocab:
+            if c[0] == word[0] and k.industry_idf[c] >= CLASSICAL_SPECIFIC_IDF:
+                d = edit_distance(word, k.surface[c], cap)
+                if d <= cap:
+                    near.setdefault(d, []).append(c)
+        if not near:
+            continue
+        fewest = near[min(near)]
+        scored = sorted(((lesk(c), c) for c in fewest), reverse=True)
+        (best, where), c = scored[0]
+        rival = max((v for (v, i), _ in scored[1:] if i != where), default=-1.0)
+        if len(scored) > 1 and best <= rival:
+            continue
+        chosen = sorted(x for (v, i), x in scored if i == where and v == best)[:CLASSICAL_READ_MAX]
+        out.append({"typed": word, "read": [k.surface[x] for x in chosen], "overlap": round(best, 4),
+                    "runner_up": round(max(rival, 0.0), 4), "kind": "spelling"})
     return out
 
 
@@ -484,10 +587,20 @@ def classify_classical(description: str, *, searcher: Searcher, data: SearchData
 
 # ---- the learned decision (CLASSICAL_DECISION = 1): a utility-based agent's P(right) ------------------------
 
+# Words that say the business sells software rather than the service its customers' industry provides (round 3: the
+# blind sets' most frequent wrong code was software sold to an industry, coded as that industry).
+_SOFTWARE_CUES = re.compile(
+    r"\b(?:software|saas|platform|apps?|cloud|subscriptions?|subscribers?|subscribe|api)\b", re.I)
+# Industries where software is the activity: publishers, hosting, custom programming and systems design, web portals.
+_SOFTWARE_INDUSTRIES = ("513210", "518210", "519290", "541511", "541512", "541519")
+
 DECISION_FEATURES = ("bias", "agree2", "agree3", "search_named", "index_named", "tree_named", "search_margin",
                      "search_score", "index_share", "theme_coverage", "tree_p", "words", "reading",
                      # The vagueness round (CALIBRATION.md): how specific the text is, and how much of it fits.
                      "top_score", "max_idf", "idf_mass", "theme_n", "oov_share", "full_coverage")
+# Computed and reported but not in the regression: round 3 measured them in (CALIBRATION.md) and the harness passed a
+# higher bar with fewer validation matches, so they only drive Live assist's software-or-service question.
+SIGNALS = ("sw_cue", "sw_mismatch")
 
 
 def decide(votes: dict[str, str | None], rows: list[dict[str, Any]], theme: list[str], words: list[str],
@@ -522,7 +635,9 @@ def decide(votes: dict[str, str | None], rows: list[dict[str, Any]], theme: list
          "idf_mass": min(sum(k.industry_idf[w] for w in words), 30.0) / 30,
          "theme_n": min(len(theme), 5) / 5,
          "oov_share": sum(t not in k.industry_idf for t in typed) / len(typed) if typed else 1.0,
-         "full_coverage": theme_coverage(words, candidate) or 0.0}
+         "full_coverage": theme_coverage(words, candidate) or 0.0,
+         "sw_cue": float(bool(_SOFTWARE_CUES.search(read))),
+         "sw_mismatch": float(bool(_SOFTWARE_CUES.search(read)) and candidate not in _SOFTWARE_INDUSTRIES)}
     z = sum(CLASSICAL_DECISION_WEIGHTS.get(f, 0.0) * v for f, v in x.items())
     p = 1 / (1 + math.exp(-max(-30.0, min(30.0, z))))
     vetoed, exclusion = None, None
@@ -553,6 +668,10 @@ def _act_on_decision(decision, votes, span, theme, detail, data, tree, done, hol
         detail["theme"] = {"text": span, "words": theme, "coverage": None if covered is None else round(covered, 4)}
         return hold("misfit", f"{code} clears the learned bar, but its Census text has none of what the business "
                     f"does (\"{span}\": {', '.join(theme)}).")
+    if CLASSICAL_SOFTWARE_VETO and decision["features"].get("sw_mismatch"):
+        detail["vetoed_by"] = "software"
+        return hold("misfit", f"The description sells software, but {code} is the customers' industry, not a software "
+                    "one: a person decides which the business is.")
     if decision["vetoed"] == "exclusion":
         detail["vetoed_by"] = "exclusion"
         return hold("misfit", f"{code} clears the learned bar, but the description matches what the Census says it "
@@ -603,6 +722,10 @@ def classical_assist(r: FullResult, tree: NaicsTree | None = None) -> AssistResu
     shared = _deepest_shared(named, tree) if len(named) >= 2 and r.hold_reason == "no_consensus" else None
     shown = dict(naics_partial=shared, partial_title=tree.title(shared) if shared else None,
                  level=(4 if len(shared) == 4 else 2) if shared else None)
+    if r.hold_reason in ("no_consensus", "misfit"):
+        pick = _software_picklist(r, tree)
+        if pick:
+            return AssistResult("AMBIGUOUS", picklist=pick, **shown, **base)
     if r.hold_reason == "no_consensus":
         pick = picklist_for(set(named), named + [f["code"] for f in rows]) or _experts_picklist(votes, tree)
         if pick:
@@ -617,6 +740,20 @@ def classical_assist(r: FullResult, tree: NaicsTree | None = None) -> AssistResu
 
 
 EXPERTS_QUESTION = "Which of these best describes what the business does?"
+SOFTWARE_QUESTION = ("Do customers subscribe to or license your own software, or do you provide the service "
+                     "yourselves?")
+
+
+def _software_picklist(r: FullResult, tree: NaicsTree) -> dict[str, Any] | None:
+    """The text sells software but the experts' candidate is the customers' industry: ask which it is. The answers
+    are fixed copy; the broker's answer is the code (Software Publishers, or the candidate)."""
+    d = (r.classical or {}).get("decision") or {}
+    if not (d.get("features") or {}).get("sw_mismatch"):
+        return None
+    code = d["candidate"]
+    return {"id": "software_or_service", "question": SOFTWARE_QUESTION,
+            "options": [{"code": "513210", "label": "Customers subscribe to or license our own software"},
+                        {"code": code, "label": f"We provide the service ourselves ({tree.title(code)})"}]}
 
 
 def _theme_picklist(r: FullResult, tree: NaicsTree) -> dict[str, Any] | None:

@@ -169,11 +169,11 @@ def test_the_dev_eval_matches_its_calibration() -> None:
             outcomes[k] = outcomes.get(k, 0) + v
     missed = [r["id"] for rep in reports for r in rep["cases"] if r["outcome"] == "missed_hold"]
     # CALIBRATION.md, "Jev off": no wrong code. Before the theme check one must-hold was coded (conf-sw); the
-    # theme check holds it. The learned decision (round 2) adds 6 right codes where two experts agree and keeps 0
-    # wrong (24 -> 30 right; "The learned decision").
+    # theme check holds it. The learned decision adds right codes where two experts agree and keeps 0 wrong (24 -> 30
+    # right in round 2, 33 in round 3 with the spelling channel; "The learned decision", "Round 3").
     assert outcomes.get("wrong_act", 0) == 0
     assert missed == []
-    assert outcomes == {"correct_act": 30, "expected_hold": 20, "unexpected_hold": 31}
+    assert outcomes == {"correct_act": 33, "expected_hold": 20, "unexpected_hold": 28}
 
 
 def test_the_assist_search_results_are_the_saved_kind() -> None:
@@ -418,10 +418,69 @@ def test_the_learned_weights_reproduce_when_the_data_is_here() -> None:
     spec = importlib.util.spec_from_file_location("learn", root / "experiments" / "classical" / "learn_decision.py")
     learn = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(learn)
-    from jev_naics.questions import CLASSICAL_DECISION_WEIGHTS
+    from jev_naics.questions import (
+        CLASSICAL_DECISION_GOLD_WEIGHT,
+        CLASSICAL_DECISION_L2,
+        CLASSICAL_DECISION_WEIGHTS,
+    )
 
-    rows = learn.dev_rows() + learn.exio_rows("tune")
-    from jev_naics.questions import CLASSICAL_DECISION_L2
-
-    w = learn.fit([x for x, _, _ in rows], [y for _, y, _ in rows], CLASSICAL_DECISION_L2)
+    dev = learn.dev_rows()
+    rows = dev + learn.exio_rows("tune")
+    gold = [float(CLASSICAL_DECISION_GOLD_WEIGHT)] * len(dev) + [1.0] * (len(rows) - len(dev))
+    w = learn.fit([x for x, _, _ in rows], [y for _, y, _ in rows], CLASSICAL_DECISION_L2, weights=gold)
     assert {f: round(v, 4) for f, v in zip(learn.DECISION_FEATURES, w)} == CLASSICAL_DECISION_WEIGHTS
+
+
+# ---- round 3: the reading's guards and spelling channel, and the software signal ------------------------------
+
+@pytest.mark.parametrize("text, typed, read", [
+    ("vetrinary clinc for dogs and cats, vacinations and surgery", "vetrinary", "veterinary"),
+    ("Family resturant", "resturant", "restaurants"),
+    ("Plumbng and HVAC contracter installing boilers", "plumbng", "plumbing"),
+])
+def test_a_misspelling_is_read_as_the_census_word_by_edit_distance(text, typed, read) -> None:
+    from jev_naics.classical import read_abbreviations
+
+    r = next(x for x in read_abbreviations(text) if x["typed"] == typed)
+    assert r["kind"] == "spelling" and read in r["read"]
+
+
+@pytest.mark.parametrize("text", [
+    "Founded in 1990, Acme has since grown to three plants.",  # "since", "three": English words, not typos
+    "We run a wastewater treatment plant and sell tabletop games.",  # compounds of two dictionary words
+    "A counter-service coffee shop selling espresso drinks.",  # 8 letters: one edit only, so not "express"
+    "APX Group Holdings, Inc. provides security devices.",  # company boilerplate
+    "Mack trucks and Ann Taylor stores were the clients.",  # names capitalized mid-sentence
+])
+def test_the_reading_leaves_english_words_compounds_boilerplate_and_names_alone(text) -> None:
+    from jev_naics.classical import read_abbreviations
+
+    assert read_abbreviations(text) == []
+
+
+def test_an_english_word_is_read_as_an_abbreviation_only_with_strong_context() -> None:
+    from jev_naics.classical import is_english, read_abbreviations
+
+    assert is_english("vet") and is_english("character")
+    assert [r["typed"] for r in read_abbreviations("vet services for small animals")] == ["vet"]
+    # In a full company profile an incidental English word ("character") is not read: its sense is a small share.
+    profile = ("Founded in 1950, our firm's character and craftsmanship define the custom kitchen cabinets, "
+               "countertops and architectural millwork we design, fabricate and install for homeowners, "
+               "contractors and builders.")
+    assert [r["typed"] for r in read_abbreviations(profile)] == []
+
+
+def test_edit_distance_is_levenshtein_with_an_early_stop() -> None:
+    from jev_naics.classical import edit_distance
+
+    assert edit_distance("clinc", "clinic", 2) == 1 and edit_distance("vetrinary", "veterinary", 2) == 1
+    assert edit_distance("abc", "xyz", 1) == 2  # past the cap: cap + 1
+
+
+def test_the_software_signal_is_reported_and_the_veto_stays_off() -> None:
+    from jev_naics.questions import CLASSICAL_SOFTWARE_VETO
+
+    text = "We develop practice-management software for veterinary clinics, with scheduling and records."
+    d = classify_classical(text, searcher=searcher(["541940", "513210", "812910"])).classical["decision"]
+    assert d["features"]["sw_cue"] == 1.0 and d["features"]["sw_mismatch"] == float(d["candidate"] != "513210")
+    assert CLASSICAL_SOFTWARE_VETO == 0  # measured negative on dev and validation (CALIBRATION.md, "Round 3")

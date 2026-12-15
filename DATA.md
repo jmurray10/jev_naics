@@ -35,6 +35,13 @@ Census files and compares the result with the committed `naics_2022_tree.json` a
 `naics_2022_search.json`, so a checked-in file can never silently drift from what the builds would
 produce today.
 
+## English word list (Jev off's spelling guard)
+
+`backend/src/jev_naics/data/english_words.txt.gz` (716 KB) holds the 234,289 words of three letters or more from
+Webster's Second International (1934), the BSD `/usr/share/dict/web2` file, public domain (NOTICE). Jev off's
+reading uses it so that a real English word the Census text lacks ("since", "three") is never "corrected"; rebuild
+it from any `web2` copy with the one-liner in CALIBRATION.md, "Round 3".
+
 ## Benchmark data (not in the repo)
 
 The external check in the README (JEV-57) uses the public
