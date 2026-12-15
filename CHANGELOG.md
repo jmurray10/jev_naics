@@ -61,6 +61,10 @@
   by side, `frontend/js/runs.js`); every result badged "Jev: N calls" or "No model: 0 calls" from the reply itself.
   Run all follows the toggle (Jev off never calls Jev); a hold shows its pick, and a picked example adds a "vs answer"
   column.
+- **Jev off as classical PEAS agents (phase 1 of docs/CLASSICAL_AGENTS_PEAS.md):** `jev_naics/agents/` (AIMA's search
+  framework; the search agent, simple reflex; the index agent, model-based reflex; the tree-walk agent, goal-based,
+  uniform-cost search over `NaicsTreeProblem`; the panel, utility-based multi-agent coordinator; the assist agent) and
+  a PEAS config per agent in `backend/agents/classical/`. Every decision identical to before on 8,108 descriptions.
 - **Docs and pictures:** docs/HOW_THE_AGENT_NAVIGATES.md (the strip, the tree-search view, the Jev off pipeline,
   the HVAC example, the algorithms and their sources); diagrams 07-jev-off-method and 08-how-agents-navigate;
   screenshots in docs/media/jev-off-*.png.

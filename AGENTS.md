@@ -36,6 +36,8 @@ CHANGELOG.md for what changed in the move and DESIGN.md / PEAS.md for the archit
 
 ## Where things go
 
+- The classical (Jev-off) agents: `jev_naics/agents/` (AIMA search framework, the agents), each specified by a
+  PEAS config in `backend/agents/classical/<agent>/agent.yaml`; design: `docs/CLASSICAL_AGENTS_PEAS.md`.
 - The PEAS spec: `backend/agents/naics/agent.yaml` (loaded by `jev_naics._jev.agent_config`). It
   names questions and actuators; it never restates a threshold.
 - Questions and thresholds: `backend/src/jev_naics/questions.py` only.

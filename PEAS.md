@@ -127,6 +127,12 @@ slot that changes, and Jev off adds the tree search's own navigation, level by l
 
 Walkthrough with screenshots: [docs/HOW_THE_AGENT_NAVIGATES.md](docs/HOW_THE_AGENT_NAVIGATES.md).
 
+Jev off is itself a set of classical agents, each with its own PEAS spec (`backend/agents/classical/`): a search
+agent (simple reflex), an index agent (model-based reflex), a tree-walk agent (goal-based: uniform-cost search over
+the NAICS tree as a formal search problem), the panel that coordinates them (utility-based), the Live assist agent,
+and an offline learning agent. Why each architecture, why multi-agent, and every algorithm's justification:
+[docs/CLASSICAL_AGENTS_PEAS.md](docs/CLASSICAL_AGENTS_PEAS.md).
+
 ## What Jev is never offered
 
 Codes outside the candidate list, a "hold" or "none" option, or free text. Every Choice is built from

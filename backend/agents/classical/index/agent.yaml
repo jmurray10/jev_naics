@@ -1,0 +1,22 @@
+# backend/agents/classical/index/agent.yaml: the index agent (Jev off). Spec: docs/CLASSICAL_AGENTS_PEAS.md.
+agent:
+  name: "index"
+  goal: "Name the industry whose Census index entry the description states, as a person codes by hand."
+  architecture: "model-based-reflex"   # its model is the Census index; its state is which entries the text covers
+  performance:
+    metrics: ["its pick is the gold code"]
+    eval: "../../../evals/full_naics.json"
+  environment:
+    type: "partially-observable, stochastic, episodic, static, discrete, single-agent"
+    source: "the Census NAICS 2022 index entries and titles (about 20,000 phrases)"
+  sensors:
+    - {name: "read_description", type: "text", from: "the reader"}
+    - {name: "candidates", type: "codes", from: "the search agent's top 10 (the closed list)"}
+  actuators:
+    - {name: "propose", type: "deterministic", argument: "the candidate whose index entries the text covers most, by IDF mass; abstains on a tie"}
+    - {name: "hold", type: "escalation", owner: "code"}
+  judgment:
+    component: "action-selection"
+    decider: "classical"
+    algorithm: "index-entry coverage by IDF mass (phrase_score) over a model of the Census index"
+    thresholds: []

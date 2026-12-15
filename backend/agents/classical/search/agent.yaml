@@ -1,0 +1,24 @@
+# backend/agents/classical/search/agent.yaml: the search agent (Jev off). Spec: docs/CLASSICAL_AGENTS_PEAS.md.
+# Thresholds live in jev_naics/questions.py; this file names them, never restates them.
+agent:
+  name: "search"
+  goal: "Name the industry whose official Census text best matches the description."
+  architecture: "simple-reflex"   # the percept alone decides: condition-action rules over the search scores
+  performance:
+    metrics: ["its pick is the gold code", "alone: right codes with no wrong code on dev"]
+    eval: "../../../evals/full_naics.json"
+  environment:
+    type: "partially-observable, stochastic, episodic, static, discrete, single-agent"
+    source: "the Postgres full-text index over the Census NAICS 2022 text (db.search)"
+  sensors:
+    - {name: "read_description", type: "text", from: "the reader (readings, specific words)"}
+    - {name: "search_hits", type: "ranked codes and scores", from: "Postgres full-text search, top 10"}
+  actuators:
+    - {name: "propose", type: "deterministic", argument: "the top hit and its score margin (top - second) / top"}
+    - {name: "emit_naics_code", type: "deterministic", when: "alone, and the margin clears its bar"}
+    - {name: "hold", type: "escalation", owner: "code"}
+  judgment:
+    component: "action-selection"
+    decider: "classical"
+    algorithm: "inverted-index full-text retrieval, IDF-weighted ranking; condition-action rules"
+    thresholds: ["CLASSICAL_SEARCH_ACT_MARGIN", "CLASSICAL_MIN_SPECIFIC_WORDS"]

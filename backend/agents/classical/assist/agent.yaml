@@ -1,0 +1,26 @@
+# backend/agents/classical/assist/agent.yaml: the Live assist agent (Jev off). Spec: docs/CLASSICAL_AGENTS_PEAS.md.
+agent:
+  name: "assist"
+  goal: "Help the broker reach a codable description, then a code, without ever showing a wrong one."
+  architecture: "model-based-reflex"   # sequential and dynamic: state across the typing session
+  performance:
+    metrics: ["clear descriptions coded right", "vague ones asked for more", "no wrong code", "questions asked"]
+    eval: "../../../evals/assist_dev.json"
+  environment:
+    type: "partially-observable, stochastic, sequential, dynamic, discrete, multi-agent (the broker, cooperative)"
+    source: "the broker, typing; the panel's result on each pause"
+  sensors:
+    - {name: "text_so_far", type: "text", from: "the page, on each typing pause"}
+    - {name: "panel_result", type: "votes, decision, theme", from: "the panel"}
+    - {name: "picklist_answer", type: "a code", from: "the broker"}
+  actuators:
+    - {name: "show_tip", type: "deterministic", argument: "fixed copy"}
+    - {name: "ask_picklist", type: "deterministic", argument: "a fixed question over closed options"}
+    - {name: "place_partial", type: "deterministic", argument: "the deepest level the named codes share"}
+    - {name: "emit_naics_code", type: "deterministic", when: "the panel codes, or the broker answers"}
+    - {name: "hold", type: "escalation", owner: "code"}
+  judgment:
+    component: "action-selection"
+    decider: "classical"
+    algorithm: "condition-action rules over the panel's result and the session state; Go-with-Weighted-Majority orders a pick-list"
+    thresholds: ["CLASSICAL_EXPERT_WEIGHTS"]

@@ -1,0 +1,29 @@
+# backend/agents/classical/tree_walk/agent.yaml: the tree-walk agent (Jev off). Spec: docs/CLASSICAL_AGENTS_PEAS.md.
+agent:
+  name: "tree_walk"
+  goal: "Reach the industry (a leaf of the NAICS tree) by the most probable path from the 20 sectors."
+  architecture: "goal-based"   # a search problem: states, actions, transition model, step cost, goal test
+  performance:
+    metrics: ["the goal it reaches is the gold industry", "nodes expanded", "alone: right codes with no wrong code on dev"]
+    eval: "../../../evals/full_naics.json"
+  environment:
+    type: "fully observable (the tree), deterministic transitions, sequential (a path), static, discrete"
+    source: "the Census NAICS 2022 tree; each node a TF-IDF vector of its subtree's Census text"
+  sensors:
+    - {name: "read_description", type: "text", from: "the reader (with modern-term wording)"}
+  actuators:
+    - {name: "propose", type: "deterministic", argument: "the industry reached and its path probability"}
+    - {name: "emit_naics_code", type: "deterministic", when: "alone, and the path probability clears its bar"}
+    - {name: "hold", type: "escalation", owner: "code"}
+  problem:
+    states: "NAICS nodes (root, sectors, subsectors, industry groups, industries)"
+    initial: "the root"
+    actions: "descend to a child"
+    transition: "the child"
+    step_cost: "-log P(child | parent, description), a softmax over the children's cosine similarity"
+    goal_test: "the node is an industry (a leaf)"
+  judgment:
+    component: "action-selection"
+    decider: "classical"
+    algorithm: "uniform-cost search (best-first on path cost; AIMA 3.4.2), optimal for non-negative costs"
+    thresholds: ["CLASSICAL_TREE_ACT_PROBABILITY", "CLASSICAL_TREE_TEMPERATURE"]
