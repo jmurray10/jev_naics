@@ -665,6 +665,28 @@ page now makes visible: **Run all** sends one description to all six runs (three
 lists them side by side with a badge that reads each reply's own `calls` and `model` ("Jev: 5 calls" or "No model: 0
 calls"), plus a summary of how many agree and how many of those needed no model.
 
+### Run all on the 33 examples (2026-12-14): where Jev's help comes from
+
+Every run on every example the page offers (`/v1/evals`, the dev set), through the API as Run all sends them, with
+the Jev runs replayed from their recordings. "Held, pick right" is a hold whose pick (a single expert's pick, the
+vote's candidate, or Jev's most probable finalist) was the gold code: the page now shows that pick on every hold.
+
+| Run | Jev | Right | Wrong | Held, pick right | Held, pick wrong | Correct hold | Jev calls |
+|---|---|---|---|---|---|---|---|
+| Search + tree fallback | on | 32 | 0 | 0 | 0 | 1 | 33 |
+| Search + Jev pick | on | 32 | 0 | 0 | 0 | 1 | 33 |
+| Tree walk (Jev) | on | 29 | 0 | 1 | 2 | 1 | 175 |
+| Expert vote | off | 16 | 0 | 6 | 10 | 1 | 0 |
+| Tree walk (classical) | off | 0 | 0 | 22 | 10 | 1 | 0 |
+| Search only (classical) | off | 1 | 0 | 20 | 11 | 1 | 0 |
+
+Search + Jev pick and search only read the same 10 candidates from the same code; only the decision differs. Search's
+top pick was already right 21 times, but its own confidence (the score margin), like the tree's path probability,
+does not separate right picks from wrong ones, so the only bar that keeps dev clean holds nearly everything. Jev's
+contribution is the calibrated judgment between candidates that are already in the closed list. The classical route
+to more of it is the same methodology, not a fix for these cases: a learned candidate ranker (a regression over each
+candidate's code-computed features), trained on tune, chosen on validation under the harness.
+
 ## The eval sets these thresholds are checked against
 
 Quoted from `backend/README.md`'s history sections (JEV-48, JEV-50, JEV-52, JEV-53), all live on

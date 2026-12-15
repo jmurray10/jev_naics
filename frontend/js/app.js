@@ -1,7 +1,7 @@
 import { initAssist } from "./assist.js";
 import { agentFlow, renderFlow, renderTreeSearch } from "./flow.js";
 import { finalistsHeading } from "./labels.js";
-import { RUNS, isClassical, jevBadge, runSummary } from "./runs.js";
+import { isClassical, jevBadge, resultText, runSummary, runsFor, versusAnswer } from "./runs.js";
 
 // NAICS selection with AI agents (Jev on or off): search the official text, classify a description, and show how. Text goes in via
 // textContent only; search snippets are split on Postgres's <b> marks, never parsed as HTML.
@@ -315,7 +315,12 @@ let runResults = [];
 async function runAll() {
   const description = $("description").value.trim();
   if (!description) return toast("Type a description first.");
-  const runs = RUNS.filter((x) => !$("runAllFree").checked || !x.jev);
+  // Follows the Jev toggle: Jev off runs only the no-model runs, so Jev is never called.
+  const jev = $("jevSeg").querySelector("[aria-checked=true]").dataset.jev;
+  const runs = runsFor(jev);
+  const example = loadedExample && $("description").value.trim() === loadedExample.ops_description.trim()
+    ? loadedExample : null;
+  $("runs-vs").hidden = !example;
   const button = $("runAll");
   button.disabled = true;
   button.textContent = "Running…";
@@ -326,7 +331,9 @@ async function runAll() {
   tbody.replaceChildren(...runResults.map((x, i) => {
     const tr = el("tr", "pending");
     tr.dataset.index = String(i);
-    tr.append(el("td", "", x.label), el("td", "", "…"), el("td", "muted", "running"), el("td", "num", ""));
+    const vs = el("td", "vs");
+    vs.hidden = !example;
+    tr.append(el("td", "", x.label), el("td", "", "…"), el("td", "muted", "running"), vs, el("td", "num", ""));
     return tr;
   }));
   $("runs-summary").textContent = "";
@@ -346,13 +353,13 @@ async function runAll() {
     } else {
       badgeCell.append(el("span", "muted", x.jev ? "needs Jev" : "–"));
     }
-    const what = x.result
-      ? (x.result.gate === "auto_act" ? `${x.result.code} ${x.result.title || ""}`
-        : `Hold: ${String(x.result.hold_reason || "").replace(/_/g, " ")}`)
-      : x.error;
+    const what = x.result ? resultText(x.result) : x.error;
+    const verdict = x.result && example ? versusAnswer(x.result, example.expect_code, example.expect_hold) : "";
+    const vs = el("td", "vs " + verdict.replace(/[^a-z]+/g, "-"), verdict);
+    vs.hidden = !example;
     const seconds = x.result && x.result.seconds ? x.result.seconds.toFixed(2) + "s"
       : ((performance.now() - started) / 1000).toFixed(2) + "s";
-    tr.replaceChildren(el("td", "", x.label), badgeCell, el("td", "", what), el("td", "num", seconds));
+    tr.replaceChildren(el("td", "", x.label), badgeCell, el("td", "", what), vs, el("td", "num", seconds));
     $("runs-summary").textContent = runSummary(runResults.filter((y) => y.result || y.error));
   }));
   button.disabled = false;

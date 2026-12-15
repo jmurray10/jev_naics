@@ -50,3 +50,33 @@ def test_the_summary_says_how_many_agree_and_whether_a_model_was_needed() -> Non
     s = call("runSummary", rows)
     assert s == "3 of 6 runs agree on 541940 (1 without a model) · 1 other code · 1 held · 1 could not run"
     assert call("runSummary", [rows[4]]) == "No run coded it · 1 held"
+
+
+def test_run_all_follows_the_jev_toggle_so_jev_off_never_calls_jev() -> None:
+    assert [r["mode"] for r in call("runsFor", "off")] == ["classical", "classical_tree", "classical_search"]
+    assert [r["mode"] for r in call("runsFor", "on")] == [r["mode"] for r in call("RUNS")]  # all six, to compare
+
+
+def test_a_hold_shows_what_the_run_had_picked() -> None:
+    single = {"gate": "hold", "hold_reason": "low_probability", "code": None,
+              "classical": {"single": {"candidate": "541940"}}}
+    vote = {"gate": "hold", "hold_reason": "no_consensus", "code": None,
+            "classical": {"decision": {"candidate": "811192"}}}
+    jev = {"gate": "hold", "hold_reason": "low_probability", "code": None,
+           "finalists": [{"code": "541940", "p": 0.4}, {"code": "812910", "p": 0.3}]}
+    assert call("heldPick", single) == "541940" and call("heldPick", vote) == "811192" and call("heldPick", jev) == "541940"
+    assert call("resultText", single) == "Hold: low probability · its pick 541940"
+    assert call("resultText", {"gate": "auto_act", "code": "541940", "title": "Veterinary Services"}) == \
+        "541940 Veterinary Services"
+    assert call("resultText", {"gate": "hold", "hold_reason": "too_vague", "code": None}) == "Hold: too vague"
+
+
+def test_against_an_examples_answer_a_held_right_pick_is_named() -> None:
+    held = {"gate": "hold", "hold_reason": "low_probability", "code": None, "classical": {"single": {"candidate": "541940"}}}
+    assert call("versusAnswer", held, "541940", False) == "held · pick right"
+    assert call("versusAnswer", held, "812910", False) == "held · pick wrong"
+    assert call("versusAnswer", {"gate": "auto_act", "code": "541940"}, "541940", False) == "right"
+    assert call("versusAnswer", {"gate": "auto_act", "code": "541940"}, "812910", False) == "wrong"
+    assert call("versusAnswer", {"gate": "hold", "code": None}, None, True) == "correct hold"
+    assert call("versusAnswer", {"gate": "auto_act", "code": "541940"}, None, True) == "wrong"
+    assert call("versusAnswer", held, None, None) == ""  # typed text: no answer to compare with

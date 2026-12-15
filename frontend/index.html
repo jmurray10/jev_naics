@@ -58,11 +58,10 @@
         </div>
         <div class="actions">
           <button class="secondary" id="searchGo" title="Full-text search of the official text. No model call, no cost.">Search</button>
-          <button class="secondary" id="runAll" title="Run every method on this description and compare them, with whether each used Jev">Run all</button>
+          <button class="secondary" id="runAll" title="Jev on: all six runs side by side. Jev off: only the three no-model runs, so Jev is never called.">Run all</button>
           <button class="primary" id="go">Classify</button>
         </div>
       </div>
-      <label class="small muted run-all-opt"><input type="checkbox" id="runAllFree"> Run all: no-model runs only (free, no credits used)</label>
       <p class="muted small" id="gold" hidden></p>
     </section>
 
@@ -70,10 +69,12 @@
       <h2>Every run, side by side</h2>
       <p class="runs-summary" id="runs-summary"></p>
       <table class="runs">
-        <thead><tr><th>Run</th><th>Jev used?</th><th>Result</th><th>Time</th></tr></thead>
+        <thead><tr><th>Run</th><th>Jev used?</th><th>Result</th><th id="runs-vs">vs answer</th><th>Time</th></tr></thead>
         <tbody id="runs"></tbody>
       </table>
-      <p class="muted small">Click a run to see how it decided. "Jev used?" reads each reply's own count of model calls.</p>
+      <p class="muted small">Click a run to see how it decided. "Jev used?" reads each reply's own count of model calls. A hold
+        shows the code the run had picked before a bar or a check stopped it; on a picked example, "vs answer" says whether
+        that pick was right.</p>
     </section>
 
     <section class="card verdict" id="verdict" hidden>

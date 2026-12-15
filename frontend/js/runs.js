@@ -38,3 +38,35 @@ export function runSummary(rows) {
   const head = `${n} of ${rows.length} runs agree on ${top}` + (free ? ` (${free} without a model)` : " (all with Jev)");
   return [head, others && `${others} other code${others === 1 ? "" : "s"}`, ...tail].filter(Boolean).join(" · ");
 }
+
+// Run all follows the Jev toggle: Jev off runs only the no-model runs, so it never makes a Jev call; Jev on runs all
+// six, so the two kinds can be compared.
+export const runsFor = (jev) => RUNS.filter((x) => jev === "on" || !x.jev);
+
+// What a run had picked before it held: a single expert's pick, the vote's candidate, or Jev's most probable
+// finalist. A hold is not "nothing": it is a pick that did not clear its bar or a check.
+export function heldPick(r) {
+  if (!r || (r.gate === "auto_act" && r.code)) return null;
+  const c = r.classical || {};
+  if (c.single) return c.single.candidate || null;
+  if (c.decision) return c.decision.candidate || null;
+  const ranked = (r.finalists || []).filter((f) => f.p !== null && f.p !== undefined).sort((a, b) => b.p - a.p);
+  return ranked.length ? ranked[0].code : null;
+}
+
+export function resultText(r) {
+  if (r.gate === "auto_act" && r.code) return `${r.code} ${r.title || ""}`.trim();
+  const pick = heldPick(r);
+  return `Hold: ${String(r.hold_reason || "hold").replace(/_/g, " ")}` + (pick ? ` · its pick ${pick}` : "");
+}
+
+// Against a picked example's answer (gold code, or a case that must hold): right, wrong, a correct hold, or a hold
+// whose pick was right or wrong. Typed text has no answer, so nothing is said.
+export function versusAnswer(r, gold, mustHold) {
+  if (!gold && !mustHold) return "";
+  const coded = r.gate === "auto_act" && r.code;
+  if (mustHold) return coded ? "wrong" : "correct hold";
+  if (coded) return r.code === gold ? "right" : "wrong";
+  const pick = heldPick(r);
+  return pick ? `held · pick ${pick === gold ? "right" : "wrong"}` : "held";
+}

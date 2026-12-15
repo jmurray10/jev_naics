@@ -226,7 +226,6 @@ button.secondary { border: 1px solid var(--line); background: var(--surface); bo
 .jev-badge.off { background: var(--ok-soft); color: var(--ok); }
 #jevSeg, #assistJevSeg { margin-right: 8px; }
 #assistJevSeg { width: fit-content; margin: 0 0 0.5rem; }
-.run-all-opt { display: block; margin-top: 6px; }
 .runs-summary { font-weight: 600; margin: 4px 0 8px; }
 table.runs { width: 100%; border-collapse: collapse; font-size: 13.5px; }
 table.runs th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; padding: 6px 8px; border-bottom: 1px solid var(--line); }
@@ -237,3 +236,8 @@ table.runs tbody tr:hover { background: var(--surface-2); }
 table.runs tbody tr.selected { background: var(--accent-soft); }
 table.runs tbody tr.act td:nth-child(3) { color: var(--ok); font-weight: 600; }
 table.runs tbody tr.failed td:nth-child(3) { color: var(--muted); }
+table.runs td.vs { font-size: 12.5px; font-weight: 600; }
+table.runs td.vs.right, table.runs td.vs.correct-hold { color: var(--ok); }
+table.runs td.vs.wrong { color: var(--bad); }
+table.runs td.vs.held-pick-right { color: var(--warn); }
+table.runs td.vs.held-pick-wrong, table.runs td.vs.held { color: var(--muted); }
