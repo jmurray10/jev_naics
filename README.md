@@ -24,6 +24,15 @@ free-text output, nothing to parse. Jev cannot invent a code, because it is neve
 cannot choose "none of the above", because that is not an option either: a hold is an actuator that
 code owns.
 
+**What Jev on and Jev off show.** The same agent runs with Jev filling its judgment slot, or with classical agents
+and no model at all, so the difference is what the model adds, measured. Code finds the right answer: it is among
+search's candidates for every dev case with a code. With the same ten candidates, Jev codes 32 of the 33 page
+examples and the classical search agent codes 1, holding 20 whose pick was right; the best classical design codes 20.
+The design gives the safety (a closed list, gates that fail closed, measured bars, code-owned holds); the model gives
+the judgment that makes acting safe. A model makes an agent far more capable inside a slot of a PEAS design; a
+one-shot prompt that replaces the design gives all of that up. The argument and every number:
+[docs/WHY_PEAS_AND_WHERE_THE_MODEL_GOES.md](docs/WHY_PEAS_AND_WHERE_THE_MODEL_GOES.md).
+
 [![Live assist: a vague description gets one fixed tip, a specific one gets a NAICS code, and a cybersecurity firm gets a pick-list between two codes people often confuse](docs/media/live-assist.gif)](docs/media/demo.mp4)
 
 **Live assist:** the description is checked as a broker types. Too general gets one fixed tip on what
@@ -344,6 +353,7 @@ agent architectures survive the arrival of LLMs, with one component swapped.
 ## Docs
 
 **How it works**
+- [docs/WHY_PEAS_AND_WHERE_THE_MODEL_GOES.md](docs/WHY_PEAS_AND_WHERE_THE_MODEL_GOES.md): what Jev on and off show about agent design, and where a model belongs
 - [DESIGN.md](DESIGN.md): architecture, methods, gates, failure modes
 - [PEAS.md](PEAS.md): the agent as performance, environment, actuators, sensors
 - [docs/HOW_THE_AGENT_NAVIGATES.md](docs/HOW_THE_AGENT_NAVIGATES.md): the page's pictures of the agent, Jev on and off, Run all
@@ -366,7 +376,7 @@ agent architectures survive the arrival of LLMs, with one component swapped.
 - [NOTICE](NOTICE) and [LICENSE](LICENSE): the MIT licence and what it does not cover
 
 **Specs and future work**
-- [docs/CLASSICAL_AGENTS_PEAS.md](docs/CLASSICAL_AGENTS_PEAS.md): the Jev-off side as classical PEAS agents (spec for review)
+- [docs/CLASSICAL_AGENTS_PEAS.md](docs/CLASSICAL_AGENTS_PEAS.md): the Jev-off side as classical PEAS agents, designed and measured phase by phase
 - [docs/CUSTOM_CLASS_CODES.md](docs/CUSTOM_CLASS_CODES.md): extending to class codes
 - [docs/specs/2026-09-30-repo-design.md](docs/specs/2026-09-30-repo-design.md): the design for this repo
 

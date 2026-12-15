@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- **What Jev on and off show, written down.** docs/WHY_PEAS_AND_WHERE_THE_MODEL_GOES.md: the controlled comparison
+  (the same agent, the judgment slot filled by Jev or by classical agents), what the design contributes (a closed
+  list, fail-closed gates, measured bars, a deterministic critic), what the model adds (judgment calibrated enough to
+  act on), and why a model belongs in a slot of a PEAS design rather than a one-shot prompt in place of it. Linked
+  from README, DESIGN (a new principle), and PEAS.
+- **The labelling loop.** `jev_naics.agents.learning.cases_to_label`, the learning agent's problem generator
+  (uncertainty sampling at the coder's bar, spread over sectors), and `experiments/classical/label_batch.py` (make a
+  batch from ExioNAICS tune; apply a person's labels); `coder.py` reads them as gold. Batches and labels stay local.
 - **The page shows the flow (revision 2, phase 4).** A new run, **Flow · retrieve, rank, code**
   (`classical_flow`), in Run all; its strip shows the ranker's top three and the coder's P(right) and gates, and a
   "How the flow ranked the candidates" view shows each node and the ranked candidates with their largest features.

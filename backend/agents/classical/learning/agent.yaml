@@ -1,7 +1,7 @@
 # backend/agents/classical/learning/agent.yaml: the learning agent (offline). Spec: docs/CLASSICAL_AGENTS_PEAS.md.
 agent:
   name: "learning"
-  goal: "Improve the panel, release over release, without a regression."
+  goal: "Improve Jev off's decider (the panel, and the flow's coder), release over release, without a regression."
   architecture: "learning"   # AIMA: performance element, critic, learning element, problem generator
   performance:
     metrics: ["the panel's measure, release over release", "no regression on the harness"]
@@ -17,8 +17,8 @@ agent:
   parts:
     performance_element: "panel"
     critic: "experiments/classical/regress.py"
-    learning_element: "experiments/classical/learn_decision.py; search_eval.learn_expert_weights"
-    problem_generator: "jev_naics.agents.learning.cases_to_label"
+    learning_element: "experiments/classical/learn_decision.py; experiments/classical/coder.py fit (reads a person's labels); search_eval.learn_expert_weights"
+    problem_generator: "jev_naics.agents.learning.cases_to_label (uncertainty sampling at the coder's bar); experiments/classical/label_batch.py writes the batch"
   judgment:
     component: "learning"
     decider: "classical"

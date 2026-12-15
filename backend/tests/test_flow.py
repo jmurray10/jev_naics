@@ -105,3 +105,15 @@ def test_the_panel_is_still_jev_offs_default() -> None:
                                                                               expert="panel")):
         assert r.classical["agent"]["name"] == "panel" and "flow" not in r.classical
 
+
+
+def test_the_problem_generator_picks_the_cases_nearest_the_bar_across_sectors() -> None:
+    from jev_naics.agents.learning import cases_to_label
+
+    cases = [{"id": "a", "code": "484121", "p": 0.51}, {"id": "b", "code": "484122", "p": 0.49},
+             {"id": "c", "code": "541940", "p": 0.60}, {"id": "d", "code": "541211", "p": 0.95},
+             {"id": "e", "code": "484110", "p": float("nan")}, {"id": "f", "code": None, "p": 0.5}]
+    batch = cases_to_label(cases, bar=0.5, n=3)
+    assert [c["id"] for c in batch] == ["a", "c", "b"]  # nearest first, then round robin over sectors 48 and 54
+    assert cases_to_label(cases, bar=0.5, n=3) == batch  # deterministic
+    assert {c["id"] for c in cases_to_label(cases, bar=0.5, n=10)} == {"a", "b", "c", "d"}  # no NaN, no pick: skipped

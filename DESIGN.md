@@ -21,6 +21,11 @@ either names one NAICS 2022 industry or hands the case to a person with a reason
   calibrated on the pinned model. Changing the model pin means re-measuring first.
 - **Replay never invents.** Offline tests and CI answer from transcripts recorded on the real model. A
   missing recording raises.
+- **The model fills a slot; it never replaces the agent.** Jev on and Jev off run the same agent with the judgment
+  slot filled by Jev or by classical agents, so what the model adds is measured, not assumed: code finds the right
+  answer, the model judges it well enough to act. A one-shot prompt in place of this design would lose the closed
+  list, the gates, the calibrated probability, and every stage that can be measured
+  ([docs/WHY_PEAS_AND_WHERE_THE_MODEL_GOES.md](docs/WHY_PEAS_AND_WHERE_THE_MODEL_GOES.md)).
 
 ![The classifier as a PEAS agent](docs/diagrams/01-peas-agent.png)
 

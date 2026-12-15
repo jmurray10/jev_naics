@@ -2,7 +2,8 @@
 
 **Status: revision 2, approved 2026-12-15 with the section 10 recommendations; phases 1 (retrieval) and 2
 (ranking) built and measured in shadow; phase 3 built the flow as a comparison run (`classical_flow`), with the panel
-still deciding, because the coder codes 2 of dev's must-hold cases (section 8, "Phase 3"); and the design amended by them (section 8, "Phase 1 result", "Phase 2
+still deciding, because the coder codes 2 of dev's must-hold cases (section 8, "Phase 3"); phase 4 put the flow on
+the page; the labelling loop is the next step (section 8, "The labelling loop"); and the design amended by them (section 8, "Phase 1 result", "Phase 2
 result"): the flat vector retriever replaces the tree's beam, the classifier moves from retrieval to the ranker, and
 two ranker features (coverage, activity fit) were measured and dropped.** Revision 1 (the three experts and a voting
 panel) is built, measured, and still what `mode="classical"` runs; section 2 shows, stage by stage on every labelled case, why it falls short of the
@@ -295,6 +296,25 @@ that moved each. A hold names the coder's candidate (`heldPick`). `GET /v1/agent
 (`panel` or `flow`, from `pipeline.yaml`), and the agents panel shows the two groups. On the 33 examples: the flow 20
 right, 1 wrong (the must-hold case), 6 held with the right pick, 6 held with a wrong one; the panel 16, 0, 6, 10.
 Live assist stays on the panel (section 10's question 4 assumed the coder would decide; it does not yet).
+
+### The labelling loop (2026-12-15)
+
+The measured gap is labelled data: the coder needs more examples of text that cannot be coded, and of hard sibling
+choices, than 11 must-hold cases. The classical answer is the learning agent's problem generator (AIMA 2.4.6):
+
+1. `experiments/classical/label_batch.py make 50` runs the flow on ExioNAICS tune (the training split, so no test set
+   is spent) and picks, with `jev_naics.agents.learning.cases_to_label`, the descriptions whose coder P(right) is
+   nearest the bar (uncertainty sampling), spread over the pick's sector. It writes a CSV with the description, the
+   coder's pick and P, the ranker's shortlist, and the dataset's labels, to `.scratch/exionaics/labels/` (local: the
+   text is third-party).
+2. A person fills `decision` (CODE with a code, or CANNOT_CODE) for each row they can judge.
+3. `label_batch.py apply <csv>` checks every code is a NAICS 2022 industry and merges the labels.
+4. `coder.py collect tune` then `coder.py fit` read them as gold: a labelled code replaces the dataset's, CANNOT_CODE
+   makes the row a must-hold case, both weighted as gold and counted in the bar's zero-wrong check.
+5. The critic decides: the regression harness, then the flow against the panel on dev, validation, and (once, at the
+   end) refine_v2.
+
+Batch 1 (2026-12-15): 50 descriptions from 21 sectors, coder P 0.38 to 0.57, 48 within 0.1 of the bar.
 
 ## 9. What changes for the user of the page
 

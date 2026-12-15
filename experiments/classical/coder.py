@@ -142,24 +142,30 @@ def collect(name: str) -> None:
     from jev_naics.classical import specific_words
     from jev_naics.questions import CLASSICAL_MIN_SPECIFIC_WORDS, SEARCH_K
     from jev_naics.search_eval import saved_searcher, with_readings
+    from label_batch import load_labels
 
+    labels = load_labels() if name == "tune" else {}  # a person's labels (label_batch.py) override the dataset's
     if name == "dev":
-        items = dev_cases()
+        items, ids = dev_cases(), None
     else:
         s = saved_searcher(exio.search_path(name))
-        items = [(c["text"], set(c["codes"]), False, s) for c in exio.split(name)]
+        split = exio.split(name)
+        items, ids = [(c["text"], set(c["codes"]), False, s) for c in split], [c["id"] for c in split]
     rows, gated = [], 0
-    for text, golds, must_hold, searcher in items:
+    for n, (text, golds, must_hold, searcher) in enumerate(items):
+        label = labels.get(ids[n]) if ids else None
+        if label:
+            golds, must_hold = ({label["code"]}, False) if label["decision"] == "CODE" else (set(), True)
         r = R.retrieve(text, searcher=with_readings(searcher), search_k=SEARCH_K)
         words = specific_words(r.read)
         if len(words) < CLASSICAL_MIN_SPECIFIC_WORDS or not r.fused:
             gated += 1
-            rows.append({"gated": True, "must_hold": must_hold, "gold": bool(golds)})
+            rows.append({"gated": True, "must_hold": must_hold, "gold": bool(golds), "labelled": bool(label)})
             continue
         ranked = K.rank(text, r)
         x = D2.confidence_features(ranked, words)
         rows.append({"gated": False, "must_hold": must_hold, "gold": bool(golds), "code": ranked[0].code,
-                     "id": text[:70] if name == "dev" else None,
+                     "id": text[:70] if name == "dev" else None, "labelled": bool(label),
                      "y": float(ranked[0].code in golds and not must_hold),
                      "x": [x[f] for f in D2.CONFIDENCE_FEATURES]})
     X.CACHE.mkdir(parents=True, exist_ok=True)
@@ -193,9 +199,11 @@ def fit_coder() -> None:
     from jev_naics.questions import CLASSICAL_DECISION_GOLD_WEIGHT
     from learn_decision import fit
 
-    dev, tune = load_coder("dev"), load_coder("tune")
+    # Gold: the dev sets and every tune row a person labelled (label_batch.py); other tune rows keep the dataset label.
+    tune = load_coder("tune")
+    dev = load_coder("dev") + [r for r in tune if r.get("labelled")]
     train = [(r, float(CLASSICAL_DECISION_GOLD_WEIGHT)) for r in dev if not r["gated"]] + \
-        [(r, 1.0) for r in tune if not r["gated"]]
+        [(r, 1.0) for r in tune if not r["gated"] and not r.get("labelled")]
     xs, ys, ws = [r["x"] for r, _ in train], [r["y"] for r, _ in train], [w for _, w in train]
     idx = list(range(len(train)))
     random.Random(5).shuffle(idx)
@@ -225,7 +233,8 @@ def fit_coder() -> None:
     dev_p = iter(oof[:n_dev])
     dev_probs = [0.0 if r["gated"] else next(dev_p) for r in dev]
     bars = [round(0.30 + 0.025 * i, 3) for i in range(27)]
-    print("\ndev sets (cross-fitted P): bar, right, wrong, must-hold coded, held")
+    print(f"\ngold: the dev sets and {sum(1 for r in tune if r.get('labelled'))} labelled tune rows "
+          "(cross-fitted P): bar, right, wrong, must-hold coded, held")
     safe = None
     for bar in bars:
         out = [outcome(r, p, bar) for r, p in zip(dev, dev_probs)]
