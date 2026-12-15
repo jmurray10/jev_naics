@@ -694,6 +694,52 @@ contribution is the calibrated judgment between candidates that are already in t
 to more of it is the same methodology, not a fix for these cases: a learned candidate ranker (a regression over each
 candidate's code-computed features), trained on tune, chosen on validation under the harness.
 
+### Revision 2, phase 1 (2026-12-15): the retrievers and the closed list (shadow)
+
+docs/CLASSICAL_AGENTS_PEAS.md, revision 2: retrieve, rank, decide. Phase 1 builds the retrievers
+(`agents/retrieval.py`) and measures **recall@K**, the share of cases whose gold code is in the top K; no decision
+changes. Chosen on ExioNAICS tune (1,000 rows; a code matching any label counts) with
+`experiments/classical/retrieval.py sweep` and `sweep2`; dev and assist dev reported; validation (5,000 rows) read once,
+after the constants were set (`report --validation`).
+
+| Constant | Value |
+|---|---|
+| `RETRIEVAL_DEPTH` | 50 |
+| `RETRIEVAL_NB_ALPHA` | 0.1 |
+| `RETRIEVAL_BEAM_WIDTH` | 50 |
+| `RETRIEVAL_RRF_C` | 10 |
+| `RETRIEVAL_FUSED_K` | 50 |
+
+Each retriever alone, recall@1 / @10 / @30 / @50 and MRR:
+
+| Retriever | Tune | Validation |
+|---|---|---|
+| search (Postgres, its own 10) | 0.195 / 0.535 / 0.535 / 0.535, MRR 0.297 | 0.217 / 0.553 / 0.553 / 0.553, MRR 0.315 |
+| index (entries, every industry) | 0.158 / 0.472 / 0.644 / 0.720, MRR 0.260 | 0.178 / 0.487 / 0.638 / 0.707, MRR 0.277 |
+| classifier (Naive Bayes, a = 0.1) | 0.182 / 0.513 / 0.643 / 0.706, MRR 0.286 | 0.194 / 0.517 / 0.653 / 0.711, MRR 0.300 |
+| vector (TF-IDF cosine, every industry) | 0.222 / 0.536 / 0.689 / 0.754, MRR 0.324 | 0.224 / 0.552 / 0.692 / 0.747, MRR 0.334 |
+| hierarchy (beam, width 50) | 0.091 / 0.292 / 0.433 / 0.491, MRR 0.155 | 0.095 / 0.301 / 0.431 / 0.494, MRR 0.160 |
+| **closed list: search + index + vector, RRF c = 10** | **0.219 / 0.554 / 0.714 / 0.763, MRR 0.332** | **0.240 / 0.578 / 0.705 / 0.756, MRR 0.350** |
+
+On dev (50) and assist dev (11) the closed list holds every gold code (search's 10 already did); no gold code in
+search's list is lost by fusion on any set. Of the 465 tune rows whose gold was not in search's 10, the closed list
+holds 228. The ceiling, every retriever at any depth: 0.825.
+
+What the measurements decided (agreed in review, 2026-12-15):
+
+- **The beam is rejected.** The design proposed local beam search down the tree; it is the weakest retriever, and
+  fused with the others it lowered recall (four retrievers with it: recall@30 0.687 against 0.704 without, c = 60).
+  The flat **vector** retriever, the alternative the design listed, scores every industry at once and is the best
+  single retriever. A step near the root that goes wrong costs the beam the answer; scoring every leaf cannot.
+- **The classifier is not fused.** Search + index + vector + classifier reaches recall@50 0.765 against 0.763
+  without it (c = 10), within noise; it stays as a ranker feature for phase 2.
+- **c and K.** Recall is flat in c (recall@30 0.714 and recall@50 0.763 at every c from 5 to 60); 10 is mid-plateau.
+  K = 50 keeps the most (recall 0.554 / 0.679 / 0.714 / 0.741 / 0.763 at K 10 / 20 / 30 / 40 / 50); phase 2
+  re-measures whether the ranker does better on a shorter list.
+
+Speed: under 50 ms per case for all five retrievers together (the index retriever is the slowest), no model, no
+database beyond search.
+
 ## The eval sets these thresholds are checked against
 
 Quoted from `backend/README.md`'s history sections (JEV-48, JEV-50, JEV-52, JEV-53), all live on

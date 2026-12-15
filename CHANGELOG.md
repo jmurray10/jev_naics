@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **Jev off, revision 2, phase 1 (shadow): the retrievers.** `jev_naics/agents/retrieval.py` adds four retrievers
+  beside search (Census index entries over every industry, a Naive Bayes classifier trained on the Census text, a
+  TF-IDF vector retriever over every industry, and a beam search down the tree) and reciprocal rank fusion. The
+  closed list (search + index + vector, 50 long) holds the gold code on 76.3% of ExioNAICS tune and 75.6% of
+  validation, against search's 53.5% and 55.3%. The beam was measured and rejected; the classifier becomes a
+  ranker feature (docs/CLASSICAL_AGENTS_PEAS.md; CALIBRATION.md, "Revision 2, phase 1"). New constants
+  `RETRIEVAL_*` in questions.py. No decision, response, or page changes yet.
 - **Jev off** (`method="classical"`, `mode: "classical"`, the page's "Jev off" button): the same PEAS agent with
   the action-selection slot filled by classical code and no model. Three deterministic experts (search's top
   result, Census index-entry coverage, a uniform-cost search down the NAICS tree) and a unanimous vote, with a

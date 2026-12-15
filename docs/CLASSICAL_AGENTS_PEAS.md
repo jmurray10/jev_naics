@@ -1,7 +1,9 @@
 # Classical agents for NAICS, specified first (PEAS, then architecture)
 
-**Status: revision 2, design for review (2026-12-15). Nothing in it is built yet.** Revision 1 (the three experts and a
-voting panel) is built and measured; section 2 shows, stage by stage on every labelled case, why it falls short of the
+**Status: revision 2, approved 2026-12-15 with the section 10 recommendations; phase 1 (retrieval, shadow) built
+and measured, and the design amended by it (section 8, "Phase 1 result"): the flat vector retriever replaces the
+tree's beam, and the classifier moves from retrieval to the ranker.** Revision 1 (the three experts and a voting
+panel) is built, measured, and still what `mode="classical"` runs; section 2 shows, stage by stage on every labelled case, why it falls short of the
 goal, and the rest of this document redesigns the agents around that evidence. Revision 1's spec, its phase 1 and
 phase 4 results, stay at the end (section 11) as history.
 
@@ -81,7 +83,7 @@ code never enters the closed list (465).
 
 | Source | What it is | Used by | Intake |
 |---|---|---|---|
-| Census NAICS 2022 tree | 20 sectors to 1,012 industries, titles, descriptions | hierarchy retriever; ranker's group features; sibling contrast | build time (`build_tree.py`) |
+| Census NAICS 2022 tree | 20 sectors to 1,012 industries, titles, descriptions | vector retriever (each industry's TF-IDF vector); ranker's group features; sibling contrast | build time (`build_tree.py`) |
 | Census index entries | about 20,000 phrases people code by ("Animal hospitals" -> 541940): **labelled examples, public** | index retriever; the classifier's training data | build time (`build_search.py`) |
 | Census cross-references | what each industry is **not**, and where that goes | ranker's exclusion feature | build time |
 | Postgres full-text index | every industry's text, IDF-weighted, with spelling and modern terms | search retriever | `db_cli`; per request |
@@ -101,9 +103,10 @@ stage, so each can be improved and measured on its own:
 | **Reader** (a sensor, not an agent) | interpret the text: readings, the theme (the activity and its object), the specific words, boilerplate skipped | readings right on tune | component | as built: prefix search + Lesk, Levenshtein + web2, the semantic-role pattern |
 | **Search retriever** | put the correct industry in the candidates via its official text | recall@K | simple reflex | full-text retrieval, IDF ranking (Postgres), as built |
 | **Index retriever** | ... via the Census index entries the description states | recall@K | model-based reflex | index-entry coverage by IDF mass, as built, now returning a ranked list, not one pick |
-| **Classifier retriever** (new) | ... via a model trained on the Census's own labelled phrases | recall@K; also its own top-1 | model-based (a learned model) | multinomial Naive Bayes (and logistic regression to compare) over words and word pairs, trained on the Census index entries, titles, and descriptions (NLP M1); every class scored, so it can propose industries search never matched |
-| **Hierarchy retriever** | ... by descending the tree, keeping several branches | recall@K | goal-based | local **beam search** (AIMA 4.1.3) over the NAICS tree, beam width measured, returning every leaf reached with its path probability (UCS committed to one leaf; the goal here is a good set, not one path) |
-| **Fusion** (a component) | one closed candidate list | recall@K at the chosen K | component | **reciprocal rank fusion** of the retrievers' lists (a standard, parameter-light IR method), K measured |
+| **Vector retriever** (new; replaces the hierarchy retriever after phase 1) | ... by scoring every industry's Census text at once | recall@K | model-based reflex (its model: a TF-IDF vector per industry) | **Rocchio / vector-space retrieval**: cosine between the description and each of the 1,012 industries' TF-IDF vectors (the tree walk's own leaf vectors), exhaustive, no tree to descend |
+| Classifier (built in phase 1; a **ranker feature**, not fused) | a probability over every industry, trained on the Census's own labelled text | its own top-1 and MRR | model-based (a learned model) | multinomial Naive Bayes, Laplace smoothing, uniform prior, trained on each industry's title, description, examples, and index entries (NLP M1); fused, it added about a point of recall (within noise), so it feeds the ranker instead |
+| Hierarchy retriever (built and **rejected** in phase 1) | ... by descending the tree, keeping several branches | recall@K | goal-based | local beam search (AIMA 4.1.3) over the NAICS tree; recall@50 0.49 on tune against the vector retriever's 0.75, and fused it lowered recall: one wrong step near the root still loses the answer. Kept for comparison runs |
+| **Fusion** (a component) | one closed candidate list | recall@K at the chosen K | component | **reciprocal rank fusion** of search, index, and vector (a standard, parameter-light IR method); c = 10 and K = 50, measured |
 | **Ranker** (new) | order the candidates so the correct one is first | **pick accuracy** given the candidates; mean reciprocal rank | utility-based scorer (learned) | **learning to rank**, pointwise logistic regression over per-candidate features (below), L2, cross-validated; its output is P(right) per candidate, calibrated |
 | **Coder** (the coordinator) | act on the best candidate when that is worth more than holding | right codes acted on, wrong at the bar, correct holds | **utility-based** | maximum expected utility (AIMA 16) on the ranker's calibrated P(right); otherwise hold with the pick and its closest siblings (the person's shortlist) |
 | **Assist agent** | help the broker reach a codable description, then a code | as now | model-based reflex | as built, reading the ranker's list (its pick-list is the ranker's top siblings) |
@@ -125,6 +128,8 @@ separate, measurable responsibilities: retrieval recall, ranking accuracy, and t
 reasons (section 2) and need different algorithms; a pipeline lets each be measured, improved, and blamed alone. The
 retrievers are separate agents because they are decorrelated by construction (official text, the index's phrases, a
 model trained on labelled phrases, the tree's structure), which is exactly what revision 1's three experts were not.
+Phase 1 measured that claim: the fused list of three holds the gold code on 76% of tune and validation rows, against
+search's 53.5% and 55.3%, and no retriever alone reaches it.
 
 **The single-agent alternative tested against it:** the classifier alone, a **flat classifier** over all 1,012
 industries (one model-based agent, no retrieval, no ranker), acting on its own calibrated top probability. Simpler,
@@ -138,8 +143,8 @@ description -> reader (sensor: readings, theme, specific words, boilerplate drop
                  |
                  +-> search retriever     -+
                  +-> index retriever      -+  (parallel; each returns a ranked list)
-                 +-> classifier retriever -+
-                 +-> hierarchy retriever  -+
+                 +-> vector retriever     -+
+                 (the classifier scores every industry too; its probability goes to the ranker)
                                            v
                      fusion: one closed candidate list of K industries (code-built)
                                            v
@@ -159,8 +164,8 @@ probability is computed by code that ran; every threshold (K, beam width, the ac
 | Stage | Algorithm | Why | Alternatives (to measure, not assume) |
 |---|---|---|---|
 | Classifier | multinomial Naive Bayes, Laplace smoothing; logistic regression | strong, fast text classifiers with ~20,000 labelled Census phrases and no model; NB is robust with short training texts | TF-IDF nearest centroid (Rocchio); LR with word pairs |
-| Hierarchy | local beam search | keeps several branches, so one bad step near the root is not fatal; returns a set | UCS (revision 1: one leaf); exhaustive scoring of all 1,012 leaves (cheap enough to compare) |
-| Fusion | reciprocal rank fusion | combines rankings on different scales with one constant; robust | CombSUM over normalized scores; the union, unranked |
+| Vector retrieval | TF-IDF cosine against every industry (Rocchio) | exhaustive, so no early step can lose the answer; the best single retriever measured (recall@30 0.69 on tune) | local beam search down the tree (measured, rejected: recall@30 0.43); UCS (revision 1: one leaf) |
+| Fusion | reciprocal rank fusion | combines rankings on different scales with one constant; robust (recall flat for c from 5 to 60) | CombSUM over normalized scores; the union, unranked |
 | Ranker | pointwise logistic regression (learning to rank) | calibrated probabilities, few parameters, explainable weights; the data is small | pairwise ranking (RankNet-style, linear); gradient-boosted trees (too little gold) |
 | Decision | maximum expected utility | states what the bar means (a wrong code's cost against a hold's) | a bare threshold (same decision, unexplained) |
 | Calibration | reliability check (binned predicted vs observed) on validation; Platt scaling if needed | the coder's decision is only as good as P(right) | isotonic regression (needs more data) |
@@ -181,10 +186,32 @@ probability is computed by code that ran; every threshold (K, beam width, the ac
 | Phase | Goal | Done when |
 |---|---|---|
 | **0. Spike** (done) | find where the goal is lost | section 2, `experiments/classical/funnel.py` |
-| **1. Retrieval** | the correct code in the closed list | classifier, index, and hierarchy retrievers return ranked lists; fusion; K and beam width chosen on tune; recall@K reported on dev, tune, validation; **no decision changes yet** (shadow) |
+| **1. Retrieval** (done) | the correct code in the closed list | classifier, index, and hierarchy retrievers return ranked lists; fusion; K and beam width chosen on tune; recall@K reported on dev, tune, validation; **no decision changes yet** (shadow) |
 | **2. Ranking** | the correct code first | ranker features and fit; pick accuracy and MRR against revision 1's panel and the flat classifier, on dev, tune (CV), validation |
 | **3. Deciding** | act when it is worth it | calibration check; the bar from the utilities and the measured curve; the coder replaces the panel behind `mode="classical"`; revision 1 kept as a comparison run; sealed run once |
 | **4. Assist, page, docs** | show and use it | the assist agent on the ranker; the page's runs and agents panel follow the new agents; docs updated |
+
+### Phase 1 result (2026-12-15)
+
+Built: `jev_naics/agents/retrieval.py` (five retrievers, reciprocal rank fusion, `retrieve()`), its tests
+(`backend/tests/test_retrieval.py`), and `experiments/classical/retrieval.py` (the sweeps and the report). Not wired
+into any decision; `mode="classical"` still runs revision 1. Full numbers and the chosen constants:
+CALIBRATION.md, "Revision 2, phase 1".
+
+| Recall of the gold code | Dev (50) | Tune (1,000) | Validation (5,000, read once) |
+|---|---|---|---|
+| search's own 10 (revision 1's closed list) | 1.000 | 0.535 | 0.553 |
+| the fused list, search + index + vector, top 10 | 1.000 | 0.554 | 0.578 |
+| the fused list, top 50 (K) | 1.000 | **0.763** | **0.756** |
+| gold at rank 1 of the fused list | 0.680 | 0.219 | 0.240 |
+
+The funnel's first row (gold not among the candidates) falls from 465 to 237 on tune. Two design changes came out of
+the measurement and were agreed in review: the vector retriever replaces the beam (section 4), and the classifier is
+a ranker feature, not a retriever. The agents' `agent.yaml` configs are written in phase 3, when the new agents
+first decide anything (the page's agents panel lists only agents that run).
+
+Phase 2 now has a harder and more useful job: the gold code is in the list three times out of four, but first only
+about one time in five.
 
 ## 9. What changes for the user of the page
 
@@ -193,7 +220,7 @@ retriever, the ranker's top candidates with P(right), the coder's EU), and a hol
 siblings. Revision 1's panel and the single-retriever runs stay available for comparison until the measurements
 settle them.
 
-## 10. Open questions for review
+## 10. Open questions for review (answered 2026-12-15: the recommendations, as written)
 
 1. **The cost of a wrong code against a hold.** Revision 1's bar implies a wrong code costs 1.5 times a right code's
    gain. With pick accuracy now the primary measure, should the coder act more often (a lower cost), or keep that

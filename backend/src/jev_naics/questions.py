@@ -181,6 +181,30 @@ CLASSICAL_EXPERT_WEIGHTS = {"search": 0.9697, "index": 0.0152, "tree": 0.0152}
 # picks' 0.16-0.82): keyword evidence cannot tell the customer from the activity. It is left as measured.
 CLASSICAL_EXCLUSION_VETO = 8.0
 
+# ---- Jev off, revision 2 (agents/retrieval.py): the retrievers and fusion, no model ----------------------
+# Measured 2026-12-15 on ExioNAICS tune (1,000 company descriptions, noisy labels; a code matching any label counts)
+# with experiments/classical/retrieval.py; dev, assist dev, and validation reported, not chosen on. The goal is
+# recall@K: the gold code in the closed list. Search's own 10 hold it on 53.5% of tune.
+# RETRIEVAL_DEPTH: how many industries each retriever returns. 50: the fused list is cut at RETRIEVAL_FUSED_K, so
+# a retriever's list deeper than that adds nothing.
+RETRIEVAL_DEPTH = 50
+# RETRIEVAL_NB_ALPHA: the Naive Bayes classifier's Laplace smoothing. MRR 0.266 / 0.281 / 0.286 / 0.276 / 0.256 at
+# 0.01 / 0.03 / 0.1 / 0.3 / 1.0. The classifier is not fused (it added about a point, within noise); it is kept as
+# a ranker feature for phase 2.
+RETRIEVAL_NB_ALPHA = 0.1
+# RETRIEVAL_BEAM_WIDTH: the hierarchy retriever's beam (local beam search down the tree). Measured and rejected for
+# fusion: recall@30 0.327 / 0.385 / 0.433 / 0.431 at width 10 / 20 / 50 / 100, against 0.689 for the vector
+# retriever (every industry scored, no tree), and adding it lowered the fused recall. Kept for comparison runs.
+RETRIEVAL_BEAM_WIDTH = 50
+# RETRIEVAL_RRF_C: reciprocal rank fusion's constant, 1 / (c + rank). Search + index + vector: recall@50 0.763 at
+# every c from 5 to 60, recall@30 0.714 throughout, MRR 0.334 / 0.332 / 0.329 / 0.329 / 0.328 at 5 / 10 / 20 /
+# 30 / 60. Flat; 10 sits mid-plateau.
+RETRIEVAL_RRF_C = 10
+# RETRIEVAL_FUSED_K: the closed candidate list's length. Search + index + vector at c = 10: recall 0.554 / 0.679 /
+# 0.714 / 0.741 / 0.763 at K 10 / 20 / 30 / 40 / 50 (any depth, all five retrievers: 0.825). 50 keeps the most; phase
+# 2 (the ranker) re-measures whether a shorter list ranks better.
+RETRIEVAL_FUSED_K = 50
+
 # ---- Spelling (JEV-52): code corrects typed words before search; no model call ---------------------
 # A word that is not in the Census text is corrected to the Census word with the fewest edits (at most
 # SPELL_MAX_EDITS, Levenshtein), then the highest trigram similarity (at least SPELL_MIN_SIMILARITY).
