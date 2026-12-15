@@ -13,8 +13,11 @@ function classicalGates(c) {
     ["Search ran", ["service_error"]],
     ["Industries matched", ["no_match"]],
     [`At least ${c.min_specific_words ?? 3} specific Census words (${n})`, ["too_vague"]],
-    [c.decision ? `All three agree, or learned P(right) ≥ ${c.decision.bar} (P ${c.decision.probability.toFixed(2)})`
-      : "All three experts agree", ["no_consensus"]],
+    c.single
+      ? [`The ${c.single.expert} expert's ${c.single.measure} clears ${c.single.bar} (${c.single.confidence.toFixed(2)})`,
+        ["low_probability"]]
+      : [c.decision ? `All three agree, or learned P(right) ≥ ${c.decision.bar} (P ${c.decision.probability.toFixed(2)})`
+        : "All three experts agree", ["no_consensus"]],
     [c.theme ? `It covers what the business does ("${c.theme.text}")` : "It covers what the business does",
       ["theme"]],
     ["No Census exclusion rules it out", ["misfit"]],
@@ -85,7 +88,12 @@ export function agentFlow(r, ctx = {}) {
       ...(r.mode === "hybrid" ? ["NAICS tree, if search is unsure"] : [])];
   }
 
-  const decide = c ? {
+  const decide = c && c.single ? {
+    title: `Decide: the ${c.single.expert} expert alone (no model)`,
+    lines: [`${c.single.expert} → ${c.single.candidate || "none"}`,
+      `${c.single.measure} ${c.single.confidence.toFixed(2)} (bar ${c.single.bar})`],
+    badge: "0 model calls",
+  } : c ? {
     title: "Decide: three classical experts vote (no model)",
     lines: [...EXPERTS.map((e) => `${e} → ${c.votes?.[e] || "abstained"}`),
       ...(c.decision ? [`learned P(right) ${c.decision.probability.toFixed(2)} for ${c.decision.candidate}`] : [])],

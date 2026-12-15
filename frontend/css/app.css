@@ -219,3 +219,21 @@ button.secondary { border: 1px solid var(--line); background: var(--surface); bo
   .flow { grid-template-columns: 1fr; gap: 18px; }
   .flow-box + .flow-box::before { content: "↓"; left: 50%; top: -17px; transform: translateX(-50%); }
 }
+
+/* Jev on / off: the badge on every result says what the reply reports (model calls), and Run all's table. */
+.jev-badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; margin-bottom: 4px; }
+.jev-badge.jev { background: var(--accent-soft); color: var(--accent); }
+.jev-badge.off { background: var(--ok-soft); color: var(--ok); }
+#jevSeg, #assistJevSeg { margin-right: 8px; }
+#assistJevSeg { width: fit-content; margin: 0 0 0.5rem; }
+.run-all-opt { display: block; margin-top: 6px; }
+.runs-summary { font-weight: 600; margin: 4px 0 8px; }
+table.runs { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+table.runs th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+table.runs td { padding: 7px 8px; border-bottom: 1px solid var(--line); }
+table.runs td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+table.runs tbody tr { cursor: pointer; }
+table.runs tbody tr:hover { background: var(--surface-2); }
+table.runs tbody tr.selected { background: var(--accent-soft); }
+table.runs tbody tr.act td:nth-child(3) { color: var(--ok); font-weight: 600; }
+table.runs tbody tr.failed td:nth-child(3) { color: var(--muted); }

@@ -43,24 +43,44 @@
       <select id="example" aria-label="Pick an eval example" hidden><option value="">Choose an example…</option></select>
       <textarea id="description" rows="3" maxlength="4000" placeholder="Describe what the business does, e.g. Family dental practice with two dentists and a hygienist."></textarea>
       <div class="row">
+        <!-- Jev on or off chooses which runs are offered; the badge on each result says what actually happened. -->
+        <div class="seg" id="jevSeg" role="radiogroup" aria-label="Jev">
+          <button role="radio" aria-checked="true" data-jev="on" title="Runs where Jev picks from a closed list code built">Jev on</button>
+          <button role="radio" aria-checked="false" data-jev="off" title="Runs with no model at all: classical code only, no cost">Jev off</button>
+        </div>
         <div class="seg" id="modeSeg" role="radiogroup" aria-label="Classifier">
-          <button role="radio" aria-checked="true" data-mode="hybrid" title="Search, then Jev picks in one call; only when search is unsure, the tree walk adds its finalists and Jev picks over both">Search + tree fallback</button>
-          <button role="radio" aria-checked="false" data-mode="search" title="Full-text search, then Jev picks among the top results in one call">Search + Jev pick</button>
-          <button role="radio" aria-checked="false" data-mode="full" title="Jev walks the tree level by level, about 5 calls">Tree walk</button>
-          <button role="radio" aria-checked="false" data-mode="classical" title="No model: search, the Census index, and a best-first tree search vote; code acts only when all three agree. No cost.">Jev off</button>
+          <button role="radio" aria-checked="true" data-mode="hybrid" data-jev="on" title="Search, then Jev picks in one call; only when search is unsure, the tree walk adds its finalists and Jev picks over both">Search + tree fallback</button>
+          <button role="radio" aria-checked="false" data-mode="search" data-jev="on" title="Full-text search, then Jev picks among the top results in one call">Search + Jev pick</button>
+          <button role="radio" aria-checked="false" data-mode="full" data-jev="on" title="Jev walks the tree level by level, about 5 calls">Tree walk (Jev)</button>
+          <button role="radio" aria-checked="false" data-mode="classical" data-jev="off" hidden title="No model: search, the Census index, and a best-first tree search vote; code acts when all three agree or a learned check clears its bar. No cost.">Expert vote</button>
+          <button role="radio" aria-checked="false" data-mode="classical_tree" data-jev="off" hidden title="No model: a uniform-cost search down the NAICS tree alone; acts only when its path probability clears its bar. No cost.">Tree walk (classical)</button>
+          <button role="radio" aria-checked="false" data-mode="classical_search" data-jev="off" hidden title="No model: full-text search alone; acts only when its top result clearly beats the next. No cost.">Search only (classical)</button>
         </div>
         <div class="actions">
           <button class="secondary" id="searchGo" title="Full-text search of the official text. No model call, no cost.">Search</button>
+          <button class="secondary" id="runAll" title="Run every method on this description and compare them, with whether each used Jev">Run all</button>
           <button class="primary" id="go">Classify</button>
         </div>
       </div>
+      <label class="small muted run-all-opt"><input type="checkbox" id="runAllFree"> Run all: no-model runs only (free, no credits used)</label>
       <p class="muted small" id="gold" hidden></p>
+    </section>
+
+    <section class="card" id="runs-card" hidden>
+      <h2>Every run, side by side</h2>
+      <p class="runs-summary" id="runs-summary"></p>
+      <table class="runs">
+        <thead><tr><th>Run</th><th>Jev used?</th><th>Result</th><th>Time</th></tr></thead>
+        <tbody id="runs"></tbody>
+      </table>
+      <p class="muted small">Click a run to see how it decided. "Jev used?" reads each reply's own count of model calls.</p>
     </section>
 
     <section class="card verdict" id="verdict" hidden>
       <div class="verdict-head">
         <span class="outcome" id="outcome"></span>
         <div>
+          <span class="jev-badge" id="jev-badge"></span>
           <p class="verdict-title" id="verdict-title"></p>
           <p class="muted" id="verdict-reason"></p>
           <p class="muted small search-notes" id="verdict-notes" hidden></p>
@@ -106,10 +126,14 @@
       <section class="card ask">
         <label for="assistText" class="label">Description of operations</label>
         <p class="muted small assist-intro">Type as a broker would. After each pause, the method checks whether the text says what the business does, specifically enough for a NAICS code (Jev off: three classical experts vote, no model). Submit is never blocked.</p>
+        <div class="seg" id="assistJevSeg" role="radiogroup" aria-label="Jev">
+          <button role="radio" aria-checked="true" data-jev="on" title="Checks Jev answers">Jev on</button>
+          <button role="radio" aria-checked="false" data-jev="off" title="No model at all: classical code only, no cost">Jev off</button>
+        </div>
         <div class="seg" id="assistEngine" role="radiogroup" aria-label="Method">
-          <button role="radio" aria-checked="true" data-engine="assist" title="Jev's completeness checks, then the tree walk: 1 call for vague text, about 5 to a code">Current assist (tree walk)</button>
-          <button role="radio" aria-checked="false" data-engine="refine" title="Experimental: a wide pick over every industry, then a verify step">Refine</button>
-          <button role="radio" aria-checked="false" data-engine="classical" title="No model: search, the Census index, and a best-first tree search vote on each pause; code acts only when all three agree. No cost.">Jev off</button>
+          <button role="radio" aria-checked="true" data-engine="assist" data-jev="on" title="Jev's completeness checks, then the tree walk: 1 call for vague text, about 5 to a code">Current assist (tree walk)</button>
+          <button role="radio" aria-checked="false" data-engine="refine" data-jev="on" title="Experimental: a wide pick over every industry, then a verify step">Refine</button>
+          <button role="radio" aria-checked="false" data-engine="classical" data-jev="off" hidden title="No model: search, the Census index, and a best-first tree search vote on each pause. No cost.">Expert vote</button>
         </div>
         <textarea id="assistText" rows="4" maxlength="4000" placeholder="e.g. We install and maintain commercial HVAC systems for office buildings."></textarea>
         <div class="meter" id="assistMeter" aria-live="polite">

@@ -7,6 +7,7 @@ import hashlib
 import json
 import os
 import re
+import threading
 import time
 import uuid
 from collections.abc import Callable
@@ -20,7 +21,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from jev_naics import __version__, database_searcher, db, logs
+from jev_naics import CLASSICAL_METHODS, __version__, database_searcher, db, logs
 from jev_naics._jev import Decider, ReplayMissing, decider_for
 from jev_naics._jev.openapi import SWAGGER_UI
 from jev_naics.api.auth import bind_host, check_startup, require_api_key
@@ -80,7 +81,20 @@ async def lifespan(_app: FastAPI):
             logs.event("data_load", data_version=data.version, industries=len(data.industries), reloaded=loaded)
         except Exception as exc:  # noqa: BLE001 - the tree still works; search reports the failure
             logs.error(exc, stage="data_load")
+    # Jev off's knowledge (the Census index, tree vectors, vocabulary) and its English word list take a few seconds to
+    # build; build them in the background so the first no-model request does not wait. Startup is not delayed.
+    threading.Thread(target=_warm_classical, name="warm-classical", daemon=True).start()
     yield
+
+
+def _warm_classical() -> None:
+    try:
+        from jev_naics.classical import english_words, knowledge
+
+        knowledge()
+        english_words()  # no event on success: it lands at an unpredictable moment after startup
+    except Exception as exc:  # noqa: BLE001 - a cold cache only makes the first request slower
+        logs.error(exc, stage="warm_classical")
 
 app = FastAPI(
     title="jev-naics",
@@ -196,14 +210,16 @@ class ClassifyIn(BaseModel):
     """A description of what the business does."""
 
     description: str = Field(max_length=4000, description="The description of operations. Must not be blank.")
-    mode: Literal["hybrid", "search", "full", "tree", "classical"] = Field(
+    mode: Literal["hybrid", "search", "full", "tree", "classical", "classical_tree", "classical_search"] = Field(
         default="hybrid", description="hybrid: search first; only when search holds because the right industry may "
         "be missing, the tree walk adds its finalists and Jev picks once over both (1 call, about 7 on a "
         "fallback). search: full-text search, then Jev picks among the results (one call). full: walk all of "
         "NAICS 2022 down the tree. tree: same as full (the library and README call this method `tree`; the "
         "response echoes whichever of the two was sent). classical: Jev off, no model call: search, the Census "
-        "index, and a best-first tree search each name an industry, and code acts only when all three agree "
-        "(a demonstration baseline; it holds far more often).")
+        "index, and a best-first tree search each name an industry, and code acts when all three agree or a learned "
+        "check clears its bar (a demonstration baseline; it holds far more often). classical_tree and "
+        "classical_search: Jev off with one classical expert alone (the tree search, or search), each acting only "
+        "when its own confidence clears a measured bar; no model call.")
     model_config = ConfigDict(json_schema_extra={"examples": [
         {"description": "Mobile car detailing at customers' homes.", "mode": "hybrid"},
         {"description": "Small-animal veterinary clinic.", "mode": "search"},
@@ -299,6 +315,16 @@ class ReadingOut(BaseModel):
     runner_up: float = Field(description="The best other sense's overlap (it must be beaten by CLASSICAL_READ_MARGIN).")
 
 
+class SingleOut(BaseModel):
+    """A single-expert Jev off run: one classical expert alone, judged by its own confidence. No model."""
+
+    expert: Literal["tree", "search"] = Field(description="The expert that decided.")
+    candidate: str | None = Field(description="Its pick (null: it named none).")
+    confidence: float = Field(description="The tree's path probability, or search's score margin (top - second) / top.")
+    bar: float = Field(description="CLASSICAL_TREE_ACT_PROBABILITY or CLASSICAL_SEARCH_ACT_MARGIN.")
+    measure: str = Field(description="What the confidence is.")
+
+
 class DecisionOut(BaseModel):
     """Jev off's learned check: a logistic regression on features code computed (classical.decide), its weights
     learned on the evals. Code acts when all three experts agree, or when P(right) clears the bar; the fit checks
@@ -379,6 +405,8 @@ class ClassicalOut(BaseModel):
                                                              "check fired.")
     decision: DecisionOut | None = Field(default=None, description="The learned check (when the description had "
                                          "enough specific words to reach it).")
+    single: SingleOut | None = Field(default=None, description="classical_tree and classical_search: the one expert "
+                                     "that decided, its confidence, and its bar.")
     readings: list[ReadingOut] = Field(default_factory=list, description="Words the Census text lacks, read as the "
                                        "Census words they abbreviate; every expert read them.")
 
@@ -386,7 +414,7 @@ class ClassicalOut(BaseModel):
 class ClassifyOut(BaseModel):
     """The result: a NAICS code, or a hold, and how Jev got there."""
 
-    mode: Literal["hybrid", "search", "full", "tree", "classical"] = Field(
+    mode: Literal["hybrid", "search", "full", "tree", "classical", "classical_tree", "classical_search"] = Field(
         description="Which classifier ran: echoes what was sent (full and tree are the same walk).")
     gate: Literal["auto_act", "hold"] = Field(description="auto_act: code emitted. hold: a person decides.")
     code: str | None = Field(description="The NAICS 2022 code; null on a hold.")
@@ -869,10 +897,10 @@ def classify_endpoint(request: Request, body: ClassifyIn = Depends(classify_cont
             r = classify_hybrid(body.description, decider=hybrid_decider, searcher=searcher, strict=True)
         elif body.mode == "search":
             r = classify_search(body.description, decider=search_decider, searcher=searcher, strict=True)
-        elif body.mode == "classical":
+        elif body.mode in CLASSICAL_METHODS:
             from jev_naics.classical import classify_classical
 
-            r = classify_classical(body.description, searcher=searcher)
+            r = classify_classical(body.description, searcher=searcher, expert=CLASSICAL_METHODS[body.mode])
         else:
             r = classify_full(body.description, decider=full_decider, strict=True)
         request.scope[_LOG_FIELDS].update(
@@ -884,7 +912,7 @@ def classify_endpoint(request: Request, body: ClassifyIn = Depends(classify_cont
                 "reason": r.reason, "underspecified_noul": r.underspecified_noul, "fit_noul": r.fit_noul,
                 "finalists": r.finalists, "trace": r.trace, "model": r.model, "calls": r.calls,
                 "search_notes": (_search_notes(body.description, spelling)
-                                 if body.mode in ("search", "hybrid", "classical") else None),
+                                 if body.mode in ("search", "hybrid", *CLASSICAL_METHODS) else None),
                 "seconds": r.seconds, "fallback": r.fallback, "classical": r.classical}
     except ReplayMissing as exc:
         raise HTTPException(status_code=409, detail=f"no recorded answer and no TypeSafe key: {exc}") from exc

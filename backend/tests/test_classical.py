@@ -484,3 +484,41 @@ def test_the_software_signal_is_reported_and_the_veto_stays_off() -> None:
     d = classify_classical(text, searcher=searcher(["541940", "513210", "812910"])).classical["decision"]
     assert d["features"]["sw_cue"] == 1.0 and d["features"]["sw_mismatch"] == float(d["candidate"] != "513210")
     assert CLASSICAL_SOFTWARE_VETO == 0  # measured negative on dev and validation (CALIBRATION.md, "Round 3")
+
+
+# ---- single-expert runs: one classical expert alone, its own measured bar ---------------------------------------
+
+@pytest.mark.parametrize("method, expert", [("classical_tree", "tree"), ("classical_search", "search")])
+def test_a_single_expert_run_acts_only_when_its_own_confidence_clears_its_bar(method, expert, monkeypatch) -> None:
+    from jev_naics.questions import CLASSICAL_SEARCH_ACT_MARGIN, CLASSICAL_TREE_ACT_PROBABILITY
+
+    monkeypatch.setattr(jev_naics, "decider_for", lambda *_: pytest.fail("a classical run must not build a decider"))
+    r = jev_naics.classify(VET_TEXT, method=method, searcher=searcher(["541940", "812910", "621999"]))
+    s = r.classical["single"]
+    bar = CLASSICAL_TREE_ACT_PROBABILITY if expert == "tree" else CLASSICAL_SEARCH_ACT_MARGIN
+    assert (s["expert"], s["bar"], r.calls, r.model) == (expert, bar, 0, None)
+    assert s["candidate"] == r.classical["votes"][expert]
+    assert (r.gate == "auto_act") == (s["confidence"] >= bar)
+    if r.gate == "hold":
+        assert r.hold_reason in ("low_probability", "misfit", "no_match")
+
+
+def test_search_alone_acts_on_a_wide_margin_and_holds_on_a_narrow_one() -> None:
+    wide = classify_classical(VET_TEXT, searcher=searcher(["541940", "812910"], ranks=[1.0, 0.2]), expert="search")
+    narrow = classify_classical(VET_TEXT, searcher=searcher(["541940", "812910"], ranks=[1.0, 0.9]), expert="search")
+    assert (wide.gate, wide.code) == ("auto_act", "541940") and wide.classical["single"]["confidence"] == 0.8
+    assert (narrow.gate, narrow.hold_reason) == ("hold", "low_probability")
+
+
+def test_a_single_expert_run_still_holds_on_the_theme_check() -> None:
+    r = classify_classical("install hvac for residential houses",
+                           searcher=searcher(["721310", "531110"], ranks=[1.0, 0.1]), expert="search")
+    assert (r.gate, r.hold_reason, r.classical["vetoed_by"]) == ("hold", "misfit", "theme")
+
+
+def test_the_api_runs_every_classical_mode_with_no_model(api_client) -> None:
+    client, _use = api_client
+    for mode in ("classical", "classical_tree", "classical_search"):
+        body = client.post("/v1/classify", json={"description": VET_TEXT, "mode": mode}).json()
+        assert (body["mode"], body["calls"], body["model"]) == (mode, 0, None), mode
+        assert (body["classical"]["single"] is None) == (mode == "classical")

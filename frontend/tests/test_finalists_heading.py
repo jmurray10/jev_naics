@@ -49,3 +49,10 @@ def test_jev_off_titles_its_candidates_by_the_vote_not_a_pick() -> None:
     held = _heading({"mode": "classical", "gate": "hold", "fallback": False})
     assert held["title"] == "Candidates it considered (none chosen)"
     assert "jev" not in held["note"].lower() and held["pickLabel"] == "votes"
+
+
+def test_a_single_classical_expert_titles_the_list_by_that_expert() -> None:
+    acted = _heading({"mode": "classical_tree", "gate": "auto_act", "fallback": False})
+    assert acted["title"] == "What the tree expert chose" and "no model" in acted["note"].lower()
+    held = _heading({"mode": "classical_search", "gate": "hold", "fallback": False})
+    assert held["title"] == "Candidates it considered (none chosen)" and "jev" not in held["note"].lower()

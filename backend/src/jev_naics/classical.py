@@ -61,6 +61,7 @@ from jev_naics.questions import (
     CLASSICAL_READ_MAX,
     CLASSICAL_READ_MIN_CHARS,
     CLASSICAL_READ_MIN_GAIN,
+    CLASSICAL_SEARCH_ACT_MARGIN,
     CLASSICAL_SOFTWARE_VETO,
     CLASSICAL_SPECIFIC_IDF,
     CLASSICAL_SPELL_MAX_EDITS,
@@ -68,6 +69,7 @@ from jev_naics.questions import (
     CLASSICAL_SPLIT_VIEWS,
     CLASSICAL_THEME_MIN_COVERAGE,
     CLASSICAL_THEME_PREDICATES,
+    CLASSICAL_TREE_ACT_PROBABILITY,
     CLASSICAL_TREE_TEMPERATURE,
     SEARCH_K,
 )
@@ -484,7 +486,10 @@ def tree_text(text: str) -> str:
 # ---- the agent ----------------------------------------------------------------------------------
 
 def classify_classical(description: str, *, searcher: Searcher, data: SearchData | None = None,
-                       tree: NaicsTree | None = None, k: int = SEARCH_K) -> FullResult:
+                       tree: NaicsTree | None = None, k: int = SEARCH_K, expert: str | None = None) -> FullResult:
+    """Jev off. With `expert` ("tree" or "search") one expert alone decides instead of the vote: its pick, judged by
+    its own confidence against a measured bar (the tree's path probability, search's score margin), through the
+    same vagueness, theme, and exclusion checks. No model either way."""
     data, tree = data or load_search_data(), tree or load_tree()
     started = time.perf_counter()
     rows: list[dict[str, Any]] = []
@@ -551,6 +556,8 @@ def classify_classical(description: str, *, searcher: Searcher, data: SearchData
     if len(words) < CLASSICAL_MIN_SPECIFIC_WORDS:
         return hold("too_vague", f"Only {len(words)} specific word{'' if len(words) == 1 else 's'} "
                     f"({', '.join(words) or 'none'}); at least {CLASSICAL_MIN_SPECIFIC_WORDS} are needed.")
+    if expert:
+        return _single_expert(expert, votes, rows, branch, span, theme, read, detail, data, tree, done, hold)
     decision = decide(votes, rows, theme, words, readings, branch, read, data)
     detail["decision"] = decision
     if CLASSICAL_DECISION:
@@ -651,6 +658,48 @@ def decide(votes: dict[str, str | None], rows: list[dict[str, Any]], theme: list
             vetoed = "exclusion"
     return {"candidate": candidate, "probability": round(p, 4), "bar": CLASSICAL_ACT_PROBABILITY,
             "features": {f: round(v, 4) for f, v in x.items()}, "vetoed": vetoed, "exclusion": exclusion}
+
+
+def expert_confidence(expert: str, rows: list[dict[str, Any]], branch: TreeVote | None) -> float:
+    """An expert's own confidence in its pick: the tree's path probability (the product of its softmaxed edges), or
+    search's margin, (top score - second) / top score. Numbers the experts computed; no model."""
+    if expert == "tree":
+        return branch.probability if branch else 0.0
+    searched = sorted((r for r in rows if r.get("search_rank")), key=lambda r: r["search_rank"])
+    top = searched[0]["search_score"] if searched else 0.0
+    second = searched[1]["search_score"] if len(searched) > 1 else 0.0
+    return (top - second) / top if top > 0 else 0.0
+
+
+def _single_expert(expert, votes, rows, branch, span, theme, read, detail, data, tree, done, hold) -> FullResult:
+    bar = {"tree": CLASSICAL_TREE_ACT_PROBABILITY, "search": CLASSICAL_SEARCH_ACT_MARGIN}[expert]
+    code = votes[expert]
+    confidence = expert_confidence(expert, rows, branch)
+    measure = "path probability" if expert == "tree" else "score margin"
+    detail["single"] = {"expert": expert, "candidate": code, "confidence": round(confidence, 4), "bar": bar,
+                        "measure": measure}
+    if code is None:
+        return hold("no_match", f"The {expert} expert named no industry.")
+    if confidence < bar:
+        return hold("low_probability", f"The {expert} expert chose {code}, but its {measure} {confidence:.2f} is "
+                    f"under the bar {bar}.")
+    covered = theme_coverage(theme, code)
+    detail["theme"] = {"text": span, "words": theme, "coverage": None if covered is None else round(covered, 4)}
+    if covered is not None and covered < CLASSICAL_THEME_MIN_COVERAGE:
+        detail["vetoed_by"] = "theme"
+        return hold("misfit", f"The {expert} expert chose {code}, but its Census text has none of what the business "
+                    f"does (\"{span}\": {', '.join(theme)}).")
+    score, where, activity = exclusion_match(read, code, data)
+    if where is not None:
+        detail["exclusion"] = {"score": round(score, 4), "classified_in": where, "activity": activity}
+    if score >= CLASSICAL_EXCLUSION_VETO:
+        detail["vetoed_by"] = "exclusion"
+        return hold("misfit", f"The {expert} expert chose {code}, but the description matches what the Census says "
+                    "it is not.")
+    result = done(gate="auto_act", code=code, title=data.industries[code].title, path=tree.path(code),
+                  hold_reason=None, reason=f"The {expert} expert chose {code}; its {measure} {confidence:.2f} clears "
+                  f"the bar {bar}.")
+    return result
 
 
 def _act_on_decision(decision, votes, span, theme, detail, data, tree, done, hold) -> FullResult:

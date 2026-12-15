@@ -1,6 +1,26 @@
 // Headings for the candidate list (JEV-57 demo review). On a hold nothing was chosen, so the list is titled as
 // candidates: a percentage under a hold must not read as "it is that sure". Pure, so node can test it.
 export function finalistsHeading(r) {
+  const single = { classical_tree: "tree", classical_search: "search" }[r.mode];
+  if (single) {
+    // One classical expert alone decided: no model, and no vote.
+    if (r.gate !== "auto_act") {
+      return {
+        title: "Candidates it considered (none chosen)",
+        note: `Held for a person, so no code was assigned. Only the ${single} expert decided here, and its own `
+          + "confidence did not clear its bar, or a fit check held it. The votes column shows which experts named each one.",
+        pickLabel: "votes",
+        factLabel: "votes",
+      };
+    }
+    return {
+      title: `What the ${single} expert chose`,
+      note: `No model ran. The ${single} expert alone chose this industry, and its own confidence cleared its measured `
+        + "bar; the theme and exclusion checks passed.",
+      pickLabel: "votes",
+      factLabel: "votes",
+    };
+  }
   if (r.mode === "classical") {
     // Jev off: no model picked anything, so the list is titled by the experts' vote.
     if (r.gate !== "auto_act") {

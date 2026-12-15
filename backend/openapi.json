@@ -866,6 +866,17 @@
       "title": "Readings",
       "type": "array"
      },
+     "single": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/SingleOut"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "classical_tree and classical_search: the one expert that decided, its confidence, and its bar."
+     },
      "specific_words": {
       "description": "The description's specific Census words (stems); at least 3 are needed.",
       "items": {
@@ -994,13 +1005,15 @@
      },
      "mode": {
       "default": "hybrid",
-      "description": "hybrid: search first; only when search holds because the right industry may be missing, the tree walk adds its finalists and Jev picks once over both (1 call, about 7 on a fallback). search: full-text search, then Jev picks among the results (one call). full: walk all of NAICS 2022 down the tree. tree: same as full (the library and README call this method `tree`; the response echoes whichever of the two was sent). classical: Jev off, no model call: search, the Census index, and a best-first tree search each name an industry, and code acts only when all three agree (a demonstration baseline; it holds far more often).",
+      "description": "hybrid: search first; only when search holds because the right industry may be missing, the tree walk adds its finalists and Jev picks once over both (1 call, about 7 on a fallback). search: full-text search, then Jev picks among the results (one call). full: walk all of NAICS 2022 down the tree. tree: same as full (the library and README call this method `tree`; the response echoes whichever of the two was sent). classical: Jev off, no model call: search, the Census index, and a best-first tree search each name an industry, and code acts when all three agree or a learned check clears its bar (a demonstration baseline; it holds far more often). classical_tree and classical_search: Jev off with one classical expert alone (the tree search, or search), each acting only when its own confidence clears a measured bar; no model call.",
       "enum": [
        "hybrid",
        "search",
        "full",
        "tree",
-       "classical"
+       "classical",
+       "classical_tree",
+       "classical_search"
       ],
       "title": "Mode",
       "type": "string"
@@ -1132,7 +1145,9 @@
        "search",
        "full",
        "tree",
-       "classical"
+       "classical",
+       "classical_tree",
+       "classical_search"
       ],
       "title": "Mode",
       "type": "string"
@@ -2969,6 +2984,56 @@
      "p"
     ],
     "title": "SectorOut",
+    "type": "object"
+   },
+   "SingleOut": {
+    "description": "A single-expert Jev off run: one classical expert alone, judged by its own confidence. No model.",
+    "properties": {
+     "bar": {
+      "description": "CLASSICAL_TREE_ACT_PROBABILITY or CLASSICAL_SEARCH_ACT_MARGIN.",
+      "title": "Bar",
+      "type": "number"
+     },
+     "candidate": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Its pick (null: it named none).",
+      "title": "Candidate"
+     },
+     "confidence": {
+      "description": "The tree's path probability, or search's score margin (top - second) / top.",
+      "title": "Confidence",
+      "type": "number"
+     },
+     "expert": {
+      "description": "The expert that decided.",
+      "enum": [
+       "tree",
+       "search"
+      ],
+      "title": "Expert",
+      "type": "string"
+     },
+     "measure": {
+      "description": "What the confidence is.",
+      "title": "Measure",
+      "type": "string"
+     }
+    },
+    "required": [
+     "expert",
+     "candidate",
+     "confidence",
+     "bar",
+     "measure"
+    ],
+    "title": "SingleOut",
     "type": "object"
    },
    "StepOut": {

@@ -51,7 +51,8 @@ Three methods, one set of gates (see [DESIGN.md](DESIGN.md)):
 | **hybrid** (recommended) | Search first; only when search holds, the tree walk adds its finalists and Jev picks once over both | 1, or about 7 on a fallback |
 | search | Postgres full-text search of the official Census text, then Jev picks among the top 10 | 1 |
 | tree | Jev walks the NAICS tree from the 20 sectors down, keeping the 3 best paths, then picks among the finalists | about 5 |
-| classical (**Jev off**) | No model: search, the Census index, and a best-first tree search each name an industry; code acts only when all three agree. A baseline that shows what Jev adds | 0 |
+| classical (**Jev off**: the expert vote) | No model: search, the Census index, and a best-first tree search each name an industry; code acts when all three agree, or two agree and a learned check (logistic regression over code-computed features) clears its bar. A baseline that shows what Jev adds | 0 |
+| classical_tree, classical_search (**Jev off**) | No model: one classical expert alone, the tree search or search, acting only when its own confidence clears a measured bar; it holds nearly everything, which shows why the vote and Jev matter | 0 |
 
 The API and the page call the tree walk `full` (`mode: "full"`); the library and this README call
 it `tree` (`method="tree"`). The API accepts both spellings for it, and the response's `mode` field
@@ -114,6 +115,12 @@ taught its reading real text (a public-domain dictionary and a spelling channel)
 "your own software, or the service?" question; on Live assist's dev set it now codes 9 of 11 clear
 descriptions right, one more than Jev's assist, and offers the right code on the other two. Details and the measured trade-offs: CALIBRATION.md,
 "Jev off refinements" and "The theme check".
+
+**Jev on, Jev off, and Run all.** Both tabs have a **Jev on / Jev off** toggle that offers only that kind
+of run. On Classify, **Run all** sends one description to all six runs (search + tree fallback, search
++ Jev pick, and Jev's tree walk; the expert vote, the classical tree walk, and search alone) and lists
+them side by side. Every result carries a badge read from the reply's own count of model calls:
+**"Jev: 5 calls"** or **"No model: 0 calls"**, so you always know whether Jev was used.
 
 **See how the agents navigate:** [docs/HOW_THE_AGENT_NAVIGATES.md](docs/HOW_THE_AGENT_NAVIGATES.md)
 walks through the strip, the tree-search view, the Jev off pipeline, and the HVAC example, with
