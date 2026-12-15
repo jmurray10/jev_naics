@@ -1,19 +1,215 @@
 # Classical agents for NAICS, specified first (PEAS, then architecture)
 
-**Status: spec for review (design, justification, and phased plan).** Done on a local branch: phase 0 (the spike),
-phase 1 (the structure, proved identical), and phase 4 (the agents on the page and the API). Phases 2 and 3 wait for
-review. See section 8. It follows the checklist in the AI agents notes
-(concept 02) and *Artificial Intelligence: A Modern Approach* (Russell and Norvig), the pre-LLM source those notes build on:
+**Status: revision 2, design for review (2026-12-15). Nothing in it is built yet.** Revision 1 (the three experts and a
+voting panel) is built and measured; section 2 shows, stage by stage on every labelled case, why it falls short of the
+goal, and the rest of this document redesigns the agents around that evidence. Revision 1's spec, its phase 1 and
+phase 4 results, stay at the end (section 11) as history.
 
-1. write the PEAS spec; 2. classify the environment; 3. decide what is an agent (concept 07: only something with its
-own performance measure); 4. pick the simplest architecture that works (reflex before goal-based before utility);
-5. default every component to deterministic; 6. make it config-driven (concept 09: an `agent.yaml` per agent that
-references, never contains); 7. measure against the performance spec.
+The method is the one in the AI agents notes and *Artificial Intelligence: A Modern Approach* (Russell and Norvig, the
+pre-LLM source those notes build on): write the PEAS spec; classify the environment; make something an agent only if
+it has its own performance measure (concept 07); pick the simplest architecture that works (concept 02); keep every
+component deterministic and every number measured; put each agent's spec in an `agent.yaml` that references, never
+contains (concept 09). Nothing here has to be a tree walk: an agent or a component is in the design only because it
+removes a loss that section 2 measures.
 
-Jev on is unchanged: there, Jev fills the action-selection slot of the existing model-based reflex agent
-(`backend/agents/naics/agent.yaml`). This document is the Jev-off side: the same task, done by classical agents only.
+Jev on is unchanged: Jev fills the action-selection slot of the existing agent (`backend/agents/naics/agent.yaml`).
+This document is the Jev-off side: the same task, with classical agents only.
 
-## 1. The task, as one PEAS spec
+## 1. The goal, as a PEAS spec
+
+**Goal: the correct NAICS 2022 code for the business, from its description of operations.**
+
+| | |
+|---|---|
+| **Performance** | (1) **pick accuracy**: the agent's best code is the correct one, on every case (its competence, measured at full coverage); (2) **right codes acted on**, with wrong codes acted on kept at the bar the utilities set (a wrong code misprices risk silently; a hold costs a person a minute); (3) correct holds when the description cannot support a code; (4) no model call, well under a second |
+| **Environment** | a business's description of operations (typed by a broker, or a company profile); the NAICS 2022 classification and the Census text around it; a person who reviews holds and answers pick-list questions |
+| **Actuators** | `emit_naics_code` (one of the 1,012 industries, from a closed list built in code); `hold` (code-owned, with the agent's pick and the closest alternatives for the person); on Live assist also `show_tip`, `ask_picklist`, `place_partial` |
+| **Sensors** | the description; the Census knowledge (section 3); on Live assist, the text as it changes and the broker's answer |
+
+Pick accuracy is the new primary measure. Revision 1 measured only acted-on codes, so an agent that held almost
+everything looked safe while rarely reaching the goal. Separating the two says what to fix: competence (is the pick
+right?) is the agents' job; whether to stand behind the pick is the decision's job.
+
+**Environment classification** (concept 01): partially observable (a description never states the industry);
+stochastic from the agent's view (the same words fit several industries); episodic on Classify, sequential and dynamic
+on Live assist; static per request; discrete (1,012 industries in a five-level tree); single agent on Classify,
+cooperative with the broker on Live assist. Partial observability and uncertainty call for a utility-based decision
+over a probability; the discrete, closed answer set calls for generating and ranking candidates, the classic
+retrieve-then-rank design of information retrieval.
+
+## 2. The evidence: where revision 1 loses the correct code
+
+`experiments/classical/funnel.py` follows every labelled case through the stages: is the correct code among the
+candidates (sensors)? does any agent pick it (agents)? does the panel choose it, and act (decision)? Dev = the gold
+sets with a code (full NAICS and messy, 50 cases); ExioNAICS tune = 1,000 company descriptions (labels noisy: about 30%
+wrong per JEV-57, so these are lower bounds; a code matching any of a row's labels counts).
+
+| Where the correct code is lost | Dev (50) | ExioNAICS tune (1,000) |
+|---|---|---|
+| not among search's 10 candidates (**sensing / retrieval**) | 0 | **465** |
+| among the candidates, but no agent picked it (**ranking**) | 8 | **252** |
+| an agent picked it, the panel chose another (**ranking / combining**) | 7 | 90 |
+| the panel's pick was right, but it held (**decision**) | 11 | 162 |
+| coded right | 24 | 31 |
+
+Other measured facts:
+
+- **Pick accuracy** (the panel's best code, right or not, acted or not): dev 35 of 50; tune 193 of 1,000. The best
+  single signal is search's top result: dev 33, tune 195. The three agents together reach 42 (dev) and 283 (tune) only
+  if one could always tell which of them is right.
+- **Retrieval recall:** the correct code is in search's top 10 on all 50 dev cases, but on only 535 of 1,000 tune
+  cases (rank 1: 195; ranks 2 to 10: 340). Real company text, with its boilerplate and its products-not-activities
+  wording, is where retrieval breaks.
+- **What wrong picks look like** (when the correct code was among the candidates): dev 9 in another sector, 2 in the
+  same subsector, 4 in the same industry group; tune 221 another sector, 37 same sector, 41 same subsector, 43 same
+  group. Two kinds of error, two different remedies:
+  - **sibling confusions**: long-distance truckload trucking picked as local trucking (484121 vs 484110), auditors as
+    tax preparers (541211 vs 541213), physicians as mental-health physicians (621111 vs 621112). The words that
+    separate siblings are few, and a score over all of an industry's text drowns them.
+  - **wrong kind of activity**: an electrical contractor coded as a lighting manufacturer (238210 vs 335132), a
+    mobile dog groomer as a pet store (812910 vs 459930), a SaaS company as a consultant (513210 vs 541614). The
+    business's activity (installs, makes, sells, provides) points at one sector; the product words point at another.
+- **Acted precision on real text:** the panel acted on 81 tune rows, 31 matching a label (38%; the labels' noise
+  explains part, not all).
+
+What this says about revision 1's design: three agents that each commit to one code, then a vote, throw information
+away. A vote over three top-1 picks cannot choose a candidate none of them named (252 + 8), and agreement is a weak
+confidence when all three read the same words. The largest loss on real text is upstream of every agent: the correct
+code never enters the closed list (465).
+
+## 3. Data sources and intakes
+
+| Source | What it is | Used by | Intake |
+|---|---|---|---|
+| Census NAICS 2022 tree | 20 sectors to 1,012 industries, titles, descriptions | hierarchy retriever; ranker's group features; sibling contrast | build time (`build_tree.py`) |
+| Census index entries | about 20,000 phrases people code by ("Animal hospitals" -> 541940): **labelled examples, public** | index retriever; the classifier's training data | build time (`build_search.py`) |
+| Census cross-references | what each industry is **not**, and where that goes | ranker's exclusion feature | build time |
+| Postgres full-text index | every industry's text, IDF-weighted, with spelling and modern terms | search retriever | `db_cli`; per request |
+| Webster's Second (web2), modern-terms list | real words; "SaaS" to Census wording | the reader | packaged |
+| Eval sets (gold) | the dev sets, assist dev, refine sets | the critic | offline only |
+| ExioNAICS (third-party, labels noisy, local only) | 13,669 company descriptions with codes | the critic; the ranker's training rows (tune split only) | `.scratch/`, never shipped; only fitted weights and aggregates are committed |
+| **Per request** | the description, or the text so far and a pick-list answer | all | the API |
+
+## 4. The agents (revision 2)
+
+A **cooperative pipeline** (concept 07: orchestrated, retrieve then rank then decide) inside one utility-based coding
+agent. Each stage is an agent because it has its own performance measure, and section 2 shows the losses separate by
+stage, so each can be improved and measured on its own:
+
+| Agent | Goal | Own measure | Architecture | Algorithm |
+|---|---|---|---|---|
+| **Reader** (a sensor, not an agent) | interpret the text: readings, the theme (the activity and its object), the specific words, boilerplate skipped | readings right on tune | component | as built: prefix search + Lesk, Levenshtein + web2, the semantic-role pattern |
+| **Search retriever** | put the correct industry in the candidates via its official text | recall@K | simple reflex | full-text retrieval, IDF ranking (Postgres), as built |
+| **Index retriever** | ... via the Census index entries the description states | recall@K | model-based reflex | index-entry coverage by IDF mass, as built, now returning a ranked list, not one pick |
+| **Classifier retriever** (new) | ... via a model trained on the Census's own labelled phrases | recall@K; also its own top-1 | model-based (a learned model) | multinomial Naive Bayes (and logistic regression to compare) over words and word pairs, trained on the Census index entries, titles, and descriptions (NLP M1); every class scored, so it can propose industries search never matched |
+| **Hierarchy retriever** | ... by descending the tree, keeping several branches | recall@K | goal-based | local **beam search** (AIMA 4.1.3) over the NAICS tree, beam width measured, returning every leaf reached with its path probability (UCS committed to one leaf; the goal here is a good set, not one path) |
+| **Fusion** (a component) | one closed candidate list | recall@K at the chosen K | component | **reciprocal rank fusion** of the retrievers' lists (a standard, parameter-light IR method), K measured |
+| **Ranker** (new) | order the candidates so the correct one is first | **pick accuracy** given the candidates; mean reciprocal rank | utility-based scorer (learned) | **learning to rank**, pointwise logistic regression over per-candidate features (below), L2, cross-validated; its output is P(right) per candidate, calibrated |
+| **Coder** (the coordinator) | act on the best candidate when that is worth more than holding | right codes acted on, wrong at the bar, correct holds | **utility-based** | maximum expected utility (AIMA 16) on the ranker's calibrated P(right); otherwise hold with the pick and its closest siblings (the person's shortlist) |
+| **Assist agent** | help the broker reach a codable description, then a code | as now | model-based reflex | as built, reading the ranker's list (its pick-list is the ranker's top siblings) |
+| **Learning agent** (offline) | improve the pipeline release over release | the critic's measures, no regression | learning | critic = the funnel plus the regression harness; learning element = fitting the classifier and the ranker; problem generator = the cases nearest the bar, for a person to label |
+
+**The ranker's features** (each computed in code from the Census data, none a hand list; each answers a measured loss):
+
+| Feature | Answers |
+|---|---|
+| each retriever's rank and score for the candidate, and how many retrievers proposed it | combining (the 90) without a vote: agreement is one feature among many |
+| the classifier's probability | ranking (the 252): a trained signal over every industry |
+| **sibling contrast**: the IDF mass of the description's words found in this candidate's Census text and in none of its siblings' (same parent) | sibling confusions (long-distance vs local, audit vs tax) |
+| **group mass**: the sum of the candidates' scores under the same industry group, subsector, sector | evidence spread over siblings still says where the answer is |
+| **activity fit**: how well the theme's activity (install, make, sell, provide, operate) matches the candidate's sector, as P(sector given the activity word) estimated from the Census descriptions themselves | wrong kind of activity (contractor vs manufacturer, groomer vs store) |
+| index-entry coverage; the theme's and full-text coverage; the Census exclusion hit | as in revision 1 (they become features, not vetoes) |
+
+**Why multi-agent (the justification asked for).** Not for cost (every stage is milliseconds, no tokens) but for
+separate, measurable responsibilities: retrieval recall, ranking accuracy, and the act/hold policy fail for different
+reasons (section 2) and need different algorithms; a pipeline lets each be measured, improved, and blamed alone. The
+retrievers are separate agents because they are decorrelated by construction (official text, the index's phrases, a
+model trained on labelled phrases, the tree's structure), which is exactly what revision 1's three experts were not.
+
+**The single-agent alternative tested against it:** the classifier alone, a **flat classifier** over all 1,012
+industries (one model-based agent, no retrieval, no ranker), acting on its own calibrated top probability. Simpler,
+and if it matches the pipeline on validation, it wins (concept 02: the simplest architecture that works). Revision 1's
+panel stays as a third run for comparison.
+
+## 5. How they work together
+
+```
+description -> reader (sensor: readings, theme, specific words, boilerplate dropped)
+                 |
+                 +-> search retriever     -+
+                 +-> index retriever      -+  (parallel; each returns a ranked list)
+                 +-> classifier retriever -+
+                 +-> hierarchy retriever  -+
+                                           v
+                     fusion: one closed candidate list of K industries (code-built)
+                                           v
+                     ranker: features per candidate -> calibrated P(right) per candidate
+                                           v
+                     coder (utility): EU(act on the top) vs EU(hold)
+                                           v
+                     emit_naics_code   or   hold (code-owned; with the pick and its siblings)
+```
+
+Hard requirements kept: the candidate list is closed and built in code; hold is the coder's, never a candidate; every
+probability is computed by code that ran; every threshold (K, beam width, the act bar) is measured and lives in
+`questions.py` with its calibration note.
+
+## 6. The algorithms, and why each one
+
+| Stage | Algorithm | Why | Alternatives (to measure, not assume) |
+|---|---|---|---|
+| Classifier | multinomial Naive Bayes, Laplace smoothing; logistic regression | strong, fast text classifiers with ~20,000 labelled Census phrases and no model; NB is robust with short training texts | TF-IDF nearest centroid (Rocchio); LR with word pairs |
+| Hierarchy | local beam search | keeps several branches, so one bad step near the root is not fatal; returns a set | UCS (revision 1: one leaf); exhaustive scoring of all 1,012 leaves (cheap enough to compare) |
+| Fusion | reciprocal rank fusion | combines rankings on different scales with one constant; robust | CombSUM over normalized scores; the union, unranked |
+| Ranker | pointwise logistic regression (learning to rank) | calibrated probabilities, few parameters, explainable weights; the data is small | pairwise ranking (RankNet-style, linear); gradient-boosted trees (too little gold) |
+| Decision | maximum expected utility | states what the bar means (a wrong code's cost against a hold's) | a bare threshold (same decision, unexplained) |
+| Calibration | reliability check (binned predicted vs observed) on validation; Platt scaling if needed | the coder's decision is only as good as P(right) | isotonic regression (needs more data) |
+
+## 7. Measures and data discipline
+
+- **Every stage reports on every case**, not only the 33 page examples: dev (gold), assist dev, the refine sets
+  (reported, not tuned on), ExioNAICS tune (to build and choose features), validation (to choose between designs),
+  sealed (once, at the end). The funnel table of section 2 is the scoreboard: each phase must move its row.
+- **Stage measures:** recall@K of the fused list; pick accuracy and MRR of the ranker; for the coder, right, wrong,
+  and held (and held with the right pick) at the chosen bar, with bootstrap intervals.
+- **Training data:** the classifier trains on Census text only (public, shipped as fitted counts). The ranker trains
+  on the tune split and the dev gold, with cross-validation; only its weights are committed, as revision 1's learned
+  check already is. Dev gold keeps its zero-wrong rule.
+
+## 8. Phases (each a PR: tests first, the harness passing, numbers in CALIBRATION.md)
+
+| Phase | Goal | Done when |
+|---|---|---|
+| **0. Spike** (done) | find where the goal is lost | section 2, `experiments/classical/funnel.py` |
+| **1. Retrieval** | the correct code in the closed list | classifier, index, and hierarchy retrievers return ranked lists; fusion; K and beam width chosen on tune; recall@K reported on dev, tune, validation; **no decision changes yet** (shadow) |
+| **2. Ranking** | the correct code first | ranker features and fit; pick accuracy and MRR against revision 1's panel and the flat classifier, on dev, tune (CV), validation |
+| **3. Deciding** | act when it is worth it | calibration check; the bar from the utilities and the measured curve; the coder replaces the panel behind `mode="classical"`; revision 1 kept as a comparison run; sealed run once |
+| **4. Assist, page, docs** | show and use it | the assist agent on the ranker; the page's runs and agents panel follow the new agents; docs updated |
+
+## 9. What changes for the user of the page
+
+The Jev-off run becomes the coder (retrieve, rank, decide); its strip shows the stages (candidates from each
+retriever, the ranker's top candidates with P(right), the coder's EU), and a hold always shows the pick and its
+siblings. Revision 1's panel and the single-retriever runs stay available for comparison until the measurements
+settle them.
+
+## 10. Open questions for review
+
+1. **The cost of a wrong code against a hold.** Revision 1's bar implies a wrong code costs 1.5 times a right code's
+   gain. With pick accuracy now the primary measure, should the coder act more often (a lower cost), or keep that
+   cost and gain coverage only through a better ranker? Recommended: keep the cost for now; report the full
+   right-versus-wrong curve so the choice is visible.
+2. **Training the ranker on ExioNAICS tune rows** (third-party, noisy, local): acceptable as revision 1's learned check
+   was, with only weights committed? Recommended: yes, with dev gold weighted up and validation for choosing.
+3. **The flat classifier as the single-agent alternative**, and revision 1's panel as the baseline: any other design to
+   put in the comparison?
+4. **Live assist**: move it to the ranker in phase 4 (recommended), or keep it on revision 1 until the coder is proven?
+
+## 11. Revision 1 (history): the spec as built
+
+Revision 1 is built (phases 1 and 4) and is what `mode="classical"` runs today. Its sections follow, unchanged, numbered 1 to 10 within this history.
+
+### 1. The task, as one PEAS spec
 
 | | |
 |---|---|
@@ -33,7 +229,7 @@ Jev on is unchanged: there, Jev fills the action-selection slot of the existing 
 | Discrete | discrete (1,012 industries, a finite tree) | discrete | classical search applies |
 | Agents | single (the broker cooperates) | multi-agent, cooperative (agent and broker) | the broker is a partner, not an opponent |
 
-## 2. Data sources and intakes
+### 2. Data sources and intakes
 
 | Source | What it is | Used by | Intake |
 |---|---|---|---|
@@ -51,7 +247,7 @@ specific words interpret the percept for every agent. It has a measure of its ow
 decision or action of its own, so by concept 07 it stays a shared perception component: `interpret_input` in AIMA's
 agent programs.
 
-## 3. The agents
+### 3. The agents
 
 Five agents, each with its own performance measure (concept 07), and the simplest architecture that fits its
 environment (concept 02):
@@ -69,7 +265,7 @@ The search, index, and tree-walk agents can also run **alone** (the single-agent
 when its own confidence clears its measured bar; in the panel they **propose** (a candidate and a confidence) and the
 panel decides. That is the concept-07 distinction: each has its own performance measure, so each is an agent.
 
-### Per-agent PEAS
+#### Per-agent PEAS
 
 | Agent | Performance (its own measure) | Environment | Actuators | Sensors |
 |---|---|---|---|---|
@@ -80,7 +276,7 @@ panel decides. That is the concept-07 distinction: each has its own performance 
 | Assist | clear descriptions coded right, vague ones asked for more, never a wrong code; questions asked | the broker, typing | `show_tip`, `ask_picklist`, `place_partial`, `emit_naics_code` (on submit), `hold` | the text so far; the broker's answer |
 | Learning | the panel's measure, release over release, with no regression | the eval sets and the harness | updated weights and bars (via measured commits); a list of cases to label | eval results |
 
-### How they work together (the flow)
+#### How they work together (the flow)
 
 ```
 description ──► reader (sensor: readings, theme, specific words)
@@ -97,7 +293,7 @@ Live assist: assist agent (state across the typing session) ──► the panel 
 Offline:     learning agent: critic (harness) ──► learning element (fit) ──► new measured weights; problem generator ──► cases to label
 ```
 
-## 4. Configuration (concept 09)
+### 4. Configuration (concept 09)
 
 One directory per agent, each with a PEAS `agent.yaml` that references its parts:
 
@@ -116,7 +312,7 @@ backend/agents/
 Thresholds stay in `questions.py` (the repo's rule); the configs name them, never restate them. A small local
 loader validates these files (`decider: classical`); the Jev loader copied from `jev_peas` stays untouched.
 
-## 5. What changes and what does not
+### 5. What changes and what does not
 
 - **No behaviour change from the restructure.** The panel is the expert vote and learned check as they were; the three
   agents are today's experts; the assist agent is today's Live assist with Jev off. A regression check must show
@@ -129,7 +325,7 @@ loader validates these files (`decider: classical`); the Jev loader copied from 
 - **The page** lists the Jev-off runs as agents with their architecture (search agent: reflex; index agent: model
   based; tree-walk agent: goal-based; panel: utility).
 
-## 6. Why a multi-agent design, and the single-agent alternative to test against it
+### 6. Why a multi-agent design, and the single-agent alternative to test against it
 
 Concept 07's rule: model something as a separate agent only when it has **its own performance measure**, and go
 multi-agent only when it is justified (parallel work, separate expertise, aggregation). The cost objection in the
@@ -164,7 +360,7 @@ The design is chosen by the harness, not by this argument: both approaches, and 
 same splits, and the one that codes the most on validation with no wrong dev code wins; the losers stay in the code,
 off, as measured negatives (as the decorrelated views and the head-noun check do today).
 
-## 7. The algorithms, and why each one
+### 7. The algorithms, and why each one
 
 | Component | Algorithm | Why this one | Alternatives considered | Evidence |
 |---|---|---|---|---|
@@ -180,7 +376,7 @@ off, as measured negatives (as the decorrelated views and the head-noun check do
 | Ordering a pick-list | Go-with-Weighted-Majority (halving), algorithms M12 | the experts' track record orders the options | equal weights | |
 | Learning agent | critic = the regression harness (tune / validation / sealed, bootstrap intervals); learning element = the fits; problem generator = the held cases nearest the bar (active learning) | AIMA's learning-agent parts; the critic stays deterministic (concept 06) | none | |
 
-## 8. Development in phases
+### 8. Development in phases
 
 Each phase is one PR: tests first, the regression harness passing, every measured number recorded in CALIBRATION.md
 with what chose it.
@@ -222,13 +418,13 @@ shows a "The classical agents (PEAS)" panel under Jev off. No decision changed.
 validation rows (never read row by row) into a choosing half and a held-back half, and say so; the gold-labelled refine
 sets are reported, not tuned on, as before.
 
-## 9. Spike already done
+### 9. Spike already done
 
 A generic AIMA problem (`agents/search.py`: `Problem`, `Node`, best-first search, UCS, A*) and a `NaicsTreeProblem`
 written outside the package reproduce today's tree expert exactly (same industry, path probability, nodes expanded)
 on 381 of 381 descriptions (the three dev sets and 300 tune rows). It is not wired in; phase 1 adds its tests.
 
-## 10. Open questions for review
+### 10. Open questions for review
 
 1. The reader: a shared sensor (as above) or its own agent? Recommended: a sensor, since it never acts.
 2. The assist agent: specify it now with the others, or after? Recommended: now, since its environment is the only
