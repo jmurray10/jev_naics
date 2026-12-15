@@ -187,6 +187,379 @@ mostly confident (probability 0.77 to 1.00, fit 0.43 to 0.92), so no threshold r
 0.50**; they are now measured on the refine verify step, and the cost of tightening is quoted above. Not a claim that wrong
 codes are controlled by the gate: they are not.
 
+## Jev off (classical.py, 2026-12-14): three classical experts and a unanimous vote; no model
+
+| Constant | Value |
+|---|---|
+| `CLASSICAL_TREE_TEMPERATURE` | 0.05 |
+| `CLASSICAL_SPECIFIC_IDF` | 2.5 |
+| `CLASSICAL_MIN_SPECIFIC_WORDS` | 3 |
+| `CLASSICAL_EXCLUSION_VETO` | 8.0 |
+
+No model runs, so these numbers do not depend on the Jev pin; they depend on the Census data and the
+search query (both fingerprinted in the saved search results). Justification, copied from the comment
+above these lines in `questions.py`:
+
+> No model, so nothing here depends on the Jev pin. Calibrated 2026-12-14 on dev only, from the saved search
+> results (no database, no key): evals/full_naics.json (33), messy_dev.json (18), and assist_dev.json (30;
+> its 19 NEEDS_INFO, confusable, and mixed cases count as must-hold, its results saved to
+> evals/search_candidates_assist.json). 61 of the 81 have a gold code.
+> CLASSICAL_TREE_TEMPERATURE: the softmax temperature over a node's children's cosine similarities. The tree
+> expert alone was right on 34 / 35 / 36 / 27 / 13 / 1 of the 61 at 0.02 / 0.03 / 0.05 / 0.08 / 0.12 / 0.2;
+> a flat softmax makes the cheapest path the one through the fewest siblings, not the best match.
+> A description needs CLASSICAL_MIN_SPECIFIC_WORDS words whose IDF over the 1,012 industries' text is at least
+> CLASSICAL_SPECIFIC_IDF. At 2.5 every generic or revenue-only must-hold case had at most 2 ("Software",
+> "Consulting", "We earn commissions", "Professional services for businesses") and every case with a gold
+> code at least 3 (typo-vet: cat, dog, surgery). The gap is one word wide; a one-word description ("Plumber")
+> always holds here, where the search method's lexicon and Jev would code it.
+> The Census-exclusion veto: hold when the description matches one of the agreed industry's own exclusions
+> (classical.phrase_score) at this or more. Of the 26 unanimous dev picks, the 24 right ones matched an
+> exclusion at most 5.93 (long-haul truckload vs 484122 less-than-truckload); the CPA firm, coded 541213 by
+> all three, matched 541213's "non-CPAs providing accounting ... services" at 10.32. 8.0 sits in that gap,
+> and rests on that one case. The other unanimous dev error ("software for insurance agencies" -> 524210,
+> a must-hold) has no classical signal found (exclusion 0.32; Census-word coverage 0.28, inside the right
+> picks' 0.16-0.82): keyword evidence cannot tell the customer from the activity. It is left as measured.
+
+**Results**, from `python -m jev_naics --classical-eval --heldout` (saved search results; no key, no
+database). The dev rows are the calibration sets. The four held-out sets were all written before Jev off
+existed, were not read while it was built, and were run once, after the method was final.
+
+| Set | **Jev off** | Hybrid with Jev (replayed, `--hybrid-eval --heldout`) | Each expert alone, right of those with a gold code |
+|---|---|---|---|
+| Dev (33) | 13 right, 1 correct hold, 19 held | 32 right, 1 correct hold | search 21, index 19, tree 22 of 32 |
+| Messy dev (18) | 4 right, 14 held | 18 right | search 11, index 8, tree 6 of 18 |
+| Assist dev (30: 11 coded, 19 must hold) | 7 right, 18 correct holds, 4 held, **1 coded that must hold** | not run | search 10, index 8, tree 8 of 11 |
+| JEV-48 held-out (6) | 3 right, 3 held | 6 right (seen) | search 6, index 4, tree 4 of 6 |
+| Fresh held-out (8) | 3 right, 5 held | 7 right, 1 held (seen) | search 5, index 5, tree 5 of 8 |
+| Messy blind held-out (12) | 2 right, 10 held | 12 right (seen) | search 7, index 5, tree 4 of 12 |
+| JEV-53 blind held-out (16) | 1 right, 14 held, **1 wrong** | **15 right, 1 held** | search 4, index 2, tree 5 of 16 |
+| **Wrong codes** | **2 of 123** (1 dev, 1 held-out) | 0 of 93 | |
+
+The two wrong codes, quoted from the run:
+
+    WRONG conf-sw: auto_act code=524210 gold=None (search rank None) search=524210 index=524210 tree=524210 hold=None missed_hold
+    WRONG hy-vocab-crossfit: auto_act code=925110 gold=713940 (search rank None) search=925110 index=925110 tree=925110 hold=None wrong_act
+
+Both are the same failure: the three experts read the same words, so their errors are correlated and a
+unanimous vote is weaker evidence than three independent votes would be. "Software for insurance
+agencies" names the customer, not the activity; a CrossFit gym's "in-house" stems to "housing", and the
+right industry was not in search's top 10. Nothing was tuned on the held-out sets, and neither error has a
+rule written for it. On the 93 cases of the six sets both ran, Jev off coded 26 right, held 1 correctly,
+held 65, and coded 1 wrong; the hybrid coded 90 right, held 1 correctly, held 2, and coded none wrong. That
+is what the PEAS structure alone buys: closed candidates and code-owned holds keep most errors out, at the
+cost of holding most descriptions; Jev's judgment, not more keyword rules, is what lets it act on the rest.
+The dev lock is `backend/tests/test_classical.py::test_the_dev_eval_matches_its_calibration`.
+
+### Jev off on Live assist (`/v1/classical/assist`, 2026-12-14)
+
+The same vote, read onto the assist's meter, tooltip, and pick-list (`classical.classical_assist`). It adds no
+threshold: it reuses the four `CLASSICAL_*` constants above and the assist's fixed `PICKLISTS` and tooltip copy.
+The status rules, in code order:
+
+| Jev off result | Status | Shown |
+|---|---|---|
+| all three agree, no Census veto | `CODED` | the 6-digit code |
+| search failed | `ERROR` | nothing |
+| `too_vague` or `no_match` | `NEEDS_INFO` | the `states_activity` tip |
+| a split on a pair the assist already asks about (`PICKLISTS`, or make or resell) | `AMBIGUOUS` | that pick-list; the broker's answer is the code |
+| a split where the named codes do not share a sector | `NEEDS_INFO` | the `states_activity` tip |
+| any other split | `PARTIAL` | the deepest NAICS level every named code shares (industry group or sector); a fact about the vote, not a score |
+| a Census veto (`misfit`) | `PARTIAL` | nothing placed |
+
+The cross-sector rule was chosen on this dev set: before it, five revenue-only texts with three or more Census
+words ("Monthly management fees from clients.") showed `PARTIAL`, the experts scattered over unrelated sectors.
+Classical code cannot tell revenue language from a mixed or vague description, so all three get the one
+general tip; the assist's main-activity and customers tips need Jev's checks and are not offered.
+
+**Results** on the assist dev set (30 cases, the set the assist bars were measured on), from
+`python -m jev_naics --classical-eval` (saved search results; no key, no database, 0 calls):
+
+| Assist dev (30) | Jev off on Live assist | The assist with Jev (replayed, `test_assist_replay.py`) |
+|---|---|---|
+| Clear (11) | 7 coded, all right; 2 pick-lists (cabinets: make or resell, the broker's "make" sets 337110; dental: the experts' pick-list, 621210 first); 2 `NEEDS_INFO` (SaaS, HVAC) | 8 coded, all right |
+| Revenue-only and generic (14) | 13 `NEEDS_INFO`; 1 `PARTIAL` at sector 52 ("A percentage of each transaction volume": search and the index named 522320); never a code | 14 `NEEDS_INFO` (1 call each) |
+| Confusable (3) | 2 `NEEDS_INFO`; conf-sw: the theme pick-list, Software Publishers first (before the theme check below: **coded 524210, wrong**, all three named insurance agencies) | pick-lists for conf-it and conf-sw |
+| Mixed (2) | 1 `NEEDS_INFO`, 1 `PARTIAL` (sector 53) | 2 `NEEDS_INFO`, main-activity tip |
+| Model calls | **0** (about 0.05 s a check) | 1 for vague text, about 5 to a code |
+
+The wrong code was the Classify finding again (correlated experts), not a new one; the theme check below now
+holds it. Not yet checked on a held-out set. The lock is `backend/tests/test_classical_assist.py::test_the_assist_dev_set_matches_its_measurement`.
+
+### Jev off refinements (2026-12-14): reading abbreviations, and the experts' pick-list
+
+Two more classical algorithms, chosen after "vet services for small animals" held as too vague: "vet" is not a
+Census word, so only two specific words counted, and search ranked animal slaughtering first.
+
+| Constant | Value |
+|---|---|
+| `CLASSICAL_READ_MIN_CHARS` | 3 |
+| `CLASSICAL_READ_MIN_GAIN` | 5 |
+| `CLASSICAL_READ_MARGIN` | 1.5 |
+| `CLASSICAL_READ_MAX` | 3 |
+| `CLASSICAL_EXPERT_WEIGHTS` | search 0.9771, index 0.0076, tree 0.0153 |
+
+**1. Reading an abbreviation** (`classical.read_abbreviations`, a sensor). A typed word the Census text lacks is
+matched as a prefix of Census words by binary search over the sorted vocabulary. The **Lesk algorithm** then picks
+the sense: each candidate scores its best industry's overlap with the rest of the description (the IDF of the
+description's other Census words that industry's text also has). Every expert, search included, reads the
+description with the chosen Census words added. Justification, copied from `questions.py`:
+
+> Measured 2026-12-14 on the dev sets only (full_naics, messy_dev, assist_dev): wrong readings added 1-4 letters
+> (sit->site, bid->bidets, mid->middies) and right ones 7-9 (metro->metropolitan, rehab->rehabilitation,
+> app->applications), so CLASSICAL_READ_MIN_GAIN = 5 sits in the gap. The one ambiguous case ("app" beside
+> plumbing: apparatus 12.6 vs applications 11.0, ratio 1.14) and the one clear one ("app" for a software product:
+> 9.2 vs 6.0, ratio 1.53) put CLASSICAL_READ_MARGIN at 1.5: few cases, so provisional.
+
+| Typed | Read as | Why |
+|---|---|---|
+| vet services for small animals | veterinary, veterinarians (overlap 8.2; veterans 1.2) | now `CODED` 541940 on both tabs |
+| pharma contract manufacturing | pharmaceutical | |
+| help for vet transition to civilian jobs | nothing | no sense overlaps the context |
+| a sit-down restaurant | nothing | site adds one letter: an inflection |
+
+On the dev sets the reading changed no outcome (24 right, 1 must-hold coded, as before); the three dev
+descriptions it read (metro, rehab, app) still hold, on the vote. Its search results are saved in
+`evals/search_candidates_readings.json`, from the live database. Saving them for every eval set showed two wrong
+readings in held-out descriptions ("API" read as apiculture, "cow" as coworking); nothing was tuned on them, and
+the held-out sets have not been re-run with the reading.
+
+**2. The experts' pick-list** (Live assist only; Classify still acts only on a unanimous vote). When two experts
+agree (Go-with-Majority) and every code named shares a subsector, the broker is asked one fixed question over the
+codes' official Census titles; their answer is the code. The options are ordered by **Go-with-Weighted-Majority**
+(algorithms Module 12): each expert starts at 1 and is halved on each dev mistake, then normalised. Learned on the
+61 dev cases with a gold code: search 19 mistakes, tree 25, index 26, so search dominates; weighted majority itself
+made 20, inside the textbook bound 2.41 × (19 + log₂ 3). `search_eval.learn_expert_weights` re-derives the weights
+and a test checks them: the critic is the evals, never a model. On the dev sets the rule would ask 9 times. The
+right code was an option in 6 and listed first in all 6 (supermarket, chiropractor, contract R&D, consumer
+lender, fintech lender, dental). In 3 it was not an option (insurance brokerage, a software-and-consulting mix,
+and one must-hold description); a broker who picks there picks a wrong code, which is the cost of asking.
+
+**Is the fix general?** No rule names a word or an industry; the reading works on any word the Census text lacks,
+and its bars were set on the dev cases where readings went right or wrong (sit, bid, mid, metro, rehab, app),
+not on "vet". But the approach was chosen after seeing "vet", and the dev outcomes did not move, so what it adds
+beyond that example is not yet shown. The fair test, a set Jev off was never tuned on, is below ("Jev off on the
+frozen refine_v2 set").
+
+### The theme check (2026-12-14): semantic roles as a fit check
+
+| Constant | Value |
+|---|---|
+| `CLASSICAL_THEME_MIN_COVERAGE` | 0.1 |
+
+Found on Live assist: "install hvac for residential houses" was coded **721310 Rooming and Boarding Houses**, all
+three experts agreeing (Jev coded 238220). "hvac" is the most specific word (IDF 6.23), but "residential" (3.39)
+and "houses" (3.16) together outweigh it, and every expert counts overlap: the correlated-experts failure. A
+single "cover the rarest word" rule was measured first and rejected: it would have held 14 of the 25 right dev
+picks, because the rarest word is often incidental ("four", "bay", "neighborhood"). Semantic role labeling (NLP
+M14) gives the better split: the **theme**, the description up to its first role word (for, to, with, at, in,
+and so on), is the activity and what it acts on; the rest is beneficiary, location, or manner. A unanimous pick
+must cover the theme. Justification, copied from `questions.py`:
+
+> Measured 2026-12-14 on the dev sets only: the 24 right unanimous picks covered 0.23-1.0 of their theme; conf-sw
+> ("We make software" coded as insurance agencies) covered 0.0. The bar sits in that gap. The other wrong
+> unanimous pick, cpa-office (0.20), is above it and stays the Census exclusion veto's: the two fit checks are
+> complements.
+
+After a theme veto, Live assist offers the closed list's industries that cover at least half the theme, best
+first (the `theme` pick-list). Results:
+
+| | Before | After |
+|---|---|---|
+| Dev sets, Classify (81) | 24 right, 19 correct holds, 37 held, **1 wrong** (conf-sw) | 24 right, 20 correct holds, 37 held, **0 wrong** |
+| Assist dev, Live assist (30) | **1 wrong** (conf-sw) | 0 wrong; conf-sw gets the theme pick-list, 513210 Software Publishers first |
+| install hvac for residential houses | coded 721310, wrong | held (misfit); Live assist offers 238220 |
+| vet services for small animals | 541940 | 541940 (theme coverage 1.0) |
+
+The theme is a pattern, not a parse: a description that leads with its customer ("For dentists, we build
+scheduling software") puts the activity after the first role word. The held-out sets have not been re-run.
+Pictures of all of this: [docs/HOW_THE_AGENT_NAVIGATES.md](docs/HOW_THE_AGENT_NAVIGATES.md).
+
+### Jev off on the frozen refine_v2 set (blind, run once, 2026-12-14)
+
+The fair test: `backend/evals/refine_v2.json` (E16; sha256 prefix `1cec8e92ff2d6ea2`; 119 descriptions, 104 with a
+gold code, 15 holds), written before Jev off existed and never used to tune it. Run once, before and after the
+refinements, scored with `experiments/refine/score_v2.py`'s rules (fixed before the run), and reported as it came
+out; nothing was changed after. Script: `experiments/classical/run_refine_v2.py`; search results saved from the live
+database (`experiments/classical/search_candidates_refine_v2.json`); every row in
+`experiments/classical/runs/jevoff-refine_v2-20261214.json`. Jev's own run of this set is still blocked on TypeSafe
+credits (experiments/EXPERIMENT.md, E16), so there is no Jev number to put beside it.
+
+| Classify (119) | Right | Wrong code | Correct hold | Held a gold case |
+|---|---|---|---|---|
+| Jev off, as first built | 22 | **8** | 14 | 75 |
+| Jev off, with the refinements | 22 | **5** | 15 | 77 |
+
+| Live assist (119) | Coded right | Wrong code | Pick-list with the gold code | Pick-list without it | Correct hold | Held a gold case |
+|---|---|---|---|---|---|---|
+| as first built | 22 | 8 | 2 | 1 | 14 | 72 |
+| with the refinements | 22 | 5 | 4 | 2 | 15 | 71 |
+
+**What the refinements did.** The theme check stopped 3 wrong codes (a neighbourhood bar coded as a liquor store; a
+landscaping crew with a tax office; drone photography for real estate agents coded as a real estate agency). The
+reading gained one ("vet" in a boarding kennel that has no vet on staff, now 812910) and cost one (dog walking,
+"app" read as applications, now held). Coverage did not move: 22 of 104.
+
+**What it shows.** On blind data Jev off codes about 1 in 5 gold cases, and 5 of its 27 codes are wrong (81%
+precision): the dev sets' 0 wrong was optimistic. The remaining wrong codes are a pattern, not noise: 3 are software
+sold to an industry coded as that industry (an insurance-agency platform as 524210, a tax-preparation platform as
+541213, a bookkeeping platform as 518210; gold 513210), and 2 are near neighbours (CPA 541213 vs 541211; homebuilder
+on own land 236115 vs 236117). Short descriptions coded 0 of 18 (the specific-words gate holds them all). The reading
+also misfired on ordinary English words the Census text lacks ("see" as seedlings, "come" as comedians, "dig" as
+digitizer, "app" as appliances); a list of common English words would stop that, but writing it now would tune on
+this set, so it is recorded, not fixed. Where Jev's judgement matters most is exactly these: whether a business sells
+software or the service, and reading short and ordinary wording.
+
+## Jev off at scale (2026-12-14): ExioNAICS, and three more ideas from the course notes
+
+Jev off makes no model call, so it can be evaluated on far more text than Jev: the public
+[ExioNAICS](https://huggingface.co/datasets/Yvnminc/ExioNAICS) dataset on Hugging Face (apache-2.0; 13,669 distinct
+company descriptions with NAICS 2022 labels, git-ignored in `.scratch/exionaics/`). `experiments/classical/exio.py`
+reproduces `make_exio.py`'s seed-11 shuffle exactly (13,669 distinct descriptions, as E13 recorded), so its first
+2,000 rows are the rows Jev ran in E13/E14, and splits it:
+
+| Split | Rows | Use |
+|---|---|---|
+| tune | 2,000-2,999 (1,000) | the only ExioNAICS rows used to choose anything |
+| large | 0-1,999 (2,000) | blind, run once; Jev's E14 results are on the same rows |
+| rest | 3,000-13,668 (10,669) | blind, run once: the large-scale number |
+
+A description may carry several labels (45% do) and the labels are noisy (JEV-57 found about 30% wrong), so a code
+matching any label is a **match**; one matching none is **off-label**, which is not the same as wrong. Match rates
+carry a bootstrap 95% interval (1,000 resamples).
+
+| Constant | Value |
+|---|---|
+| `CLASSICAL_THEME_PREDICATES` | 1 |
+| `CLASSICAL_SPLIT_VIEWS` | 0 |
+| `CLASSICAL_HEAD_CHECK` | 0 |
+
+**The spike** (dev sets, gold; tune split, labels). Three ideas from the course notes, each a switch:
+
+| Variant | Dev right / wrong | Tune coded | Tune matches | Match rate (95% CI) |
+|---|---|---|---|---|
+| baseline | 24 / 0 | 68 | 21 | 31% (21-43) |
+| split views: index and tree read only the theme (decorrelate the experts; ML, ensembles) | 20 / 1 | 48 | 16 | 33% |
+| split views + predicate theme | 15 / 1 | 60 | 26 | 43% |
+| split views + predicate theme + head-noun check (NLP M13) | 11 / 1 | 45 | 22 | 49% |
+| **predicate theme only** (information extraction, NLP M14) | **24 / 0** | **74** | **27** | **36% (26-47)** |
+| predicate theme + head-noun check | 17 / 0 | 51 | 20 | 39% |
+
+Justification, copied from `questions.py`: decorrelating by giving the index and tree only the theme cost each
+expert more accuracy than the vote gained in independence (the ensemble identity Var = ρσ² + (1-ρ)σ²/B still holds;
+starving an expert of text raises σ); the head-noun check held 7 right dev answers and removed no wrong one. Only
+the predicate theme was kept: it finds a company profile's activity ("The company operates supermarkets...") after
+an activity predicate, for the theme check.
+
+**The blind runs, once each, nothing changed after.**
+
+| ExioNAICS large (2,000) | Coded | Label match | Match rate (95% CI) |
+|---|---|---|---|
+| **Jev off** (0 calls) | 145 (7%) | 52 | 36% (28-43) |
+| Jev off without the predicate theme | 138 (7%) | 52 | 38% (30-46) |
+| Jev, current assist (E14, about 5 calls each) | 1,138 (57%) | 579 | 51% |
+| Jev, refine cascade (E14, about 2.3 calls each) | 1,192 (60%) | 625 | 52% |
+
+On Live assist Jev off also asked 232 pick-list questions, 83 of them offering a labelled code. The predicate theme's
+tune gain did not generalize: on the blind rows it coded 7 more and matched no more. Per the rule it stays as chosen
+before the run; the finding is recorded.
+
+| ExioNAICS rest (10,669), blind | Coded | Label match | Match rate (95% CI) |
+|---|---|---|---|
+| **Jev off** (0 calls) | 715 (6.7%) | 289 | 40% (37-44) |
+
+Live assist on the same rows: 7,845 `NEEDS_INFO`, 831 `PARTIAL`, 1,278 pick-lists (445 offering a labelled code),
+715 coded. No Jev run covers these rows; Jev's rate on the first 2,000 (above) is the comparison.
+
+| Gold-labelled sets, blind | Jev off (0 calls) | Jev, current assist | Jev, refine (final) |
+|---|---|---|---|
+| refine_techenabled (48, all with a code) | 8 right, **5 wrong** (before the refinements: 7, 6) | 43 right, 1 wrong | 45 right, 2 wrong |
+| refine_shortmodern (72: 60 with a code) | 8 right, **0 wrong**, 12 of 12 holds | 43 right, 4 wrong | 54 right, 4 wrong |
+| refine_v2 (119; above) | 22 right, 5 wrong, 15 of 15 holds | not run (credits) | not run (credits) |
+
+**What scale shows.** On real company profiles Jev off codes about 1 in 14 and about a third of its codes match a
+label, against Jev's 57-60% coded at about half matching (same noisy labels). On short synthetic text it is cautious
+and clean; on software-and-platform businesses it is wrong 5 times in 13. The classical design holds where its
+evidence is thin, but its evidence is thin on most real descriptions, and the ideas from the notes that should have
+sharpened it (decorrelated experts, head nouns) did not. Scripts: `experiments/classical/exio.py`,
+`run_refine_v2.py [set]`; per-row results for the gold sets in `experiments/classical/runs/`, for ExioNAICS in
+`.scratch/exionaics/` (third-party text stays local).
+
+### The learned decision and the regression harness (2026-12-14)
+
+| Constant | Value |
+|---|---|
+| `CLASSICAL_DECISION` | 1 |
+| `CLASSICAL_ACT_PROBABILITY` | 0.6 (round 1: 0.65) |
+| `CLASSICAL_DECISION_L2` | 0.01 |
+| `CLASSICAL_DECISION_WEIGHTS` | 19 weights (`questions.py`), learned (round 1: 13) |
+
+**Why.** On 1,000 ExioNAICS tune rows, 892 (89%) held because the experts disagreed, yet one of the three votes
+named a labelled code in 282: the candidates hold the answer about as often as Jev finds one (579 of 2,000), and the
+unanimous vote throws most of it away. Simply coding when two agree would add 414 codes of which 92 match (22%).
+
+**What (round 1).** A utility-based agent's decision (ai_agents 05) with its probability learned by classical statistics (ML
+notes: logistic regression, 5-fold cross-validation, L2 shrinkage), pure Python, no model call. The candidate is
+the code two experts named, else search's top; `classical.decide` computes 13 features (which experts named it,
+search's score margin and the candidate's score, its index share and theme coverage, the tree's path probability,
+specific words, a reading); `experiments/classical/learn_decision.py` fits the weights on 1,072 rows (72 dev, gold;
+1,000 tune, labels), L2 = 1.0 by cross-validated log-loss (0.471). Code acts when all three agree (as before) or when
+P(right) clears the bar; the theme and exclusion checks still hold a candidate. The weights favour search's margin
+(2.39), the index share (1.41), theme coverage (0.99) and search naming it (0.79); more words lower P (-0.99).
+
+**The regression harness** (`experiments/classical/regress.py`; baseline in `experiments/classical/baseline.json`,
+aggregates only) runs the dev sets (gold) and the ExioNAICS tune and validation splits, and fails a change that adds
+a wrong dev code, loses a right one, or drops a split's label matches or match rate below the baseline's interval.
+The ExioNAICS 10,669 were split for it into validation (3,000-7,999, for choosing) and sealed (8,000-13,668, run
+once at the end of a round).
+
+**Choosing the bar** on validation, with the harness's rule (round 1):
+
+| Act when | Dev right / wrong | Validation coded | Label matches | Match rate |
+|---|---|---|---|---|
+| all three agree (before) | 24 / 0 | 345 | 150 | 43% |
+| learned P >= 0.30 alone | 33 / 7 | 913 | 393 | 43% |
+| learned P >= 0.40 alone | 28 / 4 | 450 | 218 | 48% |
+| all agree, or P >= 0.45 | 28 / 3 | 472 | 222 | 47% |
+| **all agree, or P >= 0.65** | **24 / 0** | **351** | **156** | **44%** |
+
+The lower bars find far more on real profiles, but each codes dev cases wrong: "We help businesses. Call us for more
+information." as Temporary Help Services (P 0.64), a misspelled "vetrinary clinc" as Dog and Cat Food Manufacturing,
+and revenue-only text as transaction processing. The training rows are mostly long company profiles, so the model
+learned that more words mean harder and trusts a large search margin; a short, vague text with one strong hit then
+looks confident (distribution shift). 0.65 is the lowest bar the harness passes.
+
+**Sealed, run once for round 1** (5,669 rows never used for any choice): all three agree 370 coded, 139 matches (37.6%); with
+the learned check 377 coded, **144 matches (38.2%)**. The gain is small and holds out of sample. The larger one
+(validation 222 matches at 0.45) waits on a feature that recognises vague or revenue-only text, so the dev cases stop
+looking confident: the next round, measured the same way.
+
+**Round 2: the vagueness features (2026-12-14).** Six features aimed at what round 1 got wrong, each computed by
+code: `top_score` (search's absolute best score, ranks run about 0.5-2.9), `max_idf` (the rarest specific word),
+`idf_mass` (total specificity), `theme_n` (specific words in the activity), `oov_share` (words outside the Census
+vocabulary, for misspellings), `full_coverage` (how much of all the specific words the candidate's text has).
+Cross-validation chose L2 = 0.01 (`CLASSICAL_DECISION_L2`; log-loss 0.471 -> 0.461). The heaviest new weights: idf_mass
++4.1, top_score +2.4, full_coverage +1.5.
+
+| Act when all agree, or P >= | Dev right / wrong | Validation coded | Label matches | Rate | Round 1 at that bar: dev wrong, matches |
+|---|---|---|---|---|---|
+| 0.50 | 32 / 1 | 495 | 242 | 49% | 3, 184 |
+| 0.55 | 30 / 1 | 451 | 220 | 49% | 3, 174 |
+| **0.60** | **30 / 0** | **417** | **196** | **47%** | 2, 160 |
+| 0.65 | 29 / 0 | 391 | 183 | 47% | 0, 156 |
+
+0.60 is the lowest bar the harness passes; dev gains 6 right codes and keeps 0 wrong, validation 156 -> 196 matches.
+
+| Sealed (5,669) | Coded | Label matches | Match rate (95% CI) |
+|---|---|---|---|
+| all three agree | 370 | 139 | 37.6% (33-42) |
+| round 1 (0.65) | 377 | 144 | 38.2% (33-43) |
+| **round 2 (0.60)** | **441** | **178** | **40.4% (36-45)** |
+
+Sealed has now been read twice (round 1 and round 2), so it is a little less unseen; a third round should cut a
+fresh sealed split. The gold-labelled blind sets, reported only: refine_v2 22 -> 23 right (4 wrong either way),
+refine_techenabled 8 right and 5 wrong either way, refine_shortmodern 8 -> 13 right (0 wrong either way). No set
+gained a wrong code.
+
 ## The eval sets these thresholds are checked against
 
 Quoted from `backend/README.md`'s history sections (JEV-48, JEV-50, JEV-52, JEV-53), all live on

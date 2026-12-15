@@ -2,6 +2,57 @@
 
 ## Unreleased
 
+- **Jev off** (`method="classical"`, `mode: "classical"`, the page's "Jev off" button): the same PEAS agent with
+  the action-selection slot filled by classical code and no model. Three deterministic experts (search's top
+  result, Census index-entry coverage, a uniform-cost search down the NAICS tree) and a unanimous vote, with a
+  specific-words vagueness rule and a Census-exclusion veto. New hold reason `no_consensus`; the response's
+  `classical` block reports each vote, and finalists carry `votes` and `index_score`. Thresholds calibrated on dev
+  only (CALIBRATION.md, "Jev off"); the four held-out sets were run once after: 9 right, 32 held, 1 wrong of 42.
+  `python -m jev_naics --classical-eval [--heldout]`; the assist dev set's search results are saved
+  (`evals/search_candidates_assist.json`). No existing method, threshold, or recording changed.
+- **Jev off on Live assist** (`POST /v1/classical/assist`, the tab's "Jev off" Method): the same vote drives the
+  assist's meter, fixed tip, and pick-lists, and Submit takes the vote, so the tab runs with no model. No new
+  threshold. On the assist dev set: 7 of 11 clear cases coded right, 13 of 14 vague texts `NEEDS_INFO`, 1 wrong
+  (conf-sw, as on Classify), 0 calls (CALIBRATION.md, "Jev off on Live assist"). `assist.picklist_for` is the
+  assist's pick-list matching, factored out so both share it; the assist's behaviour is unchanged.
+- **The page** is titled "NAICS selection with AI agents": one classical PEAS agent, with Jev picking or
+  Jev off. Live assist's Method is now a row of buttons like Classify's (Current assist, Refine, **Jev off**).
+- **How the agent decided** (`frontend/js/flow.js`), on both tabs: the PEAS loop drawn as five boxes from the
+  response, with Decide marked as the one swappable slot and each gate shown as passed, held, or not reached.
+  With Jev off, **how the tree search navigated**: the uniform-cost search level by level. The API's `classical`
+  block gains `tree_search` (levels, nodes expanded, tree size), `outcome`, and `min_specific_words`.
+- **Jev off refinements:** a word the Census text lacks ("vet", "pharma") is read as the Census word it
+  abbreviates: a prefix match by binary search over the Census vocabulary, the sense picked by the Lesk algorithm,
+  and nothing guessed without a clear sense (`classical.read_abbreviations`, `classical.readings`). On Live
+  assist, two agreeing experts among near neighbours ask the broker an experts' pick-list over the codes'
+  Census titles, ordered by Go-with-Weighted-Majority weights learned on the dev evals
+  (`CLASSICAL_EXPERT_WEIGHTS`, re-derived by a test). "vet services for small animals" now codes 541940. Dev
+  Classify results unchanged; CALIBRATION.md, "Jev off refinements".
+- **Jev off theme check:** a unanimous pick must cover the description's theme (the activity before any
+  beneficiary or location, by a semantic-role pattern) or it holds as misfit (`classical.theme`,
+  `classical.vetoed_by`, `CLASSICAL_THEME_MIN_COVERAGE`); Live assist then offers the candidates that cover the
+  theme. Found on "install hvac for residential houses" (coded Rooming Houses; now held, 238220 offered). Dev sets:
+  0 wrong codes (was 1). The page's strip shows it as its own gate.
+- **Jev off's blind run** on the frozen refine_v2 set (run once, nothing changed after): Classify 22 of 104 right
+  and 5 wrong with the refinements (8 wrong without). `experiments/classical/` holds the script, the saved search
+  results, and every row. CALIBRATION.md, "Jev off on the frozen refine_v2 set".
+- **Jev off at scale:** `experiments/classical/exio.py` runs Jev off on the public ExioNAICS dataset (Hugging Face,
+  13,669 descriptions, git-ignored), split into tune, a blind 2,000 matching Jev's E14 rows, and a blind 10,669.
+  Three switches from the course notes were spiked (`CLASSICAL_THEME_PREDICATES` kept; `CLASSICAL_SPLIT_VIEWS`
+  and `CLASSICAL_HEAD_CHECK` measured negative, off). Blind refine_techenabled and refine_shortmodern runs too.
+  CALIBRATION.md, "Jev off at scale".
+- **Jev off's learned decision and regression harness:** code acts when all three experts agree or when a
+  logistic regression over 19 code-computed features (`classical.decide`, weights learned by
+  `experiments/classical/learn_decision.py`) gives P(right) >= 0.60 (`CLASSICAL_DECISION`,
+  `CLASSICAL_ACT_PROBABILITY`, `CLASSICAL_DECISION_WEIGHTS`). The response's `classical.decision` and
+  `probability` carry it; the page shows it. `experiments/classical/regress.py` (baseline committed, aggregates
+  only) guards every change; ExioNAICS validation / sealed splits. Round 1 (13 features, bar 0.65): sealed 139 ->
+  144 label matches. Round 2 added six vagueness features (`CLASSICAL_DECISION_L2`; bar 0.60): dev 24 -> 30 right,
+  0 wrong; sealed 178 matches; no gold set gained a wrong code.
+- **Docs and pictures:** docs/HOW_THE_AGENT_NAVIGATES.md (the strip, the tree-search view, the Jev off pipeline,
+  the HVAC example, the algorithms and their sources); diagrams 07-jev-off-method and 08-how-agents-navigate;
+  screenshots in docs/media/jev-off-*.png.
+
 - **Open-source prep** (JEV-59): MIT licence (the Census files stay US Government works); a README
   written for outside readers, with what runs without a key and how the eval sets were made; a replay-mode
   demo (`docs/media/`: the live-assist, classify and lexicon GIFs and the full `demo.mp4`; `tools/record_demo.py`); CONTRIBUTING.md; a private vulnerability-reporting

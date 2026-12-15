@@ -43,7 +43,7 @@ export const STATUS_TEXT = {
 export const TOO_SHORT_TIP = "Add a few more words: say what the business does and for whom. Nothing is checked until the " +
   "description has at least three words.";
 
-// The two engines the toggle chooses between: today's assist (tree walk) and the refine cascade (E10).
+// The engines the toggle chooses between: today's assist (tree walk), the refine cascade (E10), and Jev off.
 export const ENGINES = {
   assist: { path: "/assist", minWords: 3, body: (text) => ({ description: text }),
             candidates: "Industries the tree walk ended on",
@@ -51,23 +51,64 @@ export const ENGINES = {
   refine: { path: "/refine/assist", minWords: 1, body: (text) => ({ description: text, variant: "cascade" }),
             candidates: "Industries the verify step judged",
             hint: "Type what the business does, or a term like SaaS; the check runs when you pause." },
+  // Jev off: three classical experts vote (search, the Census index, a best-first tree search); no model call.
+  classical: { path: "/classical/assist", minWords: 3, body: (text) => ({ description: text }),
+               candidates: "Industries the classical experts named",
+               hint: "Type at least three words; three classical experts vote when you pause (no model)." },
 };
+
+const pct = (x) => (x === null || x === undefined ? "–" : Math.round(x * 100) + "%");
+
+// The numbers row under the meter. Jev's methods show its completeness checks; Jev off has none (they are Jev
+// questions), so it shows each expert's vote instead, and says no model ran.
+export function factRows(r, engine) {
+  r = r || {};
+  const tail = [["calls", String(r.calls ?? "–")], ["time", r.seconds ? r.seconds.toFixed(2) + "s" : "–"]];
+  if (engine === "classical") {
+    const c = r.classical || {};
+    const v = c.votes || {};
+    return [["search", v.search || "–"], ["index", v.index || "–"], ["tree", v.tree || "–"],
+      ["specific words", c.specific_words ? String(c.specific_words.length) : "–"], tail[0],
+      ["model", "none (Jev off)"], tail[1]];
+  }
+  const c = r.checks || {};
+  return [
+    ["operations", pct(c.is_operations_text)], ["specific", pct(c.states_activity)],
+    ["customers", pct(c.states_customers)], ["one activity", pct(c.single_primary_activity)],
+    ["delivery", c.delivery_mode ? c.delivery_mode.choice.replace(/_/g, " ") : "–"], ...tail,
+  ];
+}
+
+// A candidate's number: Jev's probability, or under Jev off the experts that named it (Jev off's one probability,
+// the learned P(right), is for its candidate only and shows in the strip and the facts row).
+export function candidateValue(f) {
+  if (Array.isArray(f.votes)) return f.votes.length ? f.votes.join(" + ") : "no vote";
+  return pct(f.p);
+}
 
 // Refine mode's Submit: the refine result is the answer, with no second method. A code only when the result is
 // CODED (never from a status that failed the completeness checks) or the broker answered the pick-list.
-export function refineFinal(r, pick) {
+function localFinal(r, pick, source) {
   if (pick) return { gate: "auto_act", code: pick.code, title: null, source: "user_pick", reason: "The broker's answer." };
   if (r && r.status === "CODED" && r.naics) {
-    return { gate: "auto_act", code: r.naics, title: r.naics_title, source: "refine", reason: r.reason };
+    return { gate: "auto_act", code: r.naics, title: r.naics_title, source, reason: r.reason };
   }
   return { gate: "hold", code: null, title: null, source: null, reason: (r && r.reason) || "No code.",
            status: r ? r.status : null };
 }
 
+export const refineFinal = (r, pick) => localFinal(r, pick, "refine");
+
+// Jev off's Submit: the vote is the answer, with no model and no second method. A code only when all three
+// experts agreed (CODED) or the broker answered the pick-list.
+export const classicalFinal = (r, pick) => localFinal(r, pick, "classical");
+
 export function finalSummary(f) {
   if (f.gate === "auto_act") {
     const from = f.source === "user_pick" ? "from the broker's pick-list answer"
-      : f.source === "refine" ? "from the refine check (wide pick, then verify)" : "from the tree walk, checked by the hybrid";
+      : f.source === "refine" ? "from the refine check (wide pick, then verify)"
+      : f.source === "classical" ? "from Jev off: search, the Census index, and the tree search agreed"
+      : "from the tree walk, checked by the hybrid";
     return `${f.code} ${f.title || ""} · ${from}`.replace("  ", " ");
   }
   if (f.reason && f.status !== undefined) return `Held for review: ${f.reason} The submission still goes through.`;

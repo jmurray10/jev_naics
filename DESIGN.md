@@ -70,6 +70,75 @@ hard to recover from: NAICS files veterinary clinics under professional services
 On the blind held-out set, search alone found the right industry in its top 10 for only 8 of 16
 descriptions. The fallback rescued 7 of the other 8, each with an industry the walk added.
 
+### classical (Jev off: the same agent, no model; `mode: "classical"`)
+
+A demonstration baseline: the PEAS agent with its one model slot, action selection, filled by classical code
+instead of Jev (`classical.py`). Everything around that slot is unchanged: the same search builds the closed
+list, the same kind of code-owned hold acts when the code cannot decide, and no number is invented.
+
+1. **Three experts, each deterministic.** *Search*: the top full-text result. *Index*: among search's top 10,
+   the industry whose Census index entry (or title) the description holds most fully, by IDF mass, which is how a
+   person codes NAICS by hand; it abstains on a tie. *Tree*: a uniform-cost (best-first) search down the NAICS tree
+   from the 20 sectors, each node a TF-IDF vector of its subtree's Census text, each edge cost `-log` of a softmax
+   over the children's cosine similarity. Costs are non-negative on a tree, so the first industry reached is the
+   most probable path (Dijkstra's argument); nothing is pruned, and a test checks it against all 1,012 paths.
+2. **A unanimous vote.** Code acts only when all three name the same industry: Go-with-Majority at its strict
+   end. Before the vote, a description with fewer than 3 specific Census words holds as `too_vague`; after it, a
+   description that matches the agreed industry's own Census exclusion ("this activity is classified in ...")
+   holds as `misfit`, the classical counterpart of Jev's fit check.
+3. **What it reports.** Each expert's vote, the specific words, the tree path, the closest exclusion, and the
+   learned check's P(right): a logistic regression over features code computes, weights learned on the evals
+   (CALIBRATION.md, "The learned decision"). Code acts when all three agree, or when that P clears its bar. No fit
+   probability and no model.
+
+Measured for its first version (CALIBRATION.md, "Jev off"; the refinements and the learned check below came after):
+on the 93 cases both ran, 26 right, 65 held, 1 wrong, against the hybrid's
+90 right, 2 held, 0 wrong. The structure keeps most errors out by holding; the two errors it let through are the
+same failure, correlated experts. All three read the same words, so "software for insurance agencies" and a
+CrossFit gym's "in-house" (read as housing) fooled all three at once. Use it to show what Jev adds, not in
+production.
+
+**On Live assist** (`POST /v1/classical/assist`, the tab's "Jev off" method) the same vote drives the meter
+with no model: all three agree, `CODED`; too vague, no match, or experts that do not even share a sector,
+`NEEDS_INFO` with one fixed tip; a split on a pair the assist already has a question for, `AMBIGUOUS` with that
+pick-list; any other split, `PARTIAL` at the deepest level the named codes share. Submit takes the vote (or the
+broker's pick-list answer) as the answer, with no tree-first call, so the whole tab runs model-free. The facts row
+shows each expert's vote in place of Jev's checks. On the assist dev set: 7 of 11 clear cases coded right and one
+settled by the pick-list, 13 of 14 revenue or generic texts `NEEDS_INFO`, 1 wrong (conf-sw), 0 calls
+(CALIBRATION.md, "Jev off on Live assist").
+
+**Showing the loop** (`frontend/js/flow.js`). Each result on both tabs draws the PEAS loop as five boxes from
+the response alone: Environment, Sensors, Decide, Gates, Actuator. Decide is marked as the one swappable slot.
+The gates are listed in the order code checks them: for Jev off, and for the assist, whose order is known, the
+gates before the one that held show as passed and the ones after as not reached. Classify with Jev returns only
+the hold reason, not the order its gates ran in, so a hold there marks the gate that fired and claims nothing
+about the others. With Jev off the response also carries `classical.tree_search`: for each level of the
+uniform-cost search, the node on the path and up to two other nodes it expanded at that depth, each with its five
+most probable children and their edge probabilities, the child it took, the path's probability so far, and the
+number of nodes expanded out of the whole tree. The page draws it like Jev's tree walk. Every number is the
+search's own.
+
+**Two refinements, both classical** (CALIBRATION.md, "Jev off refinements"). A sensor reads a word the Census
+text lacks as the Census word it abbreviates: binary search over the sorted vocabulary finds the prefix matches
+and the Lesk algorithm picks the sense by overlap with the rest of the description, so "vet" beside "small
+animals" is read as veterinary, and every expert reads it. No clear sense, no reading. On Live assist, when two
+experts agree and every named code shares a subsector, the broker gets an experts' pick-list over the codes'
+official titles, ordered by Go-with-Weighted-Majority weights learned on the dev evals; the broker's answer is
+the code. Classify still acts only on a unanimous vote.
+
+**The theme check** (CALIBRATION.md, "The theme check"). Three experts that read the same words can agree on a
+wrong answer: "install hvac for residential houses" voted 721310 Rooming and Boarding Houses, because
+"residential" and "houses" together outweigh "hvac". The fix is a fit check from semantic role labeling: the
+theme is the description up to its first role word (the activity and what it acts on), and a unanimous pick
+whose Census text covers less than `CLASSICAL_THEME_MIN_COVERAGE` of the theme's specific-word IDF holds as
+`misfit` (`classical.vetoed_by: "theme"`). On Live assist the broker is then offered the closed list's industries
+that do cover the theme. With it the dev sets have no wrong code. It is a pattern, not a parse: a description that
+leads with its customer puts the activity after the first role word.
+
+![Jev off pipeline](docs/diagrams/07-jev-off-method.png)
+
+Pictures of the strip, the tree-search view, and the HVAC example: docs/HOW_THE_AGENT_NAVIGATES.md.
+
 ### refine (experimental: wide pick, then verify; `/v1/refine/assist`)
 
 Built and measured in `experiments/EXPERIMENT.md` (E9 to E16). It is a fourth method, not a replacement: nothing above changed.
@@ -104,7 +173,8 @@ per call (the wide call carries every industry). What the evidence supports and 
 |---|---|
 | `too_vague` | The description is too vague, or mixes unrelated businesses |
 | `low_probability` | The pick is under the bar, or there was only one candidate |
-| `misfit` | Jev's best industry does not describe this business |
+| `misfit` | Jev's best industry does not describe this business (classical: the description matches what the Census says the agreed industry is not) |
+| `no_consensus` | classical only: the three experts did not all name the same industry, or search found one |
 | `no_match` | Search found no industry whose official words match (search only) |
 | `invalid_answer` | An answer was missing, NaN, or out of range |
 | `service_error` | The database, TypeSafe, or a recording was unavailable |

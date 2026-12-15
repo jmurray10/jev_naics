@@ -69,7 +69,7 @@ The API can be hosted as a shared internal service, so network isolation is neve
   and the Compose health check call it with no header), `/v1/naics/reference` (the public Census
   export; it has no unversioned copy), and the Swagger and ReDoc pages (`/docs`, `/docs/oauth2-redirect`, `/redoc`, `/openapi.json`). Everything that calls Jev (classify, consensus, triage,
   tree-first, assist, refine/assist, finalize) and every lookup that reads the database or the eval set
-  (`/naics/search`, `/naics/{code}`, `/naics`, `/evals`) needs a key. `backend/tests/test_auth.py`
+  (`/naics/search`, `/naics/{code}`, `/naics`, `/evals`, and Jev off's `/classical/assist`) needs a key. `backend/tests/test_auth.py`
   calls every served route without a key, including any left out of the OpenAPI schema, and fails on
   any new route left open.
 - **Logs.** Each service key is redacted from log messages, like the TypeSafe key.

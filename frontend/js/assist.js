@@ -1,14 +1,14 @@
 import {
-  ENGINES, ResultCache, norm, STATUS_TEXT, TOO_SHORT_TIP, describedCode, finalSummary, meter, nextShown, refineFinal,
-  readingLine, shouldCall, tooShort, viewKey,
+  ENGINES, ResultCache, norm, STATUS_TEXT, TOO_SHORT_TIP, candidateValue, classicalFinal, describedCode, factRows,
+  finalSummary, meter, nextShown, refineFinal, readingLine, shouldCall, tooShort, viewKey,
 } from "./assist-view.js";
+import { agentFlow, renderFlow, renderTreeSearch } from "./flow.js";
 
 // Live assist: on a typing pause, ask /v1/assist how specific a code the text supports, show the meter, the
 // one missing thing, and a pick-list between confused codes. Submit calls /v1/finalize; it is never blocked.
 // Text goes in via textContent only. An assist error hides the meter quietly; the broker never sees it.
 
 const $ = (id) => document.getElementById(id);
-const pct = (x) => (x === null || x === undefined ? "–" : Math.round(x * 100) + "%");
 const PAUSE_MS = 700;
 
 function el(tag, cls, text) {
@@ -39,7 +39,7 @@ let lastSent = "";
 let lastText = ""; // the text `last` was computed for
 let last = null; // the last result shown; kept until a newer one arrives
 let shownKey = "";
-const caches = { assist: new ResultCache(50), refine: new ResultCache(50) }; // one per method; no call when reused
+const caches = { assist: new ResultCache(50), refine: new ResultCache(50), classical: new ResultCache(50) }; // one per method; no call when reused
 let engine = "assist"; // the method the toggle chose: ENGINES in assist-view.js
 const official = new Map(); // code -> its official text (GET /v1/naics/{code}, no model call)
 let describedShown = null;
@@ -49,15 +49,11 @@ let pick = null; // the broker's pick-list answer: { picklist_id, code }
 
 // The numbers under the meter: the same spans every time, only their text changes (no layout shift).
 function renderFacts(r) {
-  const c = r.checks || {};
-  const facts = [
-    ["operations", pct(c.is_operations_text)], ["specific", pct(c.states_activity)],
-    ["customers", pct(c.states_customers)], ["one activity", pct(c.single_primary_activity)],
-    ["delivery", c.delivery_mode ? c.delivery_mode.choice.replace(/_/g, " ") : "–"],
-    ["calls", r.calls ?? "–"], ["time", r.seconds ? r.seconds.toFixed(2) + "s" : "–"],
-  ];
+  const facts = factRows(r, engine);
   const box = $("assistFacts");
-  if (box.children.length !== facts.length) {
+  const labels = facts.map(([k]) => k).join("|");
+  if (box.dataset.labels !== labels) { // a different method's row: rebuild it once
+    box.dataset.labels = labels;
     box.replaceChildren(...facts.map(([k]) => {
       const span = el("span", "", k + " ");
       span.append(el("b"));
@@ -68,7 +64,7 @@ function renderFacts(r) {
   const cands = r.candidates || [];
   for (const row of $("assistCands").children) {
     const f = cands.find((c) => c.code === row.dataset.code);
-    if (f) row.lastChild.textContent = pct(f.p);
+    if (f) row.lastChild.textContent = candidateValue(f);
   }
 }
 
@@ -143,6 +139,7 @@ function reset() {
   $("assistCands").replaceChildren();
   renderFacts({});
   renderOfficial(null);
+  renderAgent(null);
   $("assistFinal").hidden = true;
 }
 
@@ -190,11 +187,30 @@ function render(incoming) {
     $("assistCands").replaceChildren(...cands.map((f) => {
       const row = el("div", "finalist" + (f.code === r.naics ? " picked" : ""));
       row.dataset.code = f.code;
-      row.append(el("code", "", f.code), el("span", "", f.title), el("span", "num", pct(f.p)));
+      row.append(el("code", "", f.code), el("span", "", f.title), el("span", "num", candidateValue(f)));
       return row;
     }));
   }
   renderFacts(r);
+  renderAgent(r);
+}
+
+// The PEAS strip under the assist, and (Jev off) how its tree expert navigated. Redrawn only on a new view.
+let treeShown = null;
+function renderAgent(r) {
+  const words = $("assistText").value.split(/\s+/).filter(Boolean).length;
+  const f = r && r.status !== "ERROR" ? agentFlow(r, { surface: "assist", engine, words }) : null;
+  $("assistFlowCard").hidden = !f;
+  $("assistFlowNote").textContent = !f ? "" : f.jev
+    ? "Code owns every gate and the status; Jev answered the highlighted slot."
+    : "No model ran. The same agent, with its one swappable slot filled by three classical experts.";
+  renderFlow($("assistFlow"), f);
+  const ts = f && r.classical ? r.classical.tree_search : null;
+  $("assistTreeWrap").hidden = !ts;
+  if (ts !== treeShown) {
+    treeShown = ts;
+    renderTreeSearch($("assistTree"), ts);
+  }
 }
 
 async function evaluate() {
@@ -226,18 +242,19 @@ async function evaluate() {
   }
 }
 
-// Refine mode: Submit answers from the refine result itself (no tree-first call). If the text changed since the
-// last check, it is checked first. A hold still lets the submission through.
-async function submitRefine(text, out) {
+// Refine and Jev off: Submit answers from the method's own result (no tree-first call, so Jev off stays
+// model-free). If the text changed since the last check, it is checked first. A hold still lets it through.
+async function submitLocal(text, out) {
   let r = last && norm(lastText) === norm(text) ? last : null;
-  if (!r) r = caches.refine.get(text) || (tooShort(text, minWords()) ? { status: "TOO_SHORT", reason: TOO_SHORT_TIP }
-    : await post(ENGINES.refine.path, ENGINES.refine.body(text)));
-  caches.refine.set(text, r);
-  const f = refineFinal(r, pick);
+  if (!r) r = caches[engine].get(text) || (tooShort(text, minWords()) ? { status: "TOO_SHORT", reason: TOO_SHORT_TIP }
+    : await post(ENGINES[engine].path, ENGINES[engine].body(text)));
+  caches[engine].set(text, r);
+  const f = engine === "classical" ? classicalFinal(r, pick) : refineFinal(r, pick);
   out.hidden = false;
   out.className = "card final " + (f.gate === "auto_act" ? "act" : "hold");
+  const method = engine === "classical" ? "Jev off (no model)" : "refine";
   out.replaceChildren(el("p", "final-title", finalSummary(f)), el("p", "muted small",
-    `Method: refine · calls: ${r.calls ?? 0} · status at submit: ${r.status}`));
+    `Method: ${method} · calls: ${r.calls ?? 0} · status at submit: ${r.status}`));
 }
 
 async function submit() {
@@ -248,7 +265,7 @@ async function submit() {
   button.textContent = "Finalizing…";
   const out = $("assistFinal");
   try {
-    if (engine === "refine") return await submitRefine(text, out);
+    if (engine === "refine" || engine === "classical") return await submitLocal(text, out);
     const f = await post("/finalize", pick ? { description: text, user_pick: pick } : { description: text });
     out.hidden = false;
     out.className = "card final " + (f.gate === "auto_act" ? "act" : "hold");
@@ -277,11 +294,15 @@ export function initAssist() {
     if (tooShort($("assistText").value, minWords())) return (reset(), showTooShort($("assistText").value));
     timer = setTimeout(evaluate, PAUSE_MS);
   });
-  $("assistEngine").addEventListener("change", () => {
-    engine = $("assistEngine").value;
+  $("assistEngine").addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+    if (!button || button.dataset.engine === engine) return;
+    engine = button.dataset.engine;
+    for (const b of $("assistEngine").querySelectorAll("button")) b.setAttribute("aria-checked", String(b === button));
     $("assistCandsTitle").textContent = ENGINES[engine].candidates;
     $("assistLabel").textContent = hint();
     reset(); // the other method's result is not this method's
+    renderFacts({}); // this method's numbers row (Jev off shows votes, not Jev's checks), as dashes
     const text = $("assistText").value;
     if (tooShort(text, minWords())) return showTooShort(text);
     clearTimeout(timer);

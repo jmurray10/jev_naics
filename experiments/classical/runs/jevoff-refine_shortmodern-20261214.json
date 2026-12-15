@@ -1,0 +1,3818 @@
+{
+ "set": "refine_shortmodern",
+ "sha256": "e80e6e3bd4188d89",
+ "before": [
+  {
+   "id": "single-01",
+   "kind": "single_word",
+   "gold": "238220",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "238220",
+     "index": "423730",
+     "tree": "238220"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "single-02",
+   "kind": "single_word",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "513210",
+     "index": null,
+     "tree": "513210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "single-03",
+   "kind": "single_word",
+   "gold": "518210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "518210",
+     "index": "518210",
+     "tree": "518210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "single-04",
+   "kind": "single_word",
+   "gold": "518210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "518210",
+     "index": "518210",
+     "tree": "518210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "single-05",
+   "kind": "single_word",
+   "gold": "541211",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "541219",
+     "index": "541219",
+     "tree": "541219"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "single-06",
+   "kind": "single_word",
+   "gold": "561330",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "561330",
+     "index": null,
+     "tree": "561330"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "single-07",
+   "kind": "single_word",
+   "gold": "485310",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "485310",
+     "index": "485310",
+     "tree": "485320"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "single-08",
+   "kind": "single_word",
+   "gold": "531120",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "531120",
+     "index": null,
+     "tree": "531120"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "single-09",
+   "kind": "single_word",
+   "gold": "812990",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "812990",
+     "index": null,
+     "tree": "221210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "single-10",
+   "kind": "single_word",
+   "gold": "621512",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "621512",
+     "index": "621512",
+     "tree": "621512"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "single-11",
+   "kind": "single_word",
+   "gold": "238220",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "423720",
+     "index": "238220",
+     "tree": "423720"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "single-12",
+   "kind": "single_word",
+   "gold": "238160",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "238160",
+     "index": "238160",
+     "tree": "238160"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "single-13",
+   "kind": "single_word",
+   "gold": "561622",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "561622",
+     "index": "561622",
+     "tree": "561622"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "single-14",
+   "kind": "single_word",
+   "gold": "621340",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "621340",
+     "index": null,
+     "tree": "221210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "single-15",
+   "kind": "single_word",
+   "gold": "621210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "621210",
+     "index": null,
+     "tree": "621210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "single-16",
+   "kind": "single_word",
+   "gold": "312130",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "312130",
+     "index": null,
+     "tree": "312130"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "single-17",
+   "kind": "single_word",
+   "gold": "312120",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "312120",
+     "index": "312120",
+     "tree": "312120"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "single-18",
+   "kind": "single_word",
+   "gold": "488410",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "488410",
+     "index": "488410",
+     "tree": "237130"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "single-19",
+   "kind": "single_word",
+   "gold": "621391",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "621391",
+     "index": "621391",
+     "tree": "621391"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "single-20",
+   "kind": "single_word",
+   "gold": "621210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "621210",
+     "index": "621210",
+     "tree": "621210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "two-01",
+   "kind": "two_word",
+   "gold": "459991",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "459991",
+     "index": "459991",
+     "tree": "459991"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "two-02",
+   "kind": "two_word",
+   "gold": "713990",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "721310",
+     "index": "713990",
+     "tree": "721310"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "two-03",
+   "kind": "two_word",
+   "gold": "722330",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "722330",
+     "index": "722330",
+     "tree": "722330"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "two-04",
+   "kind": "two_word",
+   "gold": "812910",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "812910",
+     "index": "812910",
+     "tree": "812910"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "two-05",
+   "kind": "two_word",
+   "gold": "518210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "493120",
+     "index": "518210",
+     "tree": "518210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "two-06",
+   "kind": "two_word",
+   "gold": "811192",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "811192",
+     "index": "811192",
+     "tree": "811192"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "two-07",
+   "kind": "two_word",
+   "gold": "561710",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "561710",
+     "index": "115112",
+     "tree": "561710"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "two-08",
+   "kind": "two_word",
+   "gold": "541213",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "541213",
+     "index": "541213",
+     "tree": "541213"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "two-09",
+   "kind": "two_word",
+   "gold": "812990",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "812990",
+     "index": "812990",
+     "tree": "812990"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "two-10",
+   "kind": "two_word",
+   "gold": "621910",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "621910",
+     "index": "621910",
+     "tree": "621910"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "two-11",
+   "kind": "two_word",
+   "gold": "713990",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "713910",
+     "index": "713990",
+     "tree": "713910"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "two-12",
+   "kind": "two_word",
+   "gold": "812990",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "541921",
+     "index": "812990",
+     "tree": "551114"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "two-13",
+   "kind": "two_word",
+   "gold": "492210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "492210",
+     "index": "492210",
+     "tree": "492210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "two-14",
+   "kind": "two_word",
+   "gold": "812199",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "812199",
+     "index": "812199",
+     "tree": "812199"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "modern-01",
+   "kind": "modern_multiword",
+   "gold": "485310",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "485310",
+     "index": "485310",
+     "tree": "518210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "modern-02",
+   "kind": "modern_multiword",
+   "gold": "516210",
+   "hold": false,
+   "classify": {
+    "gate": "auto_act",
+    "code": "516210",
+    "hold_reason": null,
+    "votes": {
+     "search": "516210",
+     "index": "516210",
+     "tree": "516210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "right"
+   },
+   "assist": {
+    "status": "CODED",
+    "code": "516210",
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "right"
+   }
+  },
+  {
+   "id": "modern-03",
+   "kind": "modern_multiword",
+   "gold": "711510",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "459210",
+     "index": "513130",
+     "tree": "711510"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "modern-04",
+   "kind": "modern_multiword",
+   "gold": "531120",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "561431",
+     "index": null,
+     "tree": "551114"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "modern-05",
+   "kind": "modern_multiword",
+   "gold": "492210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "492210",
+     "index": "492210",
+     "tree": "518210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "modern-06",
+   "kind": "modern_multiword",
+   "gold": "518210",
+   "hold": false,
+   "classify": {
+    "gate": "auto_act",
+    "code": "518210",
+    "hold_reason": null,
+    "votes": {
+     "search": "518210",
+     "index": "518210",
+     "tree": "518210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "right"
+   },
+   "assist": {
+    "status": "CODED",
+    "code": "518210",
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "right"
+   }
+  },
+  {
+   "id": "modern-07",
+   "kind": "modern_multiword",
+   "gold": "523160",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "523210",
+     "index": "523910",
+     "tree": "523160"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "PARTIAL",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "modern-08",
+   "kind": "modern_multiword",
+   "gold": "518210",
+   "hold": false,
+   "classify": {
+    "gate": "auto_act",
+    "code": "518210",
+    "hold_reason": null,
+    "votes": {
+     "search": "518210",
+     "index": "518210",
+     "tree": "518210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "right"
+   },
+   "assist": {
+    "status": "CODED",
+    "code": "518210",
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "right"
+   }
+  },
+  {
+   "id": "modern-09",
+   "kind": "modern_multiword",
+   "gold": "459991",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "459991",
+     "index": "459991",
+     "tree": "425120"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "AMBIGUOUS",
+    "code": null,
+    "picklist": [
+     "425120",
+     "459991"
+    ],
+    "picklist_id": "make_or_resell",
+    "outcome": "picklist_has_gold"
+   }
+  },
+  {
+   "id": "modern-10",
+   "kind": "modern_multiword",
+   "gold": "722330",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "312120",
+     "index": "312120",
+     "tree": "711320"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "modern-11",
+   "kind": "modern_multiword",
+   "gold": "812910",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "812910",
+     "index": "812910",
+     "tree": "513210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "modern-12",
+   "kind": "modern_multiword",
+   "gold": "336411",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "336411",
+     "index": "336411",
+     "tree": "533110"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "modern-13",
+   "kind": "modern_multiword",
+   "gold": "713990",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "541850",
+     "index": "236220",
+     "tree": "236220"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "modern-14",
+   "kind": "modern_multiword",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "513210",
+     "index": "321991",
+     "tree": "518210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "hold-01",
+   "kind": "must_hold",
+   "gold": null,
+   "hold": true,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "541618",
+     "index": null,
+     "tree": null
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_ok"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_ok"
+   }
+  },
+  {
+   "id": "hold-02",
+   "kind": "must_hold",
+   "gold": null,
+   "hold": true,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "541340",
+     "index": "561612",
+     "tree": "611710"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_ok"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_ok"
+   }
+  },
+  {
+   "id": "hold-03",
+   "kind": "must_hold",
+   "gold": null,
+   "hold": true,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_match",
+    "votes": {
+     "search": null,
+     "index": null,
+     "tree": null
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_ok"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_ok"
+   }
+  },
+  {
+   "id": "hold-04",
+   "kind": "must_hold",
+   "gold": null,
+   "hold": true,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "624410",
+     "index": null,
+     "tree": null
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_ok"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_ok"
+   }
+  },
+  {
+   "id": "hold-05",
+   "kind": "must_hold",
+   "gold": null,
+   "hold": true,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "325412",
+     "index": "325412",
+     "tree": "425120"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_ok"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_ok"
+   }
+  },
+  {
+   "id": "hold-06",
+   "kind": "must_hold",
+   "gold": null,
+   "hold": true,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "457210",
+     "index": "457210",
+     "tree": "221210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_ok"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_ok"
+   }
+  },
+  {
+   "id": "hold-07",
+   "kind": "must_hold",
+   "gold": null,
+   "hold": true,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "551112",
+     "index": "551112",
+     "tree": "551112"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_ok"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_ok"
+   }
+  },
+  {
+   "id": "hold-08",
+   "kind": "must_hold",
+   "gold": null,
+   "hold": true,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "711190",
+     "index": "711120",
+     "tree": "551111"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_ok"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_ok"
+   }
+  },
+  {
+   "id": "hold-09",
+   "kind": "must_hold",
+   "gold": null,
+   "hold": true,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "523160",
+     "index": null,
+     "tree": "523160"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_ok"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_ok"
+   }
+  },
+  {
+   "id": "hold-10",
+   "kind": "must_hold",
+   "gold": null,
+   "hold": true,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "711211",
+     "index": "813410",
+     "tree": "713910"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_ok"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_ok"
+   }
+  },
+  {
+   "id": "hold-11",
+   "kind": "must_hold",
+   "gold": null,
+   "hold": true,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "561320",
+     "index": "561320",
+     "tree": "722320"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_ok"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_ok"
+   }
+  },
+  {
+   "id": "hold-12",
+   "kind": "must_hold",
+   "gold": null,
+   "hold": true,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "611410",
+     "index": "813910",
+     "tree": "611420"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_ok"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_ok"
+   }
+  },
+  {
+   "id": "control-01",
+   "kind": "control_plain",
+   "gold": "311811",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "311812",
+     "index": "311812",
+     "tree": "425120"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "AMBIGUOUS",
+    "code": null,
+    "picklist": [
+     "311812",
+     "425120"
+    ],
+    "picklist_id": "make_or_resell",
+    "outcome": "picklist_no_gold"
+   }
+  },
+  {
+   "id": "control-02",
+   "kind": "control_plain",
+   "gold": "811191",
+   "hold": false,
+   "classify": {
+    "gate": "auto_act",
+    "code": "811191",
+    "hold_reason": null,
+    "votes": {
+     "search": "811191",
+     "index": "811191",
+     "tree": "811191"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "right"
+   },
+   "assist": {
+    "status": "CODED",
+    "code": "811191",
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "right"
+   }
+  },
+  {
+   "id": "control-03",
+   "kind": "control_plain",
+   "gold": "611110",
+   "hold": false,
+   "classify": {
+    "gate": "auto_act",
+    "code": "611110",
+    "hold_reason": null,
+    "votes": {
+     "search": "611110",
+     "index": "611110",
+     "tree": "611110"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "right"
+   },
+   "assist": {
+    "status": "CODED",
+    "code": "611110",
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "right"
+   }
+  },
+  {
+   "id": "control-04",
+   "kind": "control_plain",
+   "gold": "112120",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "112120",
+     "index": "112120",
+     "tree": "112420"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "PARTIAL",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "control-05",
+   "kind": "control_plain",
+   "gold": "238320",
+   "hold": false,
+   "classify": {
+    "gate": "auto_act",
+    "code": "238320",
+    "hold_reason": null,
+    "votes": {
+     "search": "238320",
+     "index": "238320",
+     "tree": "238320"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "right"
+   },
+   "assist": {
+    "status": "CODED",
+    "code": "238320",
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "right"
+   }
+  },
+  {
+   "id": "control-06",
+   "kind": "control_plain",
+   "gold": "541110",
+   "hold": false,
+   "classify": {
+    "gate": "auto_act",
+    "code": "541110",
+    "hold_reason": null,
+    "votes": {
+     "search": "541110",
+     "index": "541110",
+     "tree": "541110"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "right"
+   },
+   "assist": {
+    "status": "CODED",
+    "code": "541110",
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "right"
+   }
+  },
+  {
+   "id": "control-07",
+   "kind": "control_plain",
+   "gold": "812112",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "812112",
+     "index": "325620",
+     "tree": "812112"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "control-08",
+   "kind": "control_plain",
+   "gold": "623110",
+   "hold": false,
+   "classify": {
+    "gate": "auto_act",
+    "code": "623110",
+    "hold_reason": null,
+    "votes": {
+     "search": "623110",
+     "index": "623110",
+     "tree": "623110"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "right"
+   },
+   "assist": {
+    "status": "CODED",
+    "code": "623110",
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "right"
+   }
+  },
+  {
+   "id": "control-09",
+   "kind": "control_plain",
+   "gold": "721110",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "531120",
+     "index": "531120",
+     "tree": "721110"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "control-10",
+   "kind": "control_plain",
+   "gold": "332710",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "332710",
+     "index": "332710",
+     "tree": "722513"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "control-11",
+   "kind": "control_plain",
+   "gold": "713940",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "713940",
+     "index": "812990",
+     "tree": "713940"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "control-12",
+   "kind": "control_plain",
+   "gold": "812220",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "812220",
+     "index": "561730",
+     "tree": "812220"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  }
+ ],
+ "after": [
+  {
+   "id": "single-01",
+   "kind": "single_word",
+   "gold": "238220",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "238220",
+     "index": "423730",
+     "tree": "238220"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "single-02",
+   "kind": "single_word",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "513210",
+     "index": null,
+     "tree": "513210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "single-03",
+   "kind": "single_word",
+   "gold": "518210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "518210",
+     "index": "518210",
+     "tree": "518210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "single-04",
+   "kind": "single_word",
+   "gold": "518210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "518210",
+     "index": "518210",
+     "tree": "518210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "single-05",
+   "kind": "single_word",
+   "gold": "541211",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "541219",
+     "index": "541219",
+     "tree": "541219"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "single-06",
+   "kind": "single_word",
+   "gold": "561330",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "561330",
+     "index": null,
+     "tree": "561330"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "single-07",
+   "kind": "single_word",
+   "gold": "485310",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "485310",
+     "index": "485310",
+     "tree": "485320"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "single-08",
+   "kind": "single_word",
+   "gold": "531120",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "531120",
+     "index": null,
+     "tree": "531120"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "single-09",
+   "kind": "single_word",
+   "gold": "812990",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "812990",
+     "index": null,
+     "tree": "221210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "single-10",
+   "kind": "single_word",
+   "gold": "621512",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "621512",
+     "index": "621512",
+     "tree": "621512"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "single-11",
+   "kind": "single_word",
+   "gold": "238220",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "423720",
+     "index": "238220",
+     "tree": "423720"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "single-12",
+   "kind": "single_word",
+   "gold": "238160",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "238160",
+     "index": "238160",
+     "tree": "238160"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "single-13",
+   "kind": "single_word",
+   "gold": "561622",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "561622",
+     "index": "561622",
+     "tree": "561622"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "single-14",
+   "kind": "single_word",
+   "gold": "621340",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "621340",
+     "index": null,
+     "tree": "221210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "single-15",
+   "kind": "single_word",
+   "gold": "621210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "621210",
+     "index": null,
+     "tree": "621210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "single-16",
+   "kind": "single_word",
+   "gold": "312130",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "312130",
+     "index": null,
+     "tree": "312130"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "single-17",
+   "kind": "single_word",
+   "gold": "312120",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "312120",
+     "index": "312120",
+     "tree": "312120"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "single-18",
+   "kind": "single_word",
+   "gold": "488410",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "488410",
+     "index": "488410",
+     "tree": "237130"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "single-19",
+   "kind": "single_word",
+   "gold": "621391",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "621391",
+     "index": "621391",
+     "tree": "621391"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "single-20",
+   "kind": "single_word",
+   "gold": "621210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "621210",
+     "index": "621210",
+     "tree": "621210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "two-01",
+   "kind": "two_word",
+   "gold": "459991",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "459991",
+     "index": "459991",
+     "tree": "459991"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "two-02",
+   "kind": "two_word",
+   "gold": "713990",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "721310",
+     "index": "713990",
+     "tree": "721310"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "two-03",
+   "kind": "two_word",
+   "gold": "722330",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "722330",
+     "index": "722330",
+     "tree": "722330"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "two-04",
+   "kind": "two_word",
+   "gold": "812910",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "812910",
+     "index": "812910",
+     "tree": "812910"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "two-05",
+   "kind": "two_word",
+   "gold": "518210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "493120",
+     "index": "518210",
+     "tree": "518210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "two-06",
+   "kind": "two_word",
+   "gold": "811192",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "811192",
+     "index": "811192",
+     "tree": "811192"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "two-07",
+   "kind": "two_word",
+   "gold": "561710",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "561710",
+     "index": "115112",
+     "tree": "561710"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "two-08",
+   "kind": "two_word",
+   "gold": "541213",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "541213",
+     "index": "541213",
+     "tree": "541213"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "two-09",
+   "kind": "two_word",
+   "gold": "812990",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "812990",
+     "index": "812990",
+     "tree": "812990"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "two-10",
+   "kind": "two_word",
+   "gold": "621910",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "621910",
+     "index": "621910",
+     "tree": "621910"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "two-11",
+   "kind": "two_word",
+   "gold": "713990",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "713910",
+     "index": "713990",
+     "tree": "713910"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "two-12",
+   "kind": "two_word",
+   "gold": "812990",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "541921",
+     "index": "812990",
+     "tree": "551114"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "two-13",
+   "kind": "two_word",
+   "gold": "492210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "492210",
+     "index": "492210",
+     "tree": "492210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "two-14",
+   "kind": "two_word",
+   "gold": "812199",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "812199",
+     "index": "812199",
+     "tree": "812199"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "modern-01",
+   "kind": "modern_multiword",
+   "gold": "485310",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "485310",
+     "index": "485310",
+     "tree": "518210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "modern-02",
+   "kind": "modern_multiword",
+   "gold": "516210",
+   "hold": false,
+   "classify": {
+    "gate": "auto_act",
+    "code": "516210",
+    "hold_reason": null,
+    "votes": {
+     "search": "516210",
+     "index": "516210",
+     "tree": "516210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "right"
+   },
+   "assist": {
+    "status": "CODED",
+    "code": "516210",
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "right"
+   }
+  },
+  {
+   "id": "modern-03",
+   "kind": "modern_multiword",
+   "gold": "711510",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "459210",
+     "index": "513130",
+     "tree": "711510"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "modern-04",
+   "kind": "modern_multiword",
+   "gold": "531120",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "561431",
+     "index": null,
+     "tree": "551114"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "modern-05",
+   "kind": "modern_multiword",
+   "gold": "492210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "492210",
+     "index": "492210",
+     "tree": "449210"
+    },
+    "readings": [
+     {
+      "typed": "app",
+      "read": [
+       "appliances"
+      ],
+      "overlap": 6.5182,
+      "runner_up": 4.0293
+     }
+    ],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "modern-06",
+   "kind": "modern_multiword",
+   "gold": "518210",
+   "hold": false,
+   "classify": {
+    "gate": "auto_act",
+    "code": "518210",
+    "hold_reason": null,
+    "votes": {
+     "search": "518210",
+     "index": "518210",
+     "tree": "518210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "right"
+   },
+   "assist": {
+    "status": "CODED",
+    "code": "518210",
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "right"
+   }
+  },
+  {
+   "id": "modern-07",
+   "kind": "modern_multiword",
+   "gold": "523160",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "523210",
+     "index": "523910",
+     "tree": "523160"
+    },
+    "readings": [
+     {
+      "typed": "crypto",
+      "read": [
+       "cryptocurrency"
+      ],
+      "overlap": 11.6325,
+      "runner_up": 0.0
+     }
+    ],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "PARTIAL",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "modern-08",
+   "kind": "modern_multiword",
+   "gold": "518210",
+   "hold": false,
+   "classify": {
+    "gate": "auto_act",
+    "code": "518210",
+    "hold_reason": null,
+    "votes": {
+     "search": "518210",
+     "index": "518210",
+     "tree": "518210"
+    },
+    "readings": [
+     {
+      "typed": "app",
+      "read": [
+       "applications"
+      ],
+      "overlap": 12.0139,
+      "runner_up": 5.7874
+     }
+    ],
+    "vetoed_by": null,
+    "outcome": "right"
+   },
+   "assist": {
+    "status": "CODED",
+    "code": "518210",
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "right"
+   }
+  },
+  {
+   "id": "modern-09",
+   "kind": "modern_multiword",
+   "gold": "459991",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "459991",
+     "index": "459991",
+     "tree": "457210"
+    },
+    "readings": [
+     {
+      "typed": "cig",
+      "read": [
+       "cigarette"
+      ],
+      "overlap": 12.1957,
+      "runner_up": 0.0
+     }
+    ],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "PARTIAL",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "modern-10",
+   "kind": "modern_multiword",
+   "gold": "722330",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "312120",
+     "index": "312120",
+     "tree": "711320"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "modern-11",
+   "kind": "modern_multiword",
+   "gold": "812910",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "812910",
+     "index": "812910",
+     "tree": "513210"
+    },
+    "readings": [
+     {
+      "typed": "app",
+      "read": [
+       "applications"
+      ],
+      "overlap": 13.669,
+      "runner_up": 7.1865
+     }
+    ],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "modern-12",
+   "kind": "modern_multiword",
+   "gold": "336411",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "336411",
+     "index": "336411",
+     "tree": "533110"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "modern-13",
+   "kind": "modern_multiword",
+   "gold": "713990",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "541850",
+     "index": "236220",
+     "tree": "236220"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "modern-14",
+   "kind": "modern_multiword",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "513210",
+     "index": "513210",
+     "tree": "518210"
+    },
+    "readings": [
+     {
+      "typed": "app",
+      "read": [
+       "applications"
+      ],
+      "overlap": 6.6449,
+      "runner_up": 3.3362
+     }
+    ],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "PARTIAL",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "hold-01",
+   "kind": "must_hold",
+   "gold": null,
+   "hold": true,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "541618",
+     "index": null,
+     "tree": null
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_ok"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_ok"
+   }
+  },
+  {
+   "id": "hold-02",
+   "kind": "must_hold",
+   "gold": null,
+   "hold": true,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "541340",
+     "index": "561612",
+     "tree": "611710"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_ok"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_ok"
+   }
+  },
+  {
+   "id": "hold-03",
+   "kind": "must_hold",
+   "gold": null,
+   "hold": true,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_match",
+    "votes": {
+     "search": null,
+     "index": null,
+     "tree": null
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_ok"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_ok"
+   }
+  },
+  {
+   "id": "hold-04",
+   "kind": "must_hold",
+   "gold": null,
+   "hold": true,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "624410",
+     "index": null,
+     "tree": null
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_ok"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_ok"
+   }
+  },
+  {
+   "id": "hold-05",
+   "kind": "must_hold",
+   "gold": null,
+   "hold": true,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "325412",
+     "index": "325412",
+     "tree": "425120"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_ok"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_ok"
+   }
+  },
+  {
+   "id": "hold-06",
+   "kind": "must_hold",
+   "gold": null,
+   "hold": true,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "457210",
+     "index": "457210",
+     "tree": "221210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_ok"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_ok"
+   }
+  },
+  {
+   "id": "hold-07",
+   "kind": "must_hold",
+   "gold": null,
+   "hold": true,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "551112",
+     "index": "551112",
+     "tree": "551112"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_ok"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_ok"
+   }
+  },
+  {
+   "id": "hold-08",
+   "kind": "must_hold",
+   "gold": null,
+   "hold": true,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "711190",
+     "index": "711120",
+     "tree": "551111"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_ok"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_ok"
+   }
+  },
+  {
+   "id": "hold-09",
+   "kind": "must_hold",
+   "gold": null,
+   "hold": true,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "523160",
+     "index": null,
+     "tree": "523160"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_ok"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_ok"
+   }
+  },
+  {
+   "id": "hold-10",
+   "kind": "must_hold",
+   "gold": null,
+   "hold": true,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "711211",
+     "index": "813410",
+     "tree": "713910"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_ok"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_ok"
+   }
+  },
+  {
+   "id": "hold-11",
+   "kind": "must_hold",
+   "gold": null,
+   "hold": true,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "561320",
+     "index": "561320",
+     "tree": "722320"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_ok"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_ok"
+   }
+  },
+  {
+   "id": "hold-12",
+   "kind": "must_hold",
+   "gold": null,
+   "hold": true,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "too_vague",
+    "votes": {
+     "search": "611410",
+     "index": "813910",
+     "tree": "611420"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_ok"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_ok"
+   }
+  },
+  {
+   "id": "control-01",
+   "kind": "control_plain",
+   "gold": "311811",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "311812",
+     "index": "311812",
+     "tree": "425120"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "AMBIGUOUS",
+    "code": null,
+    "picklist": [
+     "311812",
+     "425120"
+    ],
+    "picklist_id": "make_or_resell",
+    "outcome": "picklist_no_gold"
+   }
+  },
+  {
+   "id": "control-02",
+   "kind": "control_plain",
+   "gold": "811191",
+   "hold": false,
+   "classify": {
+    "gate": "auto_act",
+    "code": "811191",
+    "hold_reason": null,
+    "votes": {
+     "search": "811191",
+     "index": "811191",
+     "tree": "811191"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "right"
+   },
+   "assist": {
+    "status": "CODED",
+    "code": "811191",
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "right"
+   }
+  },
+  {
+   "id": "control-03",
+   "kind": "control_plain",
+   "gold": "611110",
+   "hold": false,
+   "classify": {
+    "gate": "auto_act",
+    "code": "611110",
+    "hold_reason": null,
+    "votes": {
+     "search": "611110",
+     "index": "611110",
+     "tree": "611110"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "right"
+   },
+   "assist": {
+    "status": "CODED",
+    "code": "611110",
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "right"
+   }
+  },
+  {
+   "id": "control-04",
+   "kind": "control_plain",
+   "gold": "112120",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "112120",
+     "index": "112120",
+     "tree": "112420"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "AMBIGUOUS",
+    "code": null,
+    "picklist": [
+     "112120",
+     "112420"
+    ],
+    "picklist_id": "experts",
+    "outcome": "picklist_has_gold"
+   }
+  },
+  {
+   "id": "control-05",
+   "kind": "control_plain",
+   "gold": "238320",
+   "hold": false,
+   "classify": {
+    "gate": "auto_act",
+    "code": "238320",
+    "hold_reason": null,
+    "votes": {
+     "search": "238320",
+     "index": "238320",
+     "tree": "238320"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "right"
+   },
+   "assist": {
+    "status": "CODED",
+    "code": "238320",
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "right"
+   }
+  },
+  {
+   "id": "control-06",
+   "kind": "control_plain",
+   "gold": "541110",
+   "hold": false,
+   "classify": {
+    "gate": "auto_act",
+    "code": "541110",
+    "hold_reason": null,
+    "votes": {
+     "search": "541110",
+     "index": "541110",
+     "tree": "541110"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "right"
+   },
+   "assist": {
+    "status": "CODED",
+    "code": "541110",
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "right"
+   }
+  },
+  {
+   "id": "control-07",
+   "kind": "control_plain",
+   "gold": "812112",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "812112",
+     "index": "325620",
+     "tree": "812112"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "control-08",
+   "kind": "control_plain",
+   "gold": "623110",
+   "hold": false,
+   "classify": {
+    "gate": "auto_act",
+    "code": "623110",
+    "hold_reason": null,
+    "votes": {
+     "search": "623110",
+     "index": "623110",
+     "tree": "623110"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "right"
+   },
+   "assist": {
+    "status": "CODED",
+    "code": "623110",
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "right"
+   }
+  },
+  {
+   "id": "control-09",
+   "kind": "control_plain",
+   "gold": "721110",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "531120",
+     "index": "531120",
+     "tree": "721110"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "control-10",
+   "kind": "control_plain",
+   "gold": "332710",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "332710",
+     "index": "332710",
+     "tree": "722513"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "control-11",
+   "kind": "control_plain",
+   "gold": "713940",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "713940",
+     "index": "812990",
+     "tree": "713940"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "control-12",
+   "kind": "control_plain",
+   "gold": "812220",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "812220",
+     "index": "561730",
+     "tree": "812220"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  }
+ ]
+}

@@ -120,6 +120,7 @@ class AssistResult:
     calls: int = 0
     seconds: float = 0.0
     config_version: str = ASSIST_CONFIG_VERSION
+    classical: dict[str, Any] | None = None  # Jev off (classical.py): each expert's vote; no model ran
 
     @property
     def tooltip(self) -> str | None:
@@ -176,7 +177,15 @@ def _picklist(finalists: list[dict[str, Any]]) -> dict[str, Any] | None:
     ranked = sorted((f for f in finalists if f.get("p") is not None), key=lambda f: f["p"], reverse=True)
     if len(ranked) < 2:
         return None
-    top = {ranked[0]["code"], ranked[1]["code"]}
+    return picklist_for({ranked[0]["code"], ranked[1]["code"]}, [f["code"] for f in ranked])
+
+
+def picklist_for(top: set[str], ranked: list[str]) -> dict[str, Any] | None:
+    """The fixed question that settles `top` (two or more codes), if one exists: a PICKLISTS pair, or make or
+    resell when they fall in exactly two of the trade sectors (the option for each is its best code in
+    `ranked`). Shared with Jev off (classical.py), whose `top` is the codes the experts named."""
+    if len(top) < 2:
+        return None
     for p in PICKLISTS:
         if top <= {code for code, _ in p["options"]}:
             return {"id": p["id"], "question": p["question"],
@@ -186,7 +195,7 @@ def _picklist(finalists: list[dict[str, Any]]) -> dict[str, Any] | None:
     if groups <= trade and len(groups) == 2:
         options = []
         for group, label in TRADE_GROUPS:
-            best = next((f["code"] for f in ranked if sector_of(f["code"]) == group), None)
+            best = next((c for c in ranked if sector_of(c) == group), None)
             if best:
                 options.append({"code": best, "label": label})
         return {"id": "make_or_resell", "question": TRADE_QUESTION, "options": options}

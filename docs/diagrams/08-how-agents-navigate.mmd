@@ -1,0 +1,15 @@
+flowchart LR
+    subgraph AGENT["The same PEAS agent (code)"]
+        direction LR
+        ENV["Environment<br/>the broker's description"] --> SEN["Sensors<br/>search, spelling, modern terms,<br/>Census index, abbreviation reading"]
+        SEN --> DEC{{"Decide<br/>(the one swappable slot)"}}
+        DEC --> GAT["Gates<br/>vague? agree or probable?<br/>covers the theme? fits?<br/>(fail closed)"]
+        GAT --> ACT["Actuator<br/>act with a code, or hold<br/>for a person"]
+    end
+    DEC -.->|"Jev on"| JEV["Jev walks the NAICS tree<br/>one call per level, keeps 3 paths,<br/>then picks once from the closed list<br/>about 5 calls"]
+    DEC -->|"Jev off"| OFF["Three classical experts vote<br/>search rank, Census index,<br/>uniform-cost tree search<br/>0 calls"]
+    OFF --> UCS["Uniform-cost search<br/>priority queue on path cost (-log p),<br/>expands the cheapest node first;<br/>the first industry reached is the<br/>most probable (5 of 2,126 nodes for<br/>'vet services for small animals')"]
+    classDef model stroke-dasharray: 5 5,fill:#e8ecfd,stroke:#2f4bd8
+    classDef classical fill:#e3f4ea,stroke:#17784a
+    class JEV model
+    class OFF,UCS classical

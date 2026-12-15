@@ -88,7 +88,7 @@ def assist_scene(pg) -> None:
 def lexicon_scene(pg) -> None:
     """Refine with the lexicon: short and modern wording."""
     pg.click("#tabAssistBtn"); pg.wait_for_timeout(300)
-    pg.select_option("#assistEngine", "refine"); pg.wait_for_timeout(400)
+    pg.click('#assistEngine [data-engine="refine"]'); pg.wait_for_timeout(400)
     caption(pg, "Short, modern wording: code reads it against a lexicon before Jev sees it",
             "A term maps to Census wording, never to a code. The lexicon is data (60 entries, still a draft), not code.")
     for text in LEXICON_VARIATIONS:

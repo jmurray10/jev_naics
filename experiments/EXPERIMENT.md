@@ -579,3 +579,8 @@ support). A rate limit would let some calls through and say when to retry. Spend
 first roughly $2. Conclusion: consistent with the balance running out, not with a rate limit. Open: whether the balance the API
 counts matches the console, and whether the key belongs to the console's organization. Remaining work that needs the API is small:
 the frozen set is 119 cases, about 900 calls for refine plus the assist baseline.
+
+**Jev off on the frozen set (2026-12-14).** Jev off (`classical.py`, no model) was run once on this set, before and
+after its refinements; it does not touch Jev's frozen configuration or its pending run. Classify: 22 of 104 right,
+5 wrong (8 before the refinements), 15 of 15 holds held. CALIBRATION.md, "Jev off on the frozen refine_v2 set";
+`experiments/classical/`.

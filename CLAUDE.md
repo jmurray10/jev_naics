@@ -60,7 +60,9 @@ sources and checksums), SECURITY.md, `docs/CUSTOM_CLASS_CODES.md` (a future exte
 - The library surface most callers need: `jev_naics.classify()`
   (`backend/src/jev_naics/__init__.py`).
 - The three classifiers: `full.py` (the tree walk, JEV-48), `search_pick.py` (search then Jev
-  picks, JEV-50), `hybrid.py` (search first, the tree walk as a fallback, JEV-53).
+  picks, JEV-50), `hybrid.py` (search first, the tree walk as a fallback, JEV-53). Jev off, the
+  no-model baseline: `classical.py` (three classical experts and a unanimous vote; Live assist too,
+  `classical_assist`, served at `/v1/classical/assist`).
 - Spelling correction and modern-term reading (JEV-52, no model call): `terms.py`, used by
   `db.py`'s search query.
 - The API: `backend/src/jev_naics/api/app.py` (FastAPI, routes under `/v1`, the same routes also
@@ -85,6 +87,8 @@ cd backend && NAICS_TEST_DATABASE_URL=postgresql://jev:jev@127.0.0.1:5435/jev_na
 cd backend && ../.venv/Scripts/python -m jev_naics --hybrid-eval             # dev + seen sets, replay, no key needed
 cd backend && ../.venv/Scripts/python -m jev_naics --hybrid-eval --heldout   # plus the JEV-53 blind set (already run once)
 cd backend && ../.venv/Scripts/python -m jev_naics --search-eval             # search + Jev pick eval
+cd backend && ../.venv/Scripts/python -m jev_naics --classical-eval          # Jev off: no model, no key, no database
+cd backend && ../.venv/Scripts/python ../experiments/classical/regress.py check   # Jev off regression check (needs .scratch/exionaics)
 
 .venv/Scripts/python tools/uat.py                  # Chrome UAT against the running compose stack
 

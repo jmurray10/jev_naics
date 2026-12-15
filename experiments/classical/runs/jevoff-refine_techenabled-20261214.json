@@ -1,0 +1,2609 @@
+{
+ "set": "refine_techenabled",
+ "sha256": "d04cb231b14d5c56",
+ "before": [
+  {
+   "id": "finance-1-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "auto_act",
+    "code": "523940",
+    "hold_reason": null,
+    "votes": {
+     "search": "523940",
+     "index": "523940",
+     "tree": "523940"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "coded_wrong"
+   },
+   "assist": {
+    "status": "CODED",
+    "code": "523940",
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "coded_wrong"
+   }
+  },
+  {
+   "id": "finance-1-service",
+   "kind": "service",
+   "gold": "523940",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "523940",
+     "index": "711410",
+     "tree": "523940"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "finance-2-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "513210",
+     "index": "513140",
+     "tree": "518210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "PARTIAL",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "finance-2-service",
+   "kind": "service",
+   "gold": "523940",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "523940",
+     "index": "523940",
+     "tree": "518210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "finance-3-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "522310",
+     "index": "533110",
+     "tree": "518210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "finance-3-service",
+   "kind": "service",
+   "gold": "523150",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "523160",
+     "index": "523150",
+     "tree": "513210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "insurance-1-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "524126",
+     "index": "524126",
+     "tree": "524130"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "PARTIAL",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "insurance-1-service",
+   "kind": "service",
+   "gold": "524210",
+   "hold": false,
+   "classify": {
+    "gate": "auto_act",
+    "code": "524210",
+    "hold_reason": null,
+    "votes": {
+     "search": "524210",
+     "index": "524210",
+     "tree": "524210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "right"
+   },
+   "assist": {
+    "status": "CODED",
+    "code": "524210",
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "right"
+   }
+  },
+  {
+   "id": "insurance-2-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "auto_act",
+    "code": "524291",
+    "hold_reason": null,
+    "votes": {
+     "search": "524291",
+     "index": "524291",
+     "tree": "524291"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "coded_wrong"
+   },
+   "assist": {
+    "status": "CODED",
+    "code": "524291",
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "coded_wrong"
+   }
+  },
+  {
+   "id": "insurance-2-service",
+   "kind": "service",
+   "gold": "524291",
+   "hold": false,
+   "classify": {
+    "gate": "auto_act",
+    "code": "524291",
+    "hold_reason": null,
+    "votes": {
+     "search": "524291",
+     "index": "524291",
+     "tree": "524291"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "right"
+   },
+   "assist": {
+    "status": "CODED",
+    "code": "524291",
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "right"
+   }
+  },
+  {
+   "id": "lending-1-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "auto_act",
+    "code": "522130",
+    "hold_reason": null,
+    "votes": {
+     "search": "522130",
+     "index": "522130",
+     "tree": "522130"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "coded_wrong"
+   },
+   "assist": {
+    "status": "CODED",
+    "code": "522130",
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "coded_wrong"
+   }
+  },
+  {
+   "id": "lending-1-service",
+   "kind": "service",
+   "gold": "522291",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "522291",
+     "index": "522291",
+     "tree": "518210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "lending-2-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "513210",
+     "index": "423420",
+     "tree": "425120"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "lending-2-service",
+   "kind": "service",
+   "gold": "522320",
+   "hold": false,
+   "classify": {
+    "gate": "auto_act",
+    "code": "522320",
+    "hold_reason": null,
+    "votes": {
+     "search": "522320",
+     "index": "522320",
+     "tree": "522320"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "right"
+   },
+   "assist": {
+    "status": "CODED",
+    "code": "522320",
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "right"
+   }
+  },
+  {
+   "id": "health-1-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "513210",
+     "index": "513210",
+     "tree": "518210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "PARTIAL",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "health-1-service",
+   "kind": "service",
+   "gold": "621111",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "621112",
+     "index": "524298",
+     "tree": "518210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "health-2-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "513210",
+     "index": "541511",
+     "tree": "513210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "AMBIGUOUS",
+    "code": null,
+    "picklist": [
+     "513210",
+     "541511"
+    ],
+    "picklist_id": "541511_513210",
+    "outcome": "picklist_has_gold"
+   }
+  },
+  {
+   "id": "health-2-service",
+   "kind": "service",
+   "gold": "621330",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "621330",
+     "index": "813920",
+     "tree": "518210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "health-3-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "513210",
+     "index": "518210",
+     "tree": "518210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "PARTIAL",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "health-3-service",
+   "kind": "service",
+   "gold": "621399",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "621410",
+     "index": "516210",
+     "tree": "518210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "realestate-1-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "auto_act",
+    "code": "531210",
+    "hold_reason": null,
+    "votes": {
+     "search": "531210",
+     "index": "531210",
+     "tree": "531210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "coded_wrong"
+   },
+   "assist": {
+    "status": "CODED",
+    "code": "531210",
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "coded_wrong"
+   }
+  },
+  {
+   "id": "realestate-1-service",
+   "kind": "service",
+   "gold": "531210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "425120",
+     "index": "531210",
+     "tree": "531210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "realestate-2-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "531311",
+     "index": "531190",
+     "tree": "531312"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "PARTIAL",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "realestate-2-service",
+   "kind": "service",
+   "gold": "531311",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "532490",
+     "index": "531110",
+     "tree": "531110"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "PARTIAL",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "education-1-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "513210",
+     "index": "513210",
+     "tree": "611710"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "education-1-service",
+   "kind": "service",
+   "gold": "611691",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "611691",
+     "index": "522291",
+     "tree": "611420"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "education-2-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "561311",
+     "index": "516210",
+     "tree": "814110"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "education-2-service",
+   "kind": "service",
+   "gold": "611420",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "611691",
+     "index": "516210",
+     "tree": "611710"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "education-3-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "611691",
+     "index": "611310",
+     "tree": "611691"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "PARTIAL",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "education-3-service",
+   "kind": "service",
+   "gold": "611430",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "522130",
+     "index": "611430",
+     "tree": "611430"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "logistics-1-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "492210",
+     "index": "722513",
+     "tree": "492210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "logistics-1-service",
+   "kind": "service",
+   "gold": "492210",
+   "hold": false,
+   "classify": {
+    "gate": "auto_act",
+    "code": "492210",
+    "hold_reason": null,
+    "votes": {
+     "search": "492210",
+     "index": "492210",
+     "tree": "492210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "right"
+   },
+   "assist": {
+    "status": "CODED",
+    "code": "492210",
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "right"
+   }
+  },
+  {
+   "id": "logistics-2-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "488510",
+     "index": "541614",
+     "tree": "425120"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "logistics-2-service",
+   "kind": "service",
+   "gold": "488510",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "488510",
+     "index": "482111",
+     "tree": "518210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "legal-1-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "auto_act",
+    "code": "541110",
+    "hold_reason": null,
+    "votes": {
+     "search": "541110",
+     "index": "541110",
+     "tree": "541110"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "coded_wrong"
+   },
+   "assist": {
+    "status": "CODED",
+    "code": "541110",
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "coded_wrong"
+   }
+  },
+  {
+   "id": "legal-1-service",
+   "kind": "service",
+   "gold": "541110",
+   "hold": false,
+   "classify": {
+    "gate": "auto_act",
+    "code": "541110",
+    "hold_reason": null,
+    "votes": {
+     "search": "541110",
+     "index": "541110",
+     "tree": "541110"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "right"
+   },
+   "assist": {
+    "status": "CODED",
+    "code": "541110",
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "right"
+   }
+  },
+  {
+   "id": "legal-2-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "513210",
+     "index": "513210",
+     "tree": "518210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "PARTIAL",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "legal-2-service",
+   "kind": "service",
+   "gold": "541219",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "522320",
+     "index": "522320",
+     "tree": "518210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "legal-3-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "513210",
+     "index": "541213",
+     "tree": "541213"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "legal-3-service",
+   "kind": "service",
+   "gold": "541213",
+   "hold": false,
+   "classify": {
+    "gate": "auto_act",
+    "code": "541213",
+    "hold_reason": null,
+    "votes": {
+     "search": "541213",
+     "index": "541213",
+     "tree": "541213"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "right"
+   },
+   "assist": {
+    "status": "CODED",
+    "code": "541213",
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "right"
+   }
+  },
+  {
+   "id": "staffing-1-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "518210",
+     "index": "541511",
+     "tree": "541214"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "staffing-1-service",
+   "kind": "service",
+   "gold": "541214",
+   "hold": false,
+   "classify": {
+    "gate": "auto_act",
+    "code": "541214",
+    "hold_reason": null,
+    "votes": {
+     "search": "541214",
+     "index": "541214",
+     "tree": "541214"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "right"
+   },
+   "assist": {
+    "status": "CODED",
+    "code": "541214",
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "right"
+   }
+  },
+  {
+   "id": "staffing-2-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "561311",
+     "index": "513210",
+     "tree": "561311"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "staffing-2-service",
+   "kind": "service",
+   "gold": "561320",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "541214",
+     "index": "541214",
+     "tree": "518210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "other-1-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "561510",
+     "index": "561510",
+     "tree": "513210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "other-1-service",
+   "kind": "service",
+   "gold": "561510",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "561510",
+     "index": "561510",
+     "tree": "513210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "other-2-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "auto_act",
+    "code": "541940",
+    "hold_reason": null,
+    "votes": {
+     "search": "541940",
+     "index": "541940",
+     "tree": "541940"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "coded_wrong"
+   },
+   "assist": {
+    "status": "CODED",
+    "code": "541940",
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "coded_wrong"
+   }
+  },
+  {
+   "id": "other-2-service",
+   "kind": "service",
+   "gold": "541940",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "311111",
+     "index": "311111",
+     "tree": "541511"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  }
+ ],
+ "after": [
+  {
+   "id": "finance-1-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "auto_act",
+    "code": "523940",
+    "hold_reason": null,
+    "votes": {
+     "search": "523940",
+     "index": "523940",
+     "tree": "523940"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "coded_wrong"
+   },
+   "assist": {
+    "status": "CODED",
+    "code": "523940",
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "coded_wrong"
+   }
+  },
+  {
+   "id": "finance-1-service",
+   "kind": "service",
+   "gold": "523940",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "523940",
+     "index": "711410",
+     "tree": "523940"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "finance-2-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "513210",
+     "index": "513140",
+     "tree": "518210"
+    },
+    "readings": [
+     {
+      "typed": "app",
+      "read": [
+       "applications"
+      ],
+      "overlap": 19.8262,
+      "runner_up": 7.764
+     }
+    ],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "PARTIAL",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "finance-2-service",
+   "kind": "service",
+   "gold": "523940",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "523940",
+     "index": "523940",
+     "tree": "518210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "finance-3-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "522310",
+     "index": "533110",
+     "tree": "518210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "finance-3-service",
+   "kind": "service",
+   "gold": "523150",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "523160",
+     "index": "523150",
+     "tree": "513210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "insurance-1-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "524126",
+     "index": "524126",
+     "tree": "524130"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "AMBIGUOUS",
+    "code": null,
+    "picklist": [
+     "524126",
+     "524130"
+    ],
+    "picklist_id": "experts",
+    "outcome": "picklist_no_gold"
+   }
+  },
+  {
+   "id": "insurance-1-service",
+   "kind": "service",
+   "gold": "524210",
+   "hold": false,
+   "classify": {
+    "gate": "auto_act",
+    "code": "524210",
+    "hold_reason": null,
+    "votes": {
+     "search": "524210",
+     "index": "524210",
+     "tree": "524210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "right"
+   },
+   "assist": {
+    "status": "CODED",
+    "code": "524210",
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "right"
+   }
+  },
+  {
+   "id": "insurance-2-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "auto_act",
+    "code": "524291",
+    "hold_reason": null,
+    "votes": {
+     "search": "524291",
+     "index": "524291",
+     "tree": "524291"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "coded_wrong"
+   },
+   "assist": {
+    "status": "CODED",
+    "code": "524291",
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "coded_wrong"
+   }
+  },
+  {
+   "id": "insurance-2-service",
+   "kind": "service",
+   "gold": "524291",
+   "hold": false,
+   "classify": {
+    "gate": "auto_act",
+    "code": "524291",
+    "hold_reason": null,
+    "votes": {
+     "search": "524291",
+     "index": "524291",
+     "tree": "524291"
+    },
+    "readings": [
+     {
+      "typed": "app",
+      "read": [
+       "appraisers"
+      ],
+      "overlap": 39.4018,
+      "runner_up": 11.7599
+     }
+    ],
+    "vetoed_by": null,
+    "outcome": "right"
+   },
+   "assist": {
+    "status": "CODED",
+    "code": "524291",
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "right"
+   }
+  },
+  {
+   "id": "lending-1-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "auto_act",
+    "code": "522130",
+    "hold_reason": null,
+    "votes": {
+     "search": "522130",
+     "index": "522130",
+     "tree": "522130"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "coded_wrong"
+   },
+   "assist": {
+    "status": "CODED",
+    "code": "522130",
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "coded_wrong"
+   }
+  },
+  {
+   "id": "lending-1-service",
+   "kind": "service",
+   "gold": "522291",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "522291",
+     "index": "522291",
+     "tree": "518210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "lending-2-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "513210",
+     "index": "423420",
+     "tree": "425120"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "lending-2-service",
+   "kind": "service",
+   "gold": "522320",
+   "hold": false,
+   "classify": {
+    "gate": "auto_act",
+    "code": "522320",
+    "hold_reason": null,
+    "votes": {
+     "search": "522320",
+     "index": "522320",
+     "tree": "522320"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "right"
+   },
+   "assist": {
+    "status": "CODED",
+    "code": "522320",
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "right"
+   }
+  },
+  {
+   "id": "health-1-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "513210",
+     "index": "513210",
+     "tree": "518210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "PARTIAL",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "health-1-service",
+   "kind": "service",
+   "gold": "621111",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "621112",
+     "index": "524298",
+     "tree": "518210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "health-2-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "513210",
+     "index": "541511",
+     "tree": "541511"
+    },
+    "readings": [
+     {
+      "typed": "app",
+      "read": [
+       "applications"
+      ],
+      "overlap": 15.4937,
+      "runner_up": 7.3173
+     }
+    ],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "AMBIGUOUS",
+    "code": null,
+    "picklist": [
+     "513210",
+     "541511"
+    ],
+    "picklist_id": "541511_513210",
+    "outcome": "picklist_has_gold"
+   }
+  },
+  {
+   "id": "health-2-service",
+   "kind": "service",
+   "gold": "621330",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "621330",
+     "index": "813920",
+     "tree": "518210"
+    },
+    "readings": [
+     {
+      "typed": "app",
+      "read": [
+       "applications"
+      ],
+      "overlap": 22.3262,
+      "runner_up": 7.7191
+     }
+    ],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "health-3-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "513210",
+     "index": "518210",
+     "tree": "518210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "PARTIAL",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "health-3-service",
+   "kind": "service",
+   "gold": "621399",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "513210",
+     "index": "516210",
+     "tree": "518210"
+    },
+    "readings": [
+     {
+      "typed": "app",
+      "read": [
+       "applications"
+      ],
+      "overlap": 12.0389,
+      "runner_up": 7.4626
+     }
+    ],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "PARTIAL",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "realestate-1-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "auto_act",
+    "code": "531210",
+    "hold_reason": null,
+    "votes": {
+     "search": "531210",
+     "index": "531210",
+     "tree": "531210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "coded_wrong"
+   },
+   "assist": {
+    "status": "CODED",
+    "code": "531210",
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "coded_wrong"
+   }
+  },
+  {
+   "id": "realestate-1-service",
+   "kind": "service",
+   "gold": "531210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "425120",
+     "index": "531210",
+     "tree": "531210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "realestate-2-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "531311",
+     "index": "531190",
+     "tree": "531312"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "PARTIAL",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "realestate-2-service",
+   "kind": "service",
+   "gold": "531311",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "532490",
+     "index": "531110",
+     "tree": "531110"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "PARTIAL",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "education-1-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "513210",
+     "index": "513210",
+     "tree": "611710"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "education-1-service",
+   "kind": "service",
+   "gold": "611691",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "611691",
+     "index": "611691",
+     "tree": "611420"
+    },
+    "readings": [
+     {
+      "typed": "app",
+      "read": [
+       "applications"
+      ],
+      "overlap": 15.3908,
+      "runner_up": 7.4626
+     }
+    ],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "AMBIGUOUS",
+    "code": null,
+    "picklist": [
+     "611691",
+     "611420"
+    ],
+    "picklist_id": "experts",
+    "outcome": "picklist_has_gold"
+   }
+  },
+  {
+   "id": "education-2-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "561311",
+     "index": "516210",
+     "tree": "814110"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "education-2-service",
+   "kind": "service",
+   "gold": "611420",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "611691",
+     "index": "516210",
+     "tree": "611710"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "education-3-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "611691",
+     "index": "611310",
+     "tree": "611691"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "AMBIGUOUS",
+    "code": null,
+    "picklist": [
+     "611691",
+     "611310"
+    ],
+    "picklist_id": "experts",
+    "outcome": "picklist_no_gold"
+   }
+  },
+  {
+   "id": "education-3-service",
+   "kind": "service",
+   "gold": "611430",
+   "hold": false,
+   "classify": {
+    "gate": "auto_act",
+    "code": "611430",
+    "hold_reason": null,
+    "votes": {
+     "search": "611430",
+     "index": "611430",
+     "tree": "611430"
+    },
+    "readings": [
+     {
+      "typed": "app",
+      "read": [
+       "applications"
+      ],
+      "overlap": 18.9106,
+      "runner_up": 10.5072
+     }
+    ],
+    "vetoed_by": null,
+    "outcome": "right"
+   },
+   "assist": {
+    "status": "CODED",
+    "code": "611430",
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "right"
+   }
+  },
+  {
+   "id": "logistics-1-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "492210",
+     "index": "722513",
+     "tree": "492210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "logistics-1-service",
+   "kind": "service",
+   "gold": "492210",
+   "hold": false,
+   "classify": {
+    "gate": "auto_act",
+    "code": "492210",
+    "hold_reason": null,
+    "votes": {
+     "search": "492210",
+     "index": "492210",
+     "tree": "492210"
+    },
+    "readings": [
+     {
+      "typed": "pass",
+      "read": [
+       "passenger"
+      ],
+      "overlap": 14.543,
+      "runner_up": 0.0
+     }
+    ],
+    "vetoed_by": null,
+    "outcome": "right"
+   },
+   "assist": {
+    "status": "CODED",
+    "code": "492210",
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "right"
+   }
+  },
+  {
+   "id": "logistics-2-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "488510",
+     "index": "541614",
+     "tree": "425120"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "logistics-2-service",
+   "kind": "service",
+   "gold": "488510",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "488510",
+     "index": "482111",
+     "tree": "518210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "legal-1-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "misfit",
+    "votes": {
+     "search": "541110",
+     "index": "541110",
+     "tree": "541110"
+    },
+    "readings": [],
+    "vetoed_by": "theme",
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "PARTIAL",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "legal-1-service",
+   "kind": "service",
+   "gold": "541110",
+   "hold": false,
+   "classify": {
+    "gate": "auto_act",
+    "code": "541110",
+    "hold_reason": null,
+    "votes": {
+     "search": "541110",
+     "index": "541110",
+     "tree": "541110"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "right"
+   },
+   "assist": {
+    "status": "CODED",
+    "code": "541110",
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "right"
+   }
+  },
+  {
+   "id": "legal-2-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "513210",
+     "index": "513210",
+     "tree": "518210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "PARTIAL",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "legal-2-service",
+   "kind": "service",
+   "gold": "541219",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "522320",
+     "index": "522320",
+     "tree": "518210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "legal-3-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "513210",
+     "index": "541213",
+     "tree": "541213"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "legal-3-service",
+   "kind": "service",
+   "gold": "541213",
+   "hold": false,
+   "classify": {
+    "gate": "auto_act",
+    "code": "541213",
+    "hold_reason": null,
+    "votes": {
+     "search": "541213",
+     "index": "541213",
+     "tree": "541213"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "right"
+   },
+   "assist": {
+    "status": "CODED",
+    "code": "541213",
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "right"
+   }
+  },
+  {
+   "id": "staffing-1-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "518210",
+     "index": "541511",
+     "tree": "541214"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "staffing-1-service",
+   "kind": "service",
+   "gold": "541214",
+   "hold": false,
+   "classify": {
+    "gate": "auto_act",
+    "code": "541214",
+    "hold_reason": null,
+    "votes": {
+     "search": "541214",
+     "index": "541214",
+     "tree": "541214"
+    },
+    "readings": [
+     {
+      "typed": "app",
+      "read": [
+       "applications"
+      ],
+      "overlap": 14.0973,
+      "runner_up": 7.7301
+     }
+    ],
+    "vetoed_by": null,
+    "outcome": "right"
+   },
+   "assist": {
+    "status": "CODED",
+    "code": "541214",
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "right"
+   }
+  },
+  {
+   "id": "staffing-2-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "561311",
+     "index": "513210",
+     "tree": "561311"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "staffing-2-service",
+   "kind": "service",
+   "gold": "561320",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "541214",
+     "index": "541214",
+     "tree": "518210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "other-1-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "561510",
+     "index": "561510",
+     "tree": "513210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "other-1-service",
+   "kind": "service",
+   "gold": "561510",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "561510",
+     "index": "561510",
+     "tree": "513210"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  },
+  {
+   "id": "other-2-software",
+   "kind": "software",
+   "gold": "513210",
+   "hold": false,
+   "classify": {
+    "gate": "auto_act",
+    "code": "541940",
+    "hold_reason": null,
+    "votes": {
+     "search": "541940",
+     "index": "541940",
+     "tree": "541940"
+    },
+    "readings": [],
+    "vetoed_by": null,
+    "outcome": "coded_wrong"
+   },
+   "assist": {
+    "status": "CODED",
+    "code": "541940",
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "coded_wrong"
+   }
+  },
+  {
+   "id": "other-2-service",
+   "kind": "service",
+   "gold": "541940",
+   "hold": false,
+   "classify": {
+    "gate": "hold",
+    "code": null,
+    "hold_reason": "no_consensus",
+    "votes": {
+     "search": "311111",
+     "index": "311111",
+     "tree": "541511"
+    },
+    "readings": [
+     {
+      "typed": "app",
+      "read": [
+       "applications"
+      ],
+      "overlap": 17.5117,
+      "runner_up": 11.3176
+     }
+    ],
+    "vetoed_by": null,
+    "outcome": "held_missed"
+   },
+   "assist": {
+    "status": "NEEDS_INFO",
+    "code": null,
+    "picklist": [],
+    "picklist_id": null,
+    "outcome": "held_missed"
+   }
+  }
+ ]
+}

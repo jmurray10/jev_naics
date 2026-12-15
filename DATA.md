@@ -45,6 +45,11 @@ only the aggregate results and short paraphrased examples (`frontend/benchmark.h
 company names. Labels there are noisy: 45% of its unique descriptions carry two or more codes, and the
 review found 18 of 60 labels wrong.
 
+Jev off (`classical.py`, no model) is measured on all of it: `experiments/classical/exio.py` downloads nothing
+itself; put `ExioNAICS.csv` from the Hugging Face page in `.scratch/exionaics/`, then `save` each split's search
+results from the database and `run` it. Its per-row results stay in `.scratch/exionaics/` too; CALIBRATION.md,
+"Jev off at scale", carries only aggregates.
+
 ## Refreshing
 
 For a new NAICS edition, download the files from https://www.census.gov/naics/, update this table's

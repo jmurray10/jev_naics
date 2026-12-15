@@ -1,6 +1,25 @@
 // Headings for the candidate list (JEV-57 demo review). On a hold nothing was chosen, so the list is titled as
 // candidates: a percentage under a hold must not read as "it is that sure". Pure, so node can test it.
 export function finalistsHeading(r) {
+  if (r.mode === "classical") {
+    // Jev off: no model picked anything, so the list is titled by the experts' vote.
+    if (r.gate !== "auto_act") {
+      return {
+        title: "Candidates it considered (none chosen)",
+        note: "Held for a person, so no code was assigned. These are the top search results; the votes column says "
+          + "which experts (search, the Census index, the tree search) named each one. It acts only when all three agree.",
+        pickLabel: "votes",
+        factLabel: "votes",
+      };
+    }
+    return {
+      title: "What all three experts agreed on",
+      note: "No model ran. Search, the Census index, and a best-first search down the NAICS tree each named an "
+        + "industry from the Census text; code acted because all three named the same one.",
+      pickLabel: "votes",
+      factLabel: "votes",
+    };
+  }
   const fromSearch = r.mode === "search" || r.mode === "hybrid";
   const fellBack = r.mode === "hybrid" && r.fallback;
   const note = fellBack

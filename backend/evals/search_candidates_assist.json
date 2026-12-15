@@ -1,0 +1,1859 @@
+{
+ "search_k": 10,
+ "data_version": "2f186767967f38d4",
+ "search_sql_sha256": "91f5f7cac823b4c5",
+ "terms_version": "a07e93048f4312fc",
+ "spelling": [
+  0.4,
+  2,
+  0.5,
+  0.25,
+  4,
+  40,
+  3
+ ],
+ "results": {
+  "Monthly management fees from clients.": [
+   {
+    "code": "523940",
+    "title": "Portfolio Management and Investment Advice",
+    "rank": 0.593879,
+    "snippet": "This industry comprises establishments primarily engaged in <b>managing</b> the portfolio assets (i.e., funds) of others on a <b>fee</b> … commission basis and/or providing customized investment advice to <b>clients</b> on a <b>fee</b> basis. Establishments providing portfolio <b>management</b> have"
+   },
+   {
+    "code": "541513",
+    "title": "Computer Facilities Management Services",
+    "rank": 0.48883,
+    "snippet": "comprises establishments primarily engaged in providing on-site <b>management</b> and operation of <b>clients</b>' computer systems and/or data processing … this industry. Index: Computer systems facilities (i.e., <b>clients</b>' facilities) <b>management</b> and operation services; Data processing facilities (i.e., <b>clients</b>"
+   },
+   {
+    "code": "115116",
+    "title": "Farm Management Services",
+    "rank": 0.474596,
+    "snippet": "industry comprises establishments primarily engaged in providing farm <b>management</b> services on a contract or <b>fee</b> basis usually … groves, orchards, or vineyards. These establishments always provide <b>management</b> and may arrange or contract for the partial"
+   },
+   {
+    "code": "561110",
+    "title": "Office Administrative Services",
+    "rank": 0.444976,
+    "snippet": "logistics, for others on a contract or <b>fee</b> basis. These establishments do not provide operating staff to carry … complete operations of a business. Index: Administrative <b>management</b> services; Business <b>management</b> services; Executive <b>management</b> services; Hotel <b>management</b> services"
+   },
+   {
+    "code": "561210",
+    "title": "Facilities Support Services",
+    "rank": 0.407245,
+    "snippet": "perform a combination of support services within a <b>client</b>'s facilities. Establishments in this industry typically provide … core business or activities of the <b>client</b>. Establishments providing facilities (except computer and/or data processing) operation support services"
+   },
+   {
+    "code": "541611",
+    "title": "Administrative Management and General Management Consulting Services",
+    "rank": 0.371682,
+    "snippet": "assistance to businesses and other organizations on administrative <b>management</b> issues, such as financial planning and budgeting, equity … asset <b>management</b>, records <b>management</b>, office planning, strategic and organizational planning, site selection, new business start-up, and business"
+   },
+   {
+    "code": "711410",
+    "title": "Agents and Managers for Artists, Athletes, Entertainers, and Other Public Figures",
+    "rank": 0.363873,
+    "snippet": "This industry comprises establishments of agents and <b>managers</b> primarily engaged in representing and/or <b>managing</b> creative and performing artists … entertainers, and other public figures. The representation and <b>management</b> includes activities, such as representing <b>clients</b> in contract negotiations"
+   },
+   {
+    "code": "541618",
+    "title": "Other Management Consulting Services",
+    "rank": 0.348931,
+    "snippet": "industry comprises establishments primarily engaged in providing <b>management</b> consulting services (except administrative and general <b>management</b> consulting; human resources … logistics consulting). Establishments providing telecommunications or utilities <b>management</b> consulting services are included in this industry. Index: Telecommunications <b>management</b>"
+   },
+   {
+    "code": "611430",
+    "title": "Professional and Management Development Training",
+    "rank": 0.347923,
+    "snippet": "array of short duration courses and seminars for <b>management</b> and professional development. Training for career development … diverse settings, such as the establishment's or <b>client</b>'s training facilities, educational institutions, the workplace"
+   },
+   {
+    "code": "531311",
+    "title": "Residential Property Managers",
+    "rank": 0.314214,
+    "snippet": "This U.S. industry comprises establishments primarily engaged in <b>managing</b> residential real estate for others. Index: Apartment <b>managers</b>' offices … Condominium <b>managers</b>' offices, residential; Cooperative apartment <b>managers</b>' offices; <b>Managers</b>' offices, residential condominium; <b>Managers</b>' offices, residential real estate; <b>Managing</b>"
+   }
+  ],
+  "About $750,000 in revenue last year.": [
+   {
+    "code": "113110",
+    "title": "Timber Tract Operations",
+    "rank": 0.284658,
+    "snippet": "This industry comprises establishments primarily engaged"
+   },
+   {
+    "code": "111421",
+    "title": "Nursery and Tree Production",
+    "rank": 0.281232,
+    "snippet": "with a growth and harvest cycle of 10 <b>years</b> or less for pulp or tree stock. Index: Azalea … tree growing (i.e., growing and harvesting cycle ten <b>years</b> or less); Shrubbery farming; Sod farming; Tissue culture farming"
+   },
+   {
+    "code": "321999",
+    "title": "All Other Miscellaneous Wood Product Manufacturing",
+    "rank": 0.212547,
+    "snippet": "clip, ironing, meat, pastry), manufacturing; Boot and shoe <b>lasts</b>, all materials, manufacturing; Bottle corks manufacturing; Bottle covers, willow … Ladder jacks, wood, manufacturing; Ladders, extension, wood, manufacturing; <b>Last</b> sole patterns, all materials, manufacturing; Lumber, kiln drying; Mallets"
+   },
+   {
+    "code": "921130",
+    "title": "Public Finance Activities",
+    "rank": 0.198252,
+    "snippet": "Board of Governors; Gambling control boards, nonoperating; Internal <b>Revenue</b> Service; Lottery control boards, nonoperating; Property tax assessors' offices"
+   },
+   {
+    "code": "512230",
+    "title": "Music Publishers",
+    "rank": 0.095687,
+    "snippet": "other owners of musical compositions to produce <b>revenues</b> from the use of such works, generally through licensing agreements"
+   },
+   {
+    "code": "512250",
+    "title": "Record Production and Distribution",
+    "rank": 0.092244,
+    "snippet": "produced by others, and derive most of their <b>revenues</b> from the sales, leasing, licensing, or distribution of master"
+   },
+   {
+    "code": "722310",
+    "title": "Food Service Contractors",
+    "rank": 0.084779,
+    "snippet": "operated (e.g., cafeteria, restaurant, fast-food eating place), <b>revenue</b> sharing, cost structure, and personnel provided. Management staff"
+   }
+  ],
+  "We earn commissions.": [
+   {
+    "code": "921120",
+    "title": "Legislative Bodies",
+    "rank": 0.229533,
+    "snippet": "legislative bodies and their advisory committees and <b>commissions</b>. Included in this industry are legislative bodies, such as Congress … state legislatures, and advisory and study legislative <b>commissions</b>. Index: Advisory <b>commissions</b>, legislative; Boards of supervisors, county and local"
+   },
+   {
+    "code": "925120",
+    "title": "Administration of Urban Planning and Community and Rural Development",
+    "rank": 0.219921,
+    "snippet": "this industry are government zoning boards and <b>commissions</b>. Index: Community development agencies, government; County development agencies; Land redevelopment … Regional planning and development program administration; Urban planning <b>commissions</b>, government; Zoning boards and <b>commissions</b>"
+   },
+   {
+    "code": "921190",
+    "title": "Other General Government Support",
+    "rank": 0.208934,
+    "snippet": "administration. Index: Auditor's offices, government; Civil rights <b>commissions</b>; Civil service <b>commissions</b>; Election boards; General accounting offices, government … public administration; General services departments, government; Human rights <b>commissions</b>, government; Indian affairs programs, government; Personnel offices, government; Public"
+   },
+   {
+    "code": "921110",
+    "title": "Executive Offices",
+    "rank": 0.208274,
+    "snippet": "chief executives and their advisory committees and <b>commissions</b>. This industry includes offices of the president, governors, and mayors … addition to executive advisory <b>commissions</b>. Index: Advisory <b>commissions</b>, executive government; City and town managers' offices; County supervisors"
+   },
+   {
+    "code": "926130",
+    "title": "Regulation and Administration of Communications, Electric, Gas, and Other Utilities",
+    "rank": 0.206323,
+    "snippet": "water supply, and sewerage. Index: Communications <b>commissions</b>; Communications licensing <b>commissions</b> and agencies; Energy development and conservation programs, government … Federal Communications <b>Commission</b> (FCC); Irrigation districts, nonoperating; Licensing and inspecting of utilities; Mosquito eradication districts; Nuclear energy inspection"
+   },
+   {
+    "code": "522310",
+    "title": "Mortgage and Nonmortgage Loan Brokers",
+    "rank": 0.204855,
+    "snippet": "bringing borrowers and lenders together on a <b>commission</b> or fee basis. Index: Agencies, loan; Brokerages, loan; Brokerages, mortgage"
+   },
+   {
+    "code": "926150",
+    "title": "Regulation, Licensing, and Inspection of Miscellaneous Commercial Sectors",
+    "rank": 0.181405,
+    "snippet": "Hospital licensure agencies; Inspection for labor standards; Insurance <b>commissions</b>, government; Labor management negotiations boards, government; Licensing and permit … Price control agencies; Rent control agencies; Securities regulation <b>commissions</b>; Standards, setting and management, agencies, government; Wage control agencies"
+   },
+   {
+    "code": "926110",
+    "title": "Administration of General Economic Programs",
+    "rank": 0.179795,
+    "snippet": "business development agencies; Tourism development offices, government; Trade <b>commissions</b>, government; Trade development program administration; Workforce Development Boards, nonoperating"
+   },
+   {
+    "code": "926120",
+    "title": "Regulation and Administration of Transportation Programs",
+    "rank": 0.171945,
+    "snippet": "Board; Port authorities and districts, nonoperating; Public transportation <b>commissions</b>, nonoperating; Railroad and warehouse <b>commissions</b>, nonoperating; Transit systems"
+   },
+   {
+    "code": "922190",
+    "title": "Other Justice, Public Order, and Safety Activities",
+    "rank": 0.171054,
+    "snippet": "included in this industry. Index: Consumer product safety <b>commissions</b>; Criminal justice statistics centers, government; Disaster preparedness and management"
+   }
+  ],
+  "Seed round raised on a convertible note, no revenue yet.": [
+   {
+    "code": "322230",
+    "title": "Stationery Product Manufacturing",
+    "rank": 0.374014,
+    "snippet": "This industry comprises establishments primarily engaged in <b>converting</b> paper or paperboard into products used for writing, filing … Report covers made from purchased paper or paperboard; <b>Seed</b> packets made from purchased paper; Stationery made from purchased"
+   },
+   {
+    "code": "322299",
+    "title": "All Other Converted Paper Product Manufacturing",
+    "rank": 0.289371,
+    "snippet": "This U.S. industry comprises establishments primarily engaged in <b>converting</b> paper or paperboard into products (except containers, bags, coated … paper, stationery products, and sanitary paper products) or <b>converting</b> pulp into pulp products, such as egg cartons, food"
+   },
+   {
+    "code": "322120",
+    "title": "Paper Mills",
+    "rank": 0.278795,
+    "snippet": "purchase pulp. In addition, the establishments may <b>convert</b> the paper they make. The activity of making paper classifies … paper made in paper mills; Tablets (e.g., memo, <b>note</b>, writing) made in paper mills; Tar paper, building"
+   },
+   {
+    "code": "321114",
+    "title": "Wood Preservation",
+    "rank": 0.243979,
+    "snippet": "protect against fire and insects and/or (2) sawing <b>round</b> wood poles, pilings, and posts and treating them with … manufacturing; Pilings, foundation and marine construction, treating; Pilings, <b>round</b> wood, cutting and treating; Pilings, wood, treating; Poles, <b>round</b>"
+   },
+   {
+    "code": "112512",
+    "title": "Shellfish Farming",
+    "rank": 0.239984,
+    "snippet": "industry comprises establishments primarily engaged in farm <b>raising</b> shellfish (e.g., crayfish, shrimp, oysters, clams, mollusks). Index: Clam production … farm <b>raising</b>; Crawfish production, farm <b>raising</b>; Crustacean production, farm <b>raising</b>; Cultured pearl production, farm <b>raising</b>; Fish farms, shellfish"
+   },
+   {
+    "code": "112920",
+    "title": "Horses and Other Equine Production",
+    "rank": 0.234785,
+    "snippet": "This industry comprises establishments primarily engaged in <b>raising</b> horses, mules, donkeys, and other equines. Index: Burro production; Donkey"
+   },
+   {
+    "code": "112330",
+    "title": "Turkey Production",
+    "rank": 0.232991,
+    "snippet": "This industry comprises establishments primarily engaged in <b>raising</b> turkeys for meat or egg production. Index: Egg production, turkey"
+   },
+   {
+    "code": "112511",
+    "title": "Finfish Farming and Fish Hatcheries",
+    "rank": 0.230933,
+    "snippet": "industry comprises establishments primarily engaged in (1) farm <b>raising</b> finfish (e.g., catfish, trout, goldfish, tropical fish, minnows) and/or … fish of any kind. Index: Baitfish production, farm <b>raising</b>; Catfish production, farm <b>raising</b>; Finfish production, farm <b>raising</b>; Finfish"
+   },
+   {
+    "code": "112320",
+    "title": "Broilers and Other Meat Type Chicken Production",
+    "rank": 0.220197,
+    "snippet": "This industry comprises establishments primarily engaged in <b>raising</b> broilers, fryers, roasters, and other meat type chickens. Index: Broiler"
+   },
+   {
+    "code": "112930",
+    "title": "Fur-Bearing Animal and Rabbit Production",
+    "rank": 0.219699,
+    "snippet": "This industry comprises establishments primarily engaged in <b>raising</b> fur-bearing animals including rabbits. These animals may be <b>raised</b>"
+   }
+  ],
+  "We invoice customers net 30.": [
+   {
+    "code": "332114",
+    "title": "Custom Roll Forming",
+    "rank": 0.387334,
+    "snippet": "This U.S. industry comprises establishments primarily engaged in <b>custom</b> roll forming metal products by use of rotary motion … contours to bend or shape the products. Index: <b>Custom</b> roll forming metal products; Gutters and down spouts sheet"
+   },
+   {
+    "code": "325991",
+    "title": "Custom Compounding of Purchased Resins",
+    "rank": 0.351656,
+    "snippet": "industry comprises establishments primarily engaged in (1) <b>custom</b> mixing and blending plastics resins made elsewhere or (2) reformulating … plastics resins from recycled plastics products. Index: <b>Custom</b> compounding (i.e., blending and mixing) of purchased plastics resins; Plastics"
+   },
+   {
+    "code": "313210",
+    "title": "Broadwoven Fabric Mills",
+    "rank": 0.343006,
+    "snippet": "weaving; Hand weaving fabrics, more than 12 inches (<b>30</b> cm) in width; Hard fiber fabrics, broadwoven, weaving; Jacquard … fabrics (i.e., jute, linen, hemp, ramie), broadwoven, weaving; <b>Nets</b> and <b>nettings</b>, more than 12 inches in width, weaving"
+   },
+   {
+    "code": "337212",
+    "title": "Custom Architectural Woodwork and Millwork Manufacturing",
+    "rank": 0.320279,
+    "snippet": "industry comprises establishments primarily engaged in manufacturing <b>custom</b> designed interiors consisting of architectural woodwork and fixtures utilizing wood … labor input. A job might include <b>custom</b> manufacturing of display fixtures, gondolas, wall shelving units, entrance and window"
+   },
+   {
+    "code": "541511",
+    "title": "Custom Computer Programming Services",
+    "rank": 0.293105,
+    "snippet": "software to meet the needs of a particular <b>customer</b>. Index: Applications software programming services, <b>custom</b> computer; Computer program … software development, <b>custom</b>; Computer programming services, <b>custom</b>; Computer software analysis and design services, <b>custom</b>; Computer software programming services"
+   },
+   {
+    "code": "332992",
+    "title": "Small Arms Ammunition Manufacturing",
+    "rank": 0.29117,
+    "snippet": "small arms ammunition. Index: Ammunition, small arms (i.e., <b>30</b> mm. or less, 1.18 inch or less), manufacturing … shot manufacturing; Blank cartridges (i.e., <b>30</b> mm. or less, 1.18 inch or less) manufacturing; Bullet jackets and cores"
+   },
+   {
+    "code": "332993",
+    "title": "Ammunition (except Small Arms) Manufacturing",
+    "rank": 0.276096,
+    "snippet": "Index: Adapters, bombcluster, manufacturing; Ammunition (i.e., more than <b>30</b> mm., more than 1.18 inch) manufacturing; Ammunition loading … devices, missile, manufacturing; Artillery ammunition (i.e., more than <b>30</b> mm., more than 1.18 inch) manufacturing; Bag loading plants"
+   },
+   {
+    "code": "313240",
+    "title": "Knit Fabric Mills",
+    "rank": 0.18977,
+    "snippet": "Lace products (except apparel) made in lace mills; <b>Netting</b> made in warp or weft knitting mills; <b>Netting</b> made … lace or <b>net</b> machine; Pile fabrics made in warp or weft knitting mills; Tablecloths made in lace mills"
+   },
+   {
+    "code": "525910",
+    "title": "Open-End Investment Funds",
+    "rank": 0.17662,
+    "snippet": "redeemed at a specific price determined by the <b>net</b> asset value. Index: Funds, mutual, open-ended; Investment funds"
+   },
+   {
+    "code": "332618",
+    "title": "Other Fabricated Wire Product Manufacturing",
+    "rank": 0.172292,
+    "snippet": "wire; Chain, welded, made from purchased wire; Chicken <b>netting</b> made from purchased wire; Cloth, woven wire, made from … Nails, brads, and staples made from purchased wire; <b>Netting</b>, woven, made from purchased wire; Paper clips made from"
+   }
+  ],
+  "A percentage of each transaction volume.": [
+   {
+    "code": "522320",
+    "title": "Financial Transactions Processing, Reserve, and Clearinghouse Activities",
+    "rank": 0.446632,
+    "snippet": "more of the following: (1) financial <b>transaction</b> processing (except central bank); (2) reserve and liquidity services (except central … services, including peer-to-peer payment services; Financial <b>transactions</b> processing (except central bank); Processing financial <b>transactions</b>; Reserve"
+   },
+   {
+    "code": "521110",
+    "title": "Monetary Authorities-Central Bank",
+    "rank": 0.211405,
+    "snippet": "central bank; Federal Reserve Banks or Branches; Financial <b>transactions</b> processing of the central bank; Monetary authorities, central bank"
+   },
+   {
+    "code": "518210",
+    "title": "Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services",
+    "rank": 0.182246,
+    "snippet": "services; Data processing services (except payroll services, financial <b>transaction</b> processing services); Disk and diskette conversion services; Disk"
+   },
+   {
+    "code": "522210",
+    "title": "Credit Card Issuing",
+    "rank": 0.176262,
+    "snippet": "This industry comprises establishments primarily engaged"
+   },
+   {
+    "code": "331110",
+    "title": "Iron and Steel Mills and Ferroalloy Manufacturing",
+    "rank": 0.167376,
+    "snippet": "forgings made in iron and steel mills; High <b>percentage</b> nonferrous alloying elements (i.e., ferroalloys) manufacturing; Hoops made"
+   },
+   {
+    "code": "332721",
+    "title": "Precision Turned Product Manufacturing",
+    "rank": 0.124102,
+    "snippet": "basis. Generally precision turned product jobs are large <b>volume</b> using machines, such as automatic screw machines, rotary transfer"
+   },
+   {
+    "code": "332710",
+    "title": "Machine Shops",
+    "rank": 0.119513,
+    "snippet": "order basis. Generally machine shop jobs are low <b>volume</b> using machine tools, such as lathes (including computer numerically"
+   },
+   {
+    "code": "541120",
+    "title": "Offices of Notaries",
+    "rank": 0.118193,
+    "snippet": "executing legal documents, such as real estate <b>transactions</b>, wills, and contracts; and in receiving, indexing, and storing such"
+   },
+   {
+    "code": "522390",
+    "title": "Other Activities Related to Credit Intermediation",
+    "rank": 0.090948,
+    "snippet": "intermediation (except mortgage and loan brokerage; and financial <b>transactions</b> processing, reserve, and clearinghouse activities). Index: Check cashing services"
+   },
+   {
+    "code": "541350",
+    "title": "Building Inspection Services",
+    "rank": 0.090339,
+    "snippet": "buyers or others involved in real estate <b>transactions</b>. Building inspection bureaus and establishments providing home inspection services"
+   }
+  ],
+  "Licensing revenue and setup fees.": [
+   {
+    "code": "926150",
+    "title": "Regulation, Licensing, and Inspection of Miscellaneous Commercial Sectors",
+    "rank": 0.403768,
+    "snippet": "comprises government establishments primarily engaged in the regulation, <b>licensing</b>, and inspection of commercial sectors, such as retail trade … Insurance commissions, government; Labor management negotiations boards, government; <b>Licensing</b> and permit issuance for business operations, government; <b>Licensing</b>"
+   },
+   {
+    "code": "533110",
+    "title": "Lessors of Nonfinancial Intangible Assets (except Copyrighted Works)",
+    "rank": 0.313453,
+    "snippet": "franchise agreements, for which a royalty payment or <b>licensing</b> <b>fee</b> is paid to the asset holder. Index: Brand … name <b>licensing</b>; Franchise agreements, leasing, selling or <b>licensing</b>, without providing other services; Industrial design <b>licensing</b>; Oil royalty companies"
+   },
+   {
+    "code": "561990",
+    "title": "All Other Support Services",
+    "rank": 0.308736,
+    "snippet": "clearinghouse); Diving services on a contract or <b>fee</b> basis; Document shredding services; Electrical meter reading services, contract; Firefighting … services, contract; Inventory computing services; Inventory taking services; <b>License</b> issuing services (except government), motor vehicle; Locating underground utility"
+   },
+   {
+    "code": "322219",
+    "title": "Other Paperboard Container Manufacturing",
+    "rank": 0.272971,
+    "snippet": "folding), made from purchased paper or paperboard; Boxes, <b>setup</b> (i.e., not shipped flat), made from purchased paperboard; Cartons … except folding) made from purchased paper or paperboard; <b>Setup</b> (i.e., not shipped flat) boxes made from purchased paperboard"
+   },
+   {
+    "code": "512230",
+    "title": "Music Publishers",
+    "rank": 0.259339,
+    "snippet": "other owners of musical compositions to produce <b>revenues</b> from the use of such works, generally through <b>licensing</b> agreements … Music copyright authorizing use; Music copyright buying and <b>licensing</b>; Music publishers; Music, sheet, publishers and printing combined; Publishers"
+   },
+   {
+    "code": "512250",
+    "title": "Record Production and Distribution",
+    "rank": 0.250007,
+    "snippet": "produced by others, and derive most of their <b>revenues</b> from the sales, leasing, <b>licensing</b>, or distribution of master … record production and distribution; Master recording leasing and <b>licensing</b>; Musical recording, releasing, promoting, and distributing; Prerecorded audio tapes"
+   },
+   {
+    "code": "926120",
+    "title": "Regulation and Administration of Transportation Programs",
+    "rank": 0.205092,
+    "snippet": "government establishments primarily engaged in the administration, regulation, <b>licensing</b>, planning, inspection, and investigation of transportation services and facilities … government establishments responsible for motor vehicle and operator <b>licensing</b>, the Coast Guard (except the Coast Guard Academy"
+   },
+   {
+    "code": "322130",
+    "title": "Paperboard Mills",
+    "rank": 0.203077,
+    "snippet": "paperboard combined manufacturing; Pulp mills producing paperboard; <b>Setup</b> boxboard stock manufacturing; Wet machine board mills"
+   },
+   {
+    "code": "921130",
+    "title": "Public Finance Activities",
+    "rank": 0.198252,
+    "snippet": "Board of Governors; Gambling control boards, nonoperating; Internal <b>Revenue</b> Service; Lottery control boards, nonoperating; Property tax assessors' offices"
+   },
+   {
+    "code": "926130",
+    "title": "Regulation and Administration of Communications, Electric, Gas, and Other Utilities",
+    "rank": 0.194285,
+    "snippet": "government establishments primarily engaged in the administration, regulation, <b>licensing</b>, and inspection of utilities, such as communications, electric power … water supply, and sewerage. Index: Communications commissions; Communications <b>licensing</b> commissions and agencies; Energy development and conservation programs, government"
+   }
+  ],
+  "making money": [
+   {
+    "code": "522390",
+    "title": "Other Activities Related to Credit Intermediation",
+    "rank": 0.264622,
+    "snippet": "clearinghouse activities). Index: Check cashing services; Loan servicing; <b>Money</b> order issuance services; <b>Money</b> transmission services; Payday lending services"
+   },
+   {
+    "code": "561613",
+    "title": "Armored Car Services",
+    "rank": 0.249039,
+    "snippet": "establishments primarily engaged in picking up and delivering <b>money</b>, receipts, or other valuable items. These establishments maintain personnel"
+   },
+   {
+    "code": "332999",
+    "title": "All Other Miscellaneous Fabricated Metal Product Manufacturing",
+    "rank": 0.218869,
+    "snippet": "Chests, fire or burglary resistive, metal, manufacturing; Chests, <b>money</b>, metal, manufacturing; Chests, safe deposit, metal, manufacturing; Combs, metal … rolling mills; Foundry cores manufacturing; Foundry pattern <b>making</b>; Fountains (except drinking), metal, manufacturing; Fountains, drinking (except mechanically refrigerated"
+   },
+   {
+    "code": "525910",
+    "title": "Open-End Investment Funds",
+    "rank": 0.208498,
+    "snippet": "funds, open-ended; Management investment offices, open-ended; <b>Money</b> market mutual funds, open-ended; Mutual funds, open-ended"
+   },
+   {
+    "code": "315210",
+    "title": "Cut and Sew Apparel Contractors",
+    "rank": 0.1893,
+    "snippet": "leather, vinyl), cut and sew apparel contractors; Belts, <b>money</b>, any material, cut and sew apparel contractors; Bibs … Burial garments cut and sew apparel contractors; Buttonhole <b>making</b> apparel contractors; Buttonhole <b>making</b>, fur goods"
+   },
+   {
+    "code": "525990",
+    "title": "Other Financial Vehicles",
+    "rank": 0.15771,
+    "snippet": "Funds, mutual, closed-end; Investment funds, closed-end; <b>Money</b> market mutual funds, closed-end; Mortgage real estate investment"
+   },
+   {
+    "code": "327211",
+    "title": "Flat Glass Manufacturing",
+    "rank": 0.154284,
+    "snippet": "float, plate) manufacturing; Glass, plate, made in glass <b>making</b> plants; Insulating glass, sealed units, made in glass <b>making</b> … plants; Laminated glass made in glass <b>making</b> plants; Stained glass and stained glass products made in glass <b>making</b>"
+   },
+   {
+    "code": "333242",
+    "title": "Semiconductor Machinery Manufacturing",
+    "rank": 0.147827,
+    "snippet": "semiconductor assembly and packaging equipment, and other semiconductor <b>making</b> machinery. Index: Etching equipment, semiconductor, manufacturing; Micro-lithography equipment … manufacturing; Semiconductor assembly and packaging machinery manufacturing; Semiconductor <b>making</b> machinery manufacturing; Surface mount machinery for <b>making</b> printed circuit"
+   },
+   {
+    "code": "322110",
+    "title": "Pulp Mills",
+    "rank": 0.140636,
+    "snippet": "manufacturing (i.e., chemical, mechanical, or semichemical processes) without <b>making</b> paper; Pulp manufacturing (made from bagasse, linters, rags, straw … wastepaper, or wood) without <b>making</b> paper; Pulp mills not <b>making</b> paper or paperboard; Wood pulp manufacturing"
+   },
+   {
+    "code": "331313",
+    "title": "Alumina Refining and Primary Aluminum Production",
+    "rank": 0.132764,
+    "snippet": "alumina (i.e., aluminum oxide) generally from bauxite; (2) <b>making</b> aluminum from alumina; and/or (3) <b>making</b> aluminum from alumina … rolling, drawing, extruding, or casting the aluminum they <b>make</b> into primary forms. Establishments in this industry may <b>make</b>"
+   }
+  ],
+  "Software": [
+   {
+    "code": "513210",
+    "title": "Software Publishers",
+    "rank": 0.452292,
+    "snippet": "This industry comprises establishments primarily engaged in <b>software</b> publishing. Establishments in this industry carry out operations necessary … producing and distributing computer <b>software</b>, such as designing, providing documentation, assisting in installation, and providing support services"
+   },
+   {
+    "code": "423430",
+    "title": "Computer and Computer Peripheral Equipment and Software Merchant Wholesalers",
+    "rank": 0.409288,
+    "snippet": "computer peripheral equipment, loaded computer boards, and/or computer <b>software</b>. Index: Computer boards, loaded, merchant wholesalers; Computer data storage … equipment merchant wholesalers; Computer printers merchant wholesalers; Computer <b>software</b>, packaged, merchant wholesalers; Computer terminals merchant wholesalers; Computers merchant"
+   },
+   {
+    "code": "611420",
+    "title": "Computer Training",
+    "rank": 0.22524,
+    "snippet": "computer repair), such as instruction in computer programming, <b>software</b> applications, computerized business systems, computer electronics technology, computer operations … Computer operator training; Computer programming schools; Computer programming, <b>software</b>, and systems training, online (through a website or mobile"
+   },
+   {
+    "code": "541511",
+    "title": "Custom Computer Programming Services",
+    "rank": 0.223496,
+    "snippet": "primarily engaged in writing, modifying, testing, and supporting <b>software</b> to meet the needs of a particular customer. Index … Applications <b>software</b> programming services, custom computer; Computer program or <b>software</b> development, custom; Computer programming services, custom; Computer <b>software</b>"
+   },
+   {
+    "code": "541519",
+    "title": "Other Computer Related Services",
+    "rank": 0.219063,
+    "snippet": "services). Establishments providing computer disaster recovery services or <b>software</b> installation services are included in this industry. Index: Computer … disaster recovery services; <b>Software</b> installation services, computer"
+   },
+   {
+    "code": "334610",
+    "title": "Manufacturing and Reproducing Magnetic and Optical Media",
+    "rank": 0.204168,
+    "snippet": "mass duplicating (i.e., making copies) audio, video, <b>software</b>, and other data on magnetic, optical, and similar media. These … establishments do not generally develop <b>software</b> or produce audio or video content. Index: Audiotape, blank, manufacturing; Blank tapes"
+   },
+   {
+    "code": "541512",
+    "title": "Computer Systems Design Services",
+    "rank": 0.198225,
+    "snippet": "designing computer systems that integrate computer hardware, <b>software</b>, and communication technologies. The hardware and <b>software</b> components … services; Computer hardware consulting services or consultants; Computer <b>software</b> consulting services or consultants; Computer systems integration analysis"
+   },
+   {
+    "code": "449210",
+    "title": "Electronics and Appliance Retailers",
+    "rank": 0.1949,
+    "snippet": "services; (4) retailing new prepackaged or downloadable computer <b>software</b> (without publishing); and/or (5) retailing prerecorded audio and video … band (CB) radio stores; Computer equipment stores; Computer <b>software</b>, prepackaged, new, mail-order houses; Computer stores; Consumer-type"
+   },
+   {
+    "code": "518210",
+    "title": "Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services",
+    "rank": 0.178742,
+    "snippet": "infrastructure, data processing services, Web hosting services (except <b>software</b> publishing), and related services, including streaming support services (except … data entry services. Index: Application hosting (excluding <b>software</b> publishing); Automated data processing services; Cloud computing services (except <b>software</b>"
+   },
+   {
+    "code": "459410",
+    "title": "Office Supplies and Stationery Retailers",
+    "rank": 0.169098,
+    "snippet": "This industry comprises establishments primarily engaged"
+   }
+  ],
+  "Professional services for businesses.": [
+   {
+    "code": "813990",
+    "title": "Other Similar Organizations (except Business, Professional, Labor, and Political Organizations)",
+    "rank": 0.64429,
+    "snippet": "organizations, social advocacy organizations, civic and social organizations, <b>business</b> associations, <b>professional</b> organizations, labor unions, and political organizations) primarily"
+   },
+   {
+    "code": "561330",
+    "title": "Professional Employer Organizations",
+    "rank": 0.565456,
+    "snippet": "providing human resources and human resource management <b>services</b> to client <b>businesses</b> and households. Establishments in this industry operate … employment relationship with client <b>businesses</b> or organizations and are specialized in performing a wide range of human resource"
+   },
+   {
+    "code": "611310",
+    "title": "Colleges, Universities, and Professional Schools",
+    "rank": 0.503326,
+    "snippet": "methods. Index: Academies, college or university; Academies, military <b>service</b> (college); Bible colleges offering baccalaureate degrees; <b>Business</b> colleges … Academy; Colleges (except junior colleges); Colleges, universities, and <b>professional</b> schools; Conservatories of music (colleges or universities); Dental schools"
+   },
+   {
+    "code": "541990",
+    "title": "All Other Professional, Scientific, and Technical Services",
+    "rank": 0.481623,
+    "snippet": "comprises establishments primarily engaged in the provision of <b>professional</b>, scientific, or technical <b>services</b> (except legal <b>services</b>; accounting … preparation, bookkeeping, and related <b>services</b>; architectural, engineering, and related <b>services</b>; specialized design <b>services</b>; computer systems design and related"
+   },
+   {
+    "code": "561439",
+    "title": "Other Business Service Centers (including Copy Shops)",
+    "rank": 0.419899,
+    "snippet": "providing photocopying, duplicating, blueprinting, and other document copying <b>services</b>, without also providing printing <b>services</b> (e.g., offset printing, quick … printing, digital printing, prepress <b>services</b>) and (2) establishments (except private mail centers) engaged in providing a range"
+   },
+   {
+    "code": "611430",
+    "title": "Professional and Management Development Training",
+    "rank": 0.40794,
+    "snippet": "short duration courses and seminars for management and <b>professional</b> development. Training for career development may be provided directly … simulation methods. Index: Continuing education online learning marketplace <b>services</b> (through a website or mobile application); Continuing education seminars"
+   },
+   {
+    "code": "561110",
+    "title": "Office Administrative Services",
+    "rank": 0.397432,
+    "snippet": "range of day-to-day office administrative <b>services</b>, such as financial planning; billing and recordkeeping; personnel; and physical … carry out the complete operations of a <b>business</b>. Index: Administrative management <b>services</b>; <b>Business</b> management <b>services</b>; Executive management <b>services</b>"
+   },
+   {
+    "code": "561499",
+    "title": "All Other Business Support Services",
+    "rank": 0.394022,
+    "snippet": "industry comprises establishments primarily engaged in providing <b>business</b> support <b>services</b> (except secretarial and other document preparation <b>services</b>; telephone … answering and telemarketing <b>services</b>; private mail <b>services</b> or document copying <b>services</b> conducted as separate activities or in conjunction"
+   },
+   {
+    "code": "813920",
+    "title": "Professional Organizations",
+    "rank": 0.371027,
+    "snippet": "industry comprises establishments primarily engaged in promoting the <b>professional</b> interests of their members and the profession … associations; Dietitians' associations; Educators' associations; Engineers' associations; Health <b>professionals</b>' associations; Hospital administrators' associations; Learned societies; Medical associations; Nurses"
+   },
+   {
+    "code": "813910",
+    "title": "Business Associations",
+    "rank": 0.367934,
+    "snippet": "industry comprises establishments primarily engaged in promoting the <b>business</b> interests of their members. These establishments may conduct research … products and <b>services</b>; develop market statistics; sponsor quality and certification standards; lobby public officials; or publish newsletters, books"
+   }
+  ],
+  "E-commerce": [
+   {
+    "code": "459991",
+    "title": "Tobacco, Electronic Cigarette, and Other Smoking Supplies Retailers",
+    "rank": 0.369361,
+    "snippet": "This U.S. industry comprises establishments primarily engaged in <b>retailing</b> cigarettes, electronic cigarettes, cigars, tobacco, pipes, and other smokers … Cigar stores; Cigarette stands, permanent; Cigarette stands, temporary; <b>E</b>-cigarette stores; Electronic cigarette stores; Marijuana stores, medical"
+   },
+   {
+    "code": "813910",
+    "title": "Business Associations",
+    "rank": 0.329002,
+    "snippet": "bureaus; Boards of trade; Business associations; Chambers of <b>commerce</b>; Construction associations; Contractors' associations; Distributors' associations; Farmers' associations; Farmers … associations; Industrial associations; Insurers' associations; Junior chambers of <b>commerce</b>; Manufacturers' associations; Merchants' associations; Mining associations; Producers' associations; Public"
+   },
+   {
+    "code": "334310",
+    "title": "Audio and Video Equipment Manufacturing",
+    "rank": 0.18581,
+    "snippet": "players manufacturing; DVD (digital video disc) players manufacturing; <b>E</b>-book readers (i.e., dedicated) manufacturing; Home stereo systems manufacturing"
+   },
+   {
+    "code": "444120",
+    "title": "Paint and Wallpaper Retailers",
+    "rank": 0.093211,
+    "snippet": "This industry comprises establishments primarily engaged in <b>retailing</b> paint, wallpaper, and related supplies. Index: Paint stores; Wallpaper"
+   },
+   {
+    "code": "459910",
+    "title": "Pet and Pet Supplies Retailers",
+    "rank": 0.087708,
+    "snippet": "This industry comprises establishments primarily engaged in <b>retailing</b> pets, pet foods, and pet supplies. Index: Feed stores"
+   },
+   {
+    "code": "445250",
+    "title": "Fish and Seafood Retailers",
+    "rank": 0.086794,
+    "snippet": "This industry comprises establishments primarily engaged in <b>retailing</b> fresh, frozen, or cured fish and seafood products"
+   },
+   {
+    "code": "456120",
+    "title": "Cosmetics, Beauty Supplies, and Perfume Retailers",
+    "rank": 0.085929,
+    "snippet": "This industry comprises establishments primarily engaged in <b>retailing</b> cosmetics, perfumes, toiletries, and personal grooming products. Index: Beauty supply"
+   },
+   {
+    "code": "449122",
+    "title": "Window Treatment Retailers",
+    "rank": 0.085443,
+    "snippet": "This U.S. industry comprises establishments primarily engaged in <b>retailing</b> new window treatments, such as curtains, drapes, blinds"
+   },
+   {
+    "code": "445110",
+    "title": "Supermarkets and Other Grocery Retailers (except Convenience Retailers)",
+    "rank": 0.080739,
+    "snippet": "establishments generally known as supermarkets and other grocery <b>retailers</b> (except convenience <b>retailers</b>) primarily engaged in <b>retailing</b> a general … industry are delicatessen-type establishments primarily engaged in <b>retailing</b> a general line of food. Index: Commissaries, primarily groceries"
+   },
+   {
+    "code": "445230",
+    "title": "Fruit and Vegetable Retailers",
+    "rank": 0.079775,
+    "snippet": "This industry comprises establishments primarily engaged in <b>retailing</b> fresh fruits and vegetables. Index: Fruit and vegetable stands, permanent"
+   }
+  ],
+  "Consulting": [
+   {
+    "code": "541618",
+    "title": "Other Management Consulting Services",
+    "rank": 0.450811,
+    "snippet": "industry comprises establishments primarily engaged in providing management <b>consulting</b> services (except administrative and general management <b>consulting</b>; human resources … <b>consulting</b>; marketing <b>consulting</b>; or process, physical distribution, and logistics <b>consulting</b>). Establishments providing telecommunications or utilities management <b>consulting</b> services"
+   },
+   {
+    "code": "541613",
+    "title": "Marketing Consulting Services",
+    "rank": 0.405956,
+    "snippet": "marketing planning and strategy. Index: Customer service management <b>consulting</b> services; Marketing <b>consulting</b> services; Marketing management <b>consulting</b> services … product development <b>consulting</b> services; Sales management <b>consulting</b> services"
+   },
+   {
+    "code": "541690",
+    "title": "Other Scientific and Technical Consulting Services",
+    "rank": 0.377526,
+    "snippet": "scientific and technical issues (except environmental). Index: Agricultural <b>consulting</b> services; Agrology <b>consulting</b> services; Agronomy <b>consulting</b> services; Biological <b>consulting</b> … services; Building envelope <b>consulting</b> services; Chemical <b>consulting</b> services; Dairy herd <b>consulting</b> services; Economic <b>consulting</b> services; Energy <b>consulting</b> services"
+   },
+   {
+    "code": "541612",
+    "title": "Human Resources Consulting Services",
+    "rank": 0.376008,
+    "snippet": "wage and salary administration. Index: Actuarial <b>consulting</b> services (except insurance actuarial services); Benefit <b>consulting</b> services; Compensation <b>consulting</b> services … Compensation planning services; Employee assessment <b>consulting</b> services; Employee benefit <b>consulting</b> services; Employee compensation <b>consulting</b> services; Human resource <b>consulting</b>"
+   },
+   {
+    "code": "541620",
+    "title": "Environmental Consulting Services",
+    "rank": 0.369619,
+    "snippet": "environmental law. Establishments providing sanitation or site remediation <b>consulting</b> services are included in this industry. Index: Ecological restoration … <b>consulting</b> services; Environmental <b>consulting</b> services; Environmental reclamation planning services; Sanitation <b>consulting</b> services; Site remediation <b>consulting</b> services; Wetland restoration"
+   },
+   {
+    "code": "541611",
+    "title": "Administrative Management and General Management Consulting Services",
+    "rank": 0.358019,
+    "snippet": "This industry also includes establishments of general management <b>consultants</b> that provide a full range of administrative, human resource … marketing, process, physical distribution, logistics, or other management <b>consulting</b> services to clients. Index: Administrative management <b>consulting</b> services; Business"
+   },
+   {
+    "code": "541614",
+    "title": "Process, Physical Distribution, and Logistics Consulting Services",
+    "rank": 0.347835,
+    "snippet": "materials management and handling. Index: Customs <b>consulting</b> services; Efficiency management (i.e., efficiency expert) <b>consulting</b> services; Freight rate auditor … services; Freight rate <b>consulting</b> services; Freight traffic <b>consulting</b> services; Inventory planning and control management <b>consulting</b> services; Logistics"
+   },
+   {
+    "code": "541310",
+    "title": "Architectural Services",
+    "rank": 0.187418,
+    "snippet": "Architects' (except landscape) private practices; Architectural (except landscape) <b>consultants</b>' offices; Architectural (except landscape) design services; Architectural (except landscape … services; Architectural construction specifications <b>consulting</b> services; Building architectural design services"
+   },
+   {
+    "code": "541410",
+    "title": "Interior Design Services",
+    "rank": 0.184747,
+    "snippet": "fittings and furniture. Interior designers and interior design <b>consultants</b> work in areas, such as hospitality design, health care … residential design. This industry also includes interior decorating <b>consultants</b> engaged exclusively in providing aesthetic services associated with interior"
+   },
+   {
+    "code": "541820",
+    "title": "Public Relations Agencies",
+    "rank": 0.184071,
+    "snippet": "image of their clients. Establishments providing lobbying, political <b>consulting</b>, or public relations <b>consulting</b> are included in this industry … Index: Lobbying services; Lobbyists' offices; Political <b>consulting</b> services; Public relations agencies; Public relations <b>consulting</b> services; Public relations services"
+   }
+  ],
+  "Sales of products.": [
+   {
+    "code": "522220",
+    "title": "Sales Financing",
+    "rank": 0.338911,
+    "snippet": "This industry comprises establishments primarily engaged in <b>sales</b> financing or <b>sales</b> financing in combination with leasing. <b>Sales</b> financing … providing collateralized goods through a contractual installment <b>sales</b> agreement, either directly from or through arrangements with dealers. Index"
+   },
+   {
+    "code": "236117",
+    "title": "New Housing For-Sale Builders",
+    "rank": 0.284391,
+    "snippet": "investor. The land is included with the <b>sale</b> of the home. Establishments in this industry build single-family … merchant builders, but are also known as <b>production</b> or for-<b>sale</b> builders. Index: Apartment building for-<b>sale</b> builders"
+   },
+   {
+    "code": "236116",
+    "title": "New Multifamily Housing Construction (except For-Sale Builders)",
+    "rank": 0.272297,
+    "snippet": "apartment, construction general contractors; Custom builders (except for-<b>sale</b>), multifamily buildings; Duplex (i.e., one unit above the other … apartment construction general contractors; Home builders (except for-<b>sale</b>), multifamily; Housing, multifamily, construction general contractors; Low income housing"
+   },
+   {
+    "code": "112990",
+    "title": "All Other Animal Production",
+    "rank": 0.257755,
+    "snippet": "half of the establishment's agricultural <b>production</b> (i.e., value of animals for market). Index: Alpaca <b>production</b>; Aviaries … raising birds for <b>sale</b>); Bird <b>production</b> (e.g., canaries, love birds, parakeets, parrots); Bison <b>production</b>; Breeding of butterflies; Breeding"
+   },
+   {
+    "code": "236115",
+    "title": "New Single-Family Housing Construction (except For-Sale Builders)",
+    "rank": 0.248474,
+    "snippet": "Cottage construction general contractors; Custom builders (except for-<b>sale</b>), single-family home; Duplex (i.e., side-by-side) construction … general contractors; Home builders (except for-<b>sale</b>), single-family; Housing, single-family, construction general contractors; Log home construction"
+   },
+   {
+    "code": "512110",
+    "title": "Motion Picture and Video Production",
+    "rank": 0.244947,
+    "snippet": "television programs, or television commercials. Index: Animated cartoon <b>production</b>; Animated cartoon <b>production</b> and distribution; Commercials, television, <b>production</b>; Film … studios producing films; Films, motion picture <b>production</b>; Films, motion picture <b>production</b> and distribution; Instructional video <b>production</b>; Motion picture"
+   },
+   {
+    "code": "112930",
+    "title": "Fur-Bearing Animal and Rabbit Production",
+    "rank": 0.227361,
+    "snippet": "including rabbits. These animals may be raised for <b>sale</b> or for their pelt <b>production</b>. Index: Chinchilla <b>production</b> … <b>production</b>; Fur-bearing animal <b>production</b>; Mink <b>production</b>; Rabbit <b>production</b>"
+   },
+   {
+    "code": "541613",
+    "title": "Marketing Consulting Services",
+    "rank": 0.208798,
+    "snippet": "issues, such as developing marketing objectives and policies, <b>sales</b> forecasting, new <b>product</b> developing and pricing, licensing and franchise … Marketing consulting services; Marketing management consulting services; New <b>product</b> development consulting services; <b>Sales</b> management consulting services"
+   },
+   {
+    "code": "112330",
+    "title": "Turkey Production",
+    "rank": 0.204895,
+    "snippet": "engaged in raising turkeys for meat or egg <b>production</b>. Index: Egg <b>production</b>, turkey; Turkey egg <b>production</b>; Turkey <b>production</b>"
+   },
+   {
+    "code": "445132",
+    "title": "Vending Machine Operators",
+    "rank": 0.193746,
+    "snippet": "Index: Automatic merchandising machine operators; Vending machine merchandisers, <b>sale</b> of <b>products</b>"
+   }
+  ],
+  "SaaS": [
+   {
+    "code": "513210",
+    "title": "Software Publishers",
+    "rank": 0.263306,
+    "snippet": "This industry comprises establishments primarily engaged in <b>software</b> <b>publishing</b>. Establishments in this industry carry out operations necessary … producing and distributing computer <b>software</b>, such as designing, providing documentation, assisting in installation, and providing support services"
+   },
+   {
+    "code": "513140",
+    "title": "Directory and Mailing List Publishers",
+    "rank": 0.133247,
+    "snippet": "This industry comprises establishments primarily engaged in <b>publishing</b> directories, mailing lists, and collections or compilations of fact … compilations of public records, etc. These establishments may <b>publish</b> directories and mailing lists in print or electronic form"
+   },
+   {
+    "code": "513191",
+    "title": "Greeting Card Publishers",
+    "rank": 0.112903,
+    "snippet": "This U.S. industry comprises establishments primarily engaged in <b>publishing</b> greeting cards. These establishments may <b>publish</b> works in print … including exclusively on the Internet. Index: Greeting card <b>publishers</b>; Greeting card <b>publishers</b> (except exclusive Internet <b>publishing</b>); Greeting card"
+   },
+   {
+    "code": "513110",
+    "title": "Newspaper Publishers",
+    "rank": 0.109672,
+    "snippet": "This industry comprises establishments known as newspaper <b>publishers</b>. Establishments in this industry carry out operations necessary for producing … selling and preparing advertisements. These establishments may <b>publish</b> newspapers in print or electronic form, including exclusively"
+   },
+   {
+    "code": "423430",
+    "title": "Computer and Computer Peripheral Equipment and Software Merchant Wholesalers",
+    "rank": 0.102322,
+    "snippet": "computer peripheral equipment, loaded computer boards, and/or computer <b>software</b>. Index: Computer boards, loaded, merchant wholesalers; Computer data storage … equipment merchant wholesalers; Computer printers merchant wholesalers; Computer <b>software</b>, packaged, merchant wholesalers; Computer terminals merchant wholesalers; Computers merchant"
+   },
+   {
+    "code": "512230",
+    "title": "Music Publishers",
+    "rank": 0.099567,
+    "snippet": "music copyrights on behalf of copyright owners. <b>Publishers</b> of music books and sheet music are included in this … industry. Index: Music book (i.e., bound sheet music) <b>publishers</b>; Music book (i.e., bound sheet music) <b>publishers</b> and printing"
+   },
+   {
+    "code": "513199",
+    "title": "All Other Publishers",
+    "rank": 0.099499,
+    "snippet": "This U.S. industry comprises establishments generally known as <b>publishers</b> (except newspaper, magazine, book, directory, mailing list, music, <b>software</b> … greeting card <b>publishers</b>). These establishments may <b>publish</b> works in print or electronic form, including exclusively on the Internet"
+   },
+   {
+    "code": "516210",
+    "title": "Media Streaming Distribution Services, Social Networks, and Other Media Networks and Content Providers",
+    "rank": 0.095288,
+    "snippet": "advice columns, comic, news); Gaming sites, Internet (except <b>publishers</b>); Internet broadcasting; Internet entertainment broadcasting sites; Internet radio stations … sports, news) cable networks; Stand-alone streaming services; <b>Subscription</b> television networks; <b>Subscription</b> Video on Demand (SVOD) services; Syndicates"
+   },
+   {
+    "code": "449210",
+    "title": "Electronics and Appliance Retailers",
+    "rank": 0.088212,
+    "snippet": "services; (4) retailing new prepackaged or downloadable computer <b>software</b> (without <b>publishing</b>); and/or (5) retailing prerecorded audio and video … digital music and video files (without production or <b>publishing</b>), CDs, and DVDs. Index: Appliance stores, household-type; Audio"
+   },
+   {
+    "code": "518210",
+    "title": "Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services",
+    "rank": 0.083411,
+    "snippet": "infrastructure, data processing services, Web hosting services (except <b>software</b> <b>publishing</b>), and related services, including streaming support services (except … data entry services. Index: Application hosting (excluding <b>software</b> <b>publishing</b>); Automated data processing services; Cloud computing services (except <b>software</b>"
+   }
+  ],
+  "Self-service and tunnel car wash for cars and trucks.": [
+   {
+    "code": "811192",
+    "title": "Car Washes",
+    "rank": 2.102803,
+    "snippet": "industry comprises establishments primarily engaged in cleaning, <b>washing</b>, and/or waxing automotive vehicles, such as passenger <b>cars</b>, <b>trucks</b> … Automotive detailing <b>services</b> (i.e., cleaning, polishing); Automotive <b>washing</b> and polishing; <b>Car</b> detailers; <b>Car</b> <b>washes</b>; Detailing <b>services</b>"
+   },
+   {
+    "code": "812310",
+    "title": "Coin-Operated Laundries and Drycleaners",
+    "rank": 1.047163,
+    "snippet": "facilities with coin- or card-operated or similar <b>self</b>-<b>service</b> laundry and drycleaning equipment for customer … <b>servicing</b> coin- or card-operated or similar <b>self</b>-<b>service</b> laundry and drycleaning equipment for customer"
+   },
+   {
+    "code": "561613",
+    "title": "Armored Car Services",
+    "rank": 0.531039,
+    "snippet": "protect such properties while in transit. Index: Armored <b>car</b> <b>services</b>"
+   },
+   {
+    "code": "488490",
+    "title": "Other Support Activities for Road Transportation",
+    "rank": 0.526587,
+    "snippet": "vehicle towing) to road network users. Index: Bridge, <b>tunnel</b>, and highway operations; Bus terminal operation, independent; Cargo surveyors … <b>truck</b> transportation; Driving <b>services</b>, independent (e.g., automobile, <b>truck</b> delivery); Independent <b>truck</b> driver (except owner-operators); Inspection"
+   },
+   {
+    "code": "722514",
+    "title": "Cafeterias, Grill Buffets, and Buffets",
+    "rank": 0.518527,
+    "snippet": "steam tables, refrigerated areas, display grills, and <b>self</b>-<b>service</b> nonalcoholic beverage dispensing equipment. Patrons select from"
+   },
+   {
+    "code": "441110",
+    "title": "New Car Dealers",
+    "rank": 0.508992,
+    "snippet": "primarily engaged in retailing new automobiles and light <b>trucks</b>, such as sport utility vehicles, and passenger and cargo … activities, such as repair <b>services</b>, retailing used <b>cars</b>, and selling replacement parts and accessories. Index: Automobile dealers"
+   },
+   {
+    "code": "441120",
+    "title": "Used Car Dealers",
+    "rank": 0.494568,
+    "snippet": "primarily engaged in retailing used automobiles and light <b>trucks</b>, such as sport utility vehicles, and passenger and cargo … auto dealers; Automobile dealers, used only; Light utility <b>truck</b> dealers, used only; Used <b>car</b> dealers"
+   },
+   {
+    "code": "532112",
+    "title": "Passenger Car Leasing",
+    "rank": 0.479257,
+    "snippet": "industry comprises establishments primarily engaged in leasing passenger <b>cars</b> without drivers, generally for long periods of time. Index … Automobile leasing; <b>Car</b> leasing; Fleet leasing, passenger vehicle; Passenger <b>car</b> leasing; Passenger <b>truck</b> (light duty) leasing; Passenger"
+   },
+   {
+    "code": "532111",
+    "title": "Passenger Car Rental",
+    "rank": 0.465527,
+    "snippet": "industry comprises establishments primarily engaged in renting passenger <b>cars</b> without drivers, generally for short periods of time. Index … Automobile rental; <b>Car</b> rental; <b>Car</b> rental agencies; Hearse rental without driver; Limousine rental without driver; Luxury automobile rental"
+   },
+   {
+    "code": "531130",
+    "title": "Lessors of Miniwarehouses and Self-Storage Units",
+    "rank": 0.410004,
+    "snippet": "primarily engaged in renting or leasing space for <b>self</b>-storage. These establishments provide secure space (i.e., rooms … estate investment trusts (REITs), primarily leasing miniwarehouses and <b>self</b>-storage units; Lessors of miniwarehouses; Lessors of <b>self</b>"
+   }
+  ],
+  "A law firm handling business litigation for corporate clients.": [
+   {
+    "code": "541110",
+    "title": "Offices of Lawyers",
+    "rank": 0.578673,
+    "snippet": "known as lawyers or attorneys (i.e., counselors-at-<b>law</b>) primarily engaged in the practice of <b>law</b>. Establishments … range or in specific areas of <b>law</b>, such as criminal <b>law</b>, <b>corporate</b> <b>law</b>, family and estate <b>law</b>, patent"
+   },
+   {
+    "code": "488320",
+    "title": "Marine Cargo Handling",
+    "rank": 0.485473,
+    "snippet": "engaged in providing stevedoring and other marine cargo <b>handling</b> services (except warehousing). Index: Loading and unloading services … ports and harbors; Longshoremen services; Marine cargo <b>handling</b> services; Ship hold cleaning services; Stevedoring services"
+   },
+   {
+    "code": "551114",
+    "title": "Corporate, Subsidiary, and Regional Managing Offices",
+    "rank": 0.459457,
+    "snippet": "company or enterprise. Index: Centralized administrative offices; <b>Corporate</b> offices; District and regional offices; Head offices; Headquarters offices; Holding"
+   },
+   {
+    "code": "813990",
+    "title": "Other Similar Organizations (except Business, Professional, Labor, and Political Organizations)",
+    "rank": 0.446931,
+    "snippet": "organizations, social advocacy organizations, civic and social organizations, <b>business</b> associations, professional organizations, labor unions, and political organizations) primarily … associations, regulatory; Athletic leagues (i.e., regulating bodies); Condominium <b>corporations</b>; Condominium owners' associations; Cooperative owners' associations; Homeowners' associations; Homeowners"
+   },
+   {
+    "code": "611410",
+    "title": "Business and Secretarial Schools",
+    "rank": 0.402751,
+    "snippet": "diverse settings, such as the establishment's or <b>client</b>'s training facilities, educational institutions, the workplace … simulators and simulation methods. Index: <b>Business</b> colleges or schools not offering academic degrees; <b>Business</b> schools not offering academic"
+   },
+   {
+    "code": "611310",
+    "title": "Colleges, Universities, and Professional Schools",
+    "rank": 0.372825,
+    "snippet": "diverse settings, such as the establishment's or <b>client</b>'s training facilities, educational institutions, the workplace … military service (college); Bible colleges offering baccalaureate degrees; <b>Business</b> colleges or schools offering baccalaureate or graduate degrees; Coast"
+   },
+   {
+    "code": "561110",
+    "title": "Office Administrative Services",
+    "rank": 0.32598,
+    "snippet": "carry out the complete operations of a <b>business</b>. Index: Administrative management services; <b>Business</b> management services; Executive management services … Hotel management services (except complete operation of <b>client</b>'s <b>business</b>); Industrial management services; Management services (except complete operation"
+   },
+   {
+    "code": "813910",
+    "title": "Business Associations",
+    "rank": 0.323755,
+    "snippet": "industry comprises establishments primarily engaged in promoting the <b>business</b> interests of their members. These establishments may conduct research … farm granges); Animal breeders' associations; Bankers' associations; Better <b>business</b> bureaus; Boards of trade; <b>Business</b> associations; Chambers of commerce"
+   },
+   {
+    "code": "561439",
+    "title": "Other Business Service Centers (including Copy Shops)",
+    "rank": 0.302839,
+    "snippet": "services, and office product sales. Index: Blueprinting services; <b>Business</b> service centers (except private mail centers); <b>Business</b> service centers"
+   },
+   {
+    "code": "561330",
+    "title": "Professional Employer Organizations",
+    "rank": 0.295089,
+    "snippet": "human resources and human resource management services to <b>client</b> <b>businesses</b> and households. Establishments in this industry operate … employment relationship with <b>client</b> <b>businesses</b> or organizations and are specialized in performing a wide range of human resource"
+   }
+  ],
+  "Individual and small-business income tax return preparation.": [
+   {
+    "code": "541213",
+    "title": "Tax Preparation Services",
+    "rank": 1.315986,
+    "snippet": "establishments (except offices of CPAs) engaged in providing <b>tax</b> <b>return</b> <b>preparation</b> services without also providing accounting, bookkeeping, billing … payroll processing services. Basic knowledge of <b>tax</b> law and filing requirements is required. Index: <b>Income</b> <b>tax</b> compilation services"
+   },
+   {
+    "code": "541219",
+    "title": "Other Accounting Services",
+    "rank": 0.482765,
+    "snippet": "CPAs) engaged in providing accounting services (except <b>tax</b> <b>return</b> <b>preparation</b> services only or payroll services only). These establishments … also provide <b>tax</b> <b>return</b> <b>preparation</b> or payroll services. Accountant (except CPA) offices, bookkeeper offices, and billing offices"
+   },
+   {
+    "code": "332994",
+    "title": "Small Arms, Ordnance, and Ordnance Accessories Manufacturing",
+    "rank": 0.456692,
+    "snippet": "industry comprises establishments primarily engaged in manufacturing <b>small</b> arms, other ordnance, and/or ordnance accessories. Index: Aircraft artillery manufacturing … Depth charge projectors manufacturing; Field artillery manufacturing; Firearms, <b>small</b>, manufacturing; Flame throwers manufacturing; Generators, smoke, manufacturing; Grenade launchers"
+   },
+   {
+    "code": "813990",
+    "title": "Other Similar Organizations (except Business, Professional, Labor, and Political Organizations)",
+    "rank": 0.452582,
+    "snippet": "organizations, social advocacy organizations, civic and social organizations, <b>business</b> associations, professional organizations, labor unions, and political organizations) primarily"
+   },
+   {
+    "code": "541214",
+    "title": "Payroll Services",
+    "rank": 0.441652,
+    "snippet": "that information to generate paychecks, payroll reports, and <b>tax</b> filings. These establishments may use data processing and tabulating"
+   },
+   {
+    "code": "611410",
+    "title": "Business and Secretarial Schools",
+    "rank": 0.399163,
+    "snippet": "operation, reception, communications, and other skills designed for <b>individuals</b> pursuing a clerical or secretarial career. Instruction … simulators and simulation methods. Index: <b>Business</b> colleges or schools not offering academic degrees; <b>Business</b> schools not offering academic"
+   },
+   {
+    "code": "311991",
+    "title": "Perishable Prepared Food Manufacturing",
+    "rank": 0.396959,
+    "snippet": "industry comprises establishments primarily engaged in manufacturing perishable <b>prepared</b> foods, such as salads, sandwiches, <b>prepared</b> meals, fresh pizza … slaw, fresh, manufacturing; Egg noodles, fresh, manufacturing; Food, <b>prepared</b>, perishable, packaged for <b>individual</b> resale; Fruit, cut or peeled"
+   },
+   {
+    "code": "332992",
+    "title": "Small Arms Ammunition Manufacturing",
+    "rank": 0.369497,
+    "snippet": "industry comprises establishments primarily engaged in manufacturing <b>small</b> arms ammunition. Index: Ammunition, <b>small</b> arms … less, 1.18 inch or less), ammunition, manufacturing; Shells, <b>small</b> arms (i.e., 30 mm. or less, 1.18 inch"
+   },
+   {
+    "code": "523910",
+    "title": "Miscellaneous Intermediation",
+    "rank": 0.362169,
+    "snippet": "sell for their own account. Index: <b>Individuals</b> investing in financial contracts on own account; Investment clubs; Mineral royalties … royalties to investors); Securities speculators for own account; <b>Tax</b> liens dealing (i.e., acting as a principal in dealing"
+   },
+   {
+    "code": "332993",
+    "title": "Ammunition (except Small Arms) Manufacturing",
+    "rank": 0.340231,
+    "snippet": "comprises establishments primarily engaged in manufacturing ammunition (except <b>small</b> arms). Examples of products made by these establishments"
+   }
+  ],
+  "Family dental practice with two dentists and a hygienist.": [
+   {
+    "code": "621210",
+    "title": "Offices of Dentists",
+    "rank": 0.937833,
+    "snippet": "practitioners having the degree of D.M.D. (Doctor of <b>Dental</b> Medicine), D.D.S. (Doctor of <b>Dental</b> Surgery), or D.D.Sc. (Doctor … <b>Dental</b> Science) primarily engaged in the independent <b>practice</b> of general or specialized dentistry or <b>dental</b> surgery. These practitioners"
+   },
+   {
+    "code": "621399",
+    "title": "Offices of All Other Miscellaneous Health Practitioners",
+    "rank": 0.636526,
+    "snippet": "comprises establishments of independent health practitioners (except physicians; <b>dentists</b>; chiropractors; optometrists; mental health specialists; physical, occupational, and speech … podiatrists). These practitioners operate private or group <b>practices</b> in their own offices (e.g., centers, clinics"
+   },
+   {
+    "code": "339116",
+    "title": "Dental Laboratories",
+    "rank": 0.622432,
+    "snippet": "individual application. Index: Bridges, custom made in <b>dental</b> laboratories; <b>Dental</b> laboratories; Dentures, custom made in <b>dental</b> laboratories; Mouth … guards and protectors, custom made in <b>dental</b> laboratories; Orthodontic appliance, custom made in <b>dental</b> laboratories; Teeth, custom made"
+   },
+   {
+    "code": "339114",
+    "title": "Dental Equipment and Supplies Manufacturing",
+    "rank": 0.596513,
+    "snippet": "industry comprises establishments primarily engaged in manufacturing <b>dental</b> equipment and supplies used by <b>dental</b> laboratories and offices … <b>dentists</b>, such as <b>dental</b> chairs, <b>dental</b> instrument delivery systems, <b>dental</b> hand instruments, <b>dental</b> impression material, and <b>dental</b> cements"
+   },
+   {
+    "code": "423450",
+    "title": "Medical, Dental, and Hospital Equipment and Supplies Merchant Wholesalers",
+    "rank": 0.479892,
+    "snippet": "wholesalers; Beds, hospital, merchant wholesalers; Crutches merchant wholesalers; <b>Dental</b> chairs merchant wholesalers; <b>Dental</b> equipment and supplies merchant wholesalers … <b>Dentists</b>' professional supplies merchant wholesalers; Diagnostic equipment, medical, merchant wholesalers; Dressings, medical, merchant wholesalers; Electromedical equipment merchant wholesalers"
+   },
+   {
+    "code": "621410",
+    "title": "Family Planning Centers",
+    "rank": 0.432082,
+    "snippet": "staff primarily engaged in providing a range of <b>family</b> planning services on an outpatient basis, such as contraceptive … Birth control clinics; Childbirth preparation classes; Counseling services, <b>family</b> planning; <b>Family</b> planning centers; <b>Family</b> planning counseling services; Fertility"
+   },
+   {
+    "code": "621111",
+    "title": "Offices of Physicians (except Mental Health Specialists)",
+    "rank": 0.353643,
+    "snippet": "Osteopathic Medicine) primarily engaged in the independent <b>practice</b> of general or specialized medicine (except psychiatry or psychoanalysis … surgery. These practitioners operate private or group <b>practices</b> in their own offices (e.g., centers, clinics"
+   },
+   {
+    "code": "541110",
+    "title": "Offices of Lawyers",
+    "rank": 0.349911,
+    "snippet": "counselors-at-law) primarily engaged in the <b>practice</b> of law. Establishments in this industry may provide expertise … such as criminal law, corporate law, <b>family</b> and estate law, patent law, real estate"
+   },
+   {
+    "code": "236115",
+    "title": "New Single-Family Housing Construction (except For-Sale Builders)",
+    "rank": 0.343653,
+    "snippet": "responsible for the entire construction of new single-<b>family</b> housing, such as single-<b>family</b> detached houses and town … site assembly of modular and prefabricated houses. Single-<b>family</b> housing design-build firms and single-<b>family</b> construction management"
+   },
+   {
+    "code": "624190",
+    "title": "Other Individual and Family Services",
+    "rank": 0.340976,
+    "snippet": "establishments primarily engaged in providing nonresidential individual and <b>family</b> social assistance services (except those specifically directed toward children … offender rehabilitation agencies; Ex-offender self-help organizations; <b>Family</b> social service agencies; <b>Family</b> welfare services; Hotline centers; Individual"
+   }
+  ],
+  "We build custom wood kitchen cabinets in our shop and sell them to homeowners.": [
+   {
+    "code": "337110",
+    "title": "Wood Kitchen Cabinet and Countertop Manufacturing",
+    "rank": 1.397176,
+    "snippet": "This industry comprises establishments primarily engaged in manufacturing <b>wood</b> or plastics laminated on <b>wood</b> <b>kitchen</b> <b>cabinets</b>, bathroom vanities … countertops (except freestanding). The <b>cabinets</b> and counters may be made on a stock or <b>custom</b> basis. Index: Bathroom"
+   },
+   {
+    "code": "444180",
+    "title": "Other Building Material Dealers",
+    "rank": 0.729594,
+    "snippet": "primarily engaged in retailing specialized lines of new <b>building</b> materials, such as lumber, fencing, glass, doors, plumbing fixtures … supplies, electrical supplies, prefabricated <b>buildings</b> and kits, and <b>kitchen</b> and bath <b>cabinets</b> and countertops to be installed. Index"
+   },
+   {
+    "code": "423310",
+    "title": "Lumber, Plywood, Millwork, and Wood Panel Merchant Wholesalers",
+    "rank": 0.72018,
+    "snippet": "merchant wholesale distribution of lumber; plywood; reconstituted <b>wood</b> fiber products; <b>wood</b> fencing; doors and windows and their frames … materials); <b>wood</b> roofing and siding; and/or other <b>wood</b> or metal millwork. Index: <b>Building</b> board (e.g., fiber, flake, particle"
+   },
+   {
+    "code": "337122",
+    "title": "Nonupholstered Wood Household Furniture Manufacturing",
+    "rank": 0.674026,
+    "snippet": "industry comprises establishments primarily engaged in manufacturing nonupholstered <b>wood</b> household-type furniture and freestanding <b>cabinets</b> (except television, stereo … sewing machine <b>cabinets</b>). The furniture may be made on a stock or <b>custom</b> basis and may be assembled"
+   },
+   {
+    "code": "337211",
+    "title": "Wood Office Furniture Manufacturing",
+    "rank": 0.654623,
+    "snippet": "industry comprises establishments primarily engaged in manufacturing <b>wood</b> office-type furniture. The furniture may be made … stock or <b>custom</b> basis and may be assembled or unassembled (i.e., knockdown). Index: Bookcases, <b>wood</b> office-type, manufacturing"
+   },
+   {
+    "code": "321992",
+    "title": "Prefabricated Wood Building Manufacturing",
+    "rank": 0.629962,
+    "snippet": "industry comprises establishments primarily engaged in manufacturing prefabricated <b>wood</b> <b>buildings</b> and <b>wood</b> sections and panels for prefabricated <b>wood</b> … <b>buildings</b>. Index: <b>Buildings</b>, prefabricated, <b>wood</b>, manufacturing; Chicken coops, prefabricated, <b>wood</b>, manufacturing; Corn cribs, prefabricated, <b>wood</b>, manufacturing; Farm <b>buildings</b>"
+   },
+   {
+    "code": "337126",
+    "title": "Household Furniture (except Wood and Upholstered) Manufacturing",
+    "rank": 0.624243,
+    "snippet": "nonupholstered household-type furniture of materials other than <b>wood</b>, such as metal, plastics, reed, rattan, wicker, and fiberglass … seats or backs), made on a stock or <b>custom</b> basis, and may be assembled or unassembled (i.e., knockdown"
+   },
+   {
+    "code": "337214",
+    "title": "Office Furniture (except Wood) Manufacturing",
+    "rank": 0.58485,
+    "snippet": "furniture may be made on a stock or <b>custom</b> basis and may be assembled or unassembled (i.e., knockdown … Index: Bookcases (except <b>wood</b>), office-type, manufacturing; <b>Cabinets</b> (except <b>wood</b>), office-type, freestanding, manufacturing; Chairs (except <b>wood</b>), office"
+   },
+   {
+    "code": "321999",
+    "title": "All Other Miscellaneous Wood Product Manufacturing",
+    "rank": 0.549082,
+    "snippet": "industry comprises establishments primarily engaged in manufacturing <b>wood</b> products (except establishments operating sawmills and preservation facilities; establishments manufacturing … veneer, engineered <b>wood</b> products, millwork, <b>wood</b> containers, pallets, and <b>wood</b> container parts; and establishments making manufactured homes"
+   },
+   {
+    "code": "337212",
+    "title": "Custom Architectural Woodwork and Millwork Manufacturing",
+    "rank": 0.511399,
+    "snippet": "industry comprises establishments primarily engaged in manufacturing <b>custom</b> designed interiors consisting of architectural woodwork and fixtures utilizing <b>wood</b> … <b>wood</b> products, and plastics laminates. All of the industry output is made to individual order"
+   }
+  ],
+  "We sell subscriptions to our own cloud software that schedules appointments for hair salons.": [
+   {
+    "code": "812112",
+    "title": "Beauty Salons",
+    "rank": 0.748733,
+    "snippet": "those known as barber shops or men's <b>hair</b> stylist shops) primarily engaged in one or more … cutting, trimming, shampooing, coloring, waving, or styling <b>hair</b>; (2) providing facials; and (3) applying makeup (except permanent makeup"
+   },
+   {
+    "code": "812113",
+    "title": "Nail Salons",
+    "rank": 0.717262,
+    "snippet": "pedicures, and nail extensions. Index: Manicure and pedicure <b>salons</b>; Manicurist services; Nail <b>salons</b>; Pedicure and manicure <b>salons</b>; Pedicurist"
+   },
+   {
+    "code": "513210",
+    "title": "Software Publishers",
+    "rank": 0.667364,
+    "snippet": "This industry comprises establishments primarily engaged in <b>software</b> publishing. Establishments in this industry carry out operations necessary … producing and distributing computer <b>software</b>, such as designing, providing documentation, assisting in installation, and providing support services"
+   },
+   {
+    "code": "812199",
+    "title": "Other Personal Care Services",
+    "rank": 0.471753,
+    "snippet": "primarily engaged in providing personal care services (except <b>hair</b>, nail, facial, nonpermanent makeup, or non-medical diet … personal care services); Day spas; Depilatory (i.e., <b>hair</b> removal) <b>salons</b>; Ear piercing services; Electrolysis (i.e., <b>hair</b> removal) <b>salons</b>"
+   },
+   {
+    "code": "481111",
+    "title": "Scheduled Passenger Air Transportation",
+    "rank": 0.466822,
+    "snippet": "freight over regular routes and on regular <b>schedules</b>. Establishments in this industry operate flights even if partially loaded … <b>Scheduled</b> air passenger carriers including commuter and helicopter carriers (except scenic and sightseeing) are included in this industry"
+   },
+   {
+    "code": "481112",
+    "title": "Scheduled Freight Air Transportation",
+    "rank": 0.451941,
+    "snippet": "transporting passengers over regular routes and on regular <b>schedules</b>. Establishments in this industry operate flights even if partially … loaded. Establishments primarily engaged in providing <b>scheduled</b> air transportation of mail on a contract basis are included"
+   },
+   {
+    "code": "518210",
+    "title": "Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services",
+    "rank": 0.427192,
+    "snippet": "infrastructure, data processing services, Web hosting services (except <b>software</b> publishing), and related services, including streaming support services (except … data entry services. Index: Application hosting (excluding <b>software</b> publishing); Automated data processing services; <b>Cloud</b> computing services (except <b>software</b>"
+   },
+   {
+    "code": "423430",
+    "title": "Computer and Computer Peripheral Equipment and Software Merchant Wholesalers",
+    "rank": 0.409288,
+    "snippet": "computer peripheral equipment, loaded computer boards, and/or computer <b>software</b>. Index: Computer boards, loaded, merchant wholesalers; Computer data storage … equipment merchant wholesalers; Computer printers merchant wholesalers; Computer <b>software</b>, packaged, merchant wholesalers; Computer terminals merchant wholesalers; Computers merchant"
+   },
+   {
+    "code": "323111",
+    "title": "Commercial Printing (except Screen and Books)",
+    "rank": 0.301728,
+    "snippet": "publishing; Albums (e.g., photo, scrap) and refills manufacturing; <b>Appointment</b> books and refills manufacturing; Art prints commercial printing (except … guides commercial printing (except screen) without publishing; Radio <b>schedules</b> commercial printing (except screen) without publishing; Religious magazines"
+   },
+   {
+    "code": "541512",
+    "title": "Computer Systems Design Services",
+    "rank": 0.282519,
+    "snippet": "designing computer systems that integrate computer hardware, <b>software</b>, and communication technologies. The hardware and <b>software</b> components … services; Computer hardware consulting services or consultants; Computer <b>software</b> consulting services or consultants; Computer systems integration analysis"
+   }
+  ],
+  "We write custom software to each client's specifications under fixed-bid contracts for mid-size manufacturers.": [
+   {
+    "code": "541511",
+    "title": "Custom Computer Programming Services",
+    "rank": 0.797174,
+    "snippet": "This U.S. industry comprises establishments primarily engaged in <b>writing</b>, modifying, testing, and supporting <b>software</b> to meet the needs … particular <b>customer</b>. Index: Applications <b>software</b> programming services, <b>custom</b> computer; Computer program or <b>software</b> development, <b>custom</b>; Computer programming services"
+   },
+   {
+    "code": "518210",
+    "title": "Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services",
+    "rank": 0.687572,
+    "snippet": "infrastructure, data processing services, Web hosting services (except <b>software</b> publishing), and related services, including streaming support services (except … processing and specialized reports from data supplied by <b>clients</b> or provide automated data processing and data entry services"
+   },
+   {
+    "code": "513210",
+    "title": "Software Publishers",
+    "rank": 0.573249,
+    "snippet": "This industry comprises establishments primarily engaged in <b>software</b> publishing. Establishments in this industry carry out operations necessary … producing and distributing computer <b>software</b>, such as designing, providing documentation, assisting in installation, and providing support services"
+   },
+   {
+    "code": "423430",
+    "title": "Computer and Computer Peripheral Equipment and Software Merchant Wholesalers",
+    "rank": 0.499884,
+    "snippet": "computer peripheral equipment, loaded computer boards, and/or computer <b>software</b>. Index: Computer boards, loaded, merchant wholesalers; Computer data storage … equipment merchant wholesalers; Computer printers merchant wholesalers; Computer <b>software</b>, packaged, merchant wholesalers; Computer terminals merchant wholesalers; Computers merchant"
+   },
+   {
+    "code": "424110",
+    "title": "Printing and Writing Paper Merchant Wholesalers",
+    "rank": 0.470192,
+    "snippet": "merchant wholesale distribution of bulk printing and/or <b>writing</b> paper generally on rolls for further processing. Index: Envelope paper … wholesalers; Newsprint merchant wholesalers; Paper (e.g., fine, printing, <b>writing</b>), bulk, merchant wholesalers; Printing paper, bulk, merchant wholesalers"
+   },
+   {
+    "code": "523940",
+    "title": "Portfolio Management and Investment Advice",
+    "rank": 0.438657,
+    "snippet": "commission basis and/or providing <b>customized</b> investment advice to <b>clients</b> on a fee basis. Establishments providing portfolio management have … decisions, and they derive fees based on the <b>size</b> and/or overall performance of the portfolio. Establishments providing investment"
+   },
+   {
+    "code": "337212",
+    "title": "Custom Architectural Woodwork and Millwork Manufacturing",
+    "rank": 0.436243,
+    "snippet": "This U.S. industry comprises establishments primarily engaged in <b>manufacturing</b> <b>custom</b> designed interiors consisting of architectural woodwork and fixtures … labor input. A job might include <b>custom</b> <b>manufacturing</b> of display fixtures, gondolas, wall shelving units, entrance and window"
+   },
+   {
+    "code": "332114",
+    "title": "Custom Roll Forming",
+    "rank": 0.435821,
+    "snippet": "This U.S. industry comprises establishments primarily engaged in <b>custom</b> roll forming metal products by use of rotary motion … contours to bend or shape the products. Index: <b>Custom</b> roll forming metal products; Gutters and down spouts sheet"
+   },
+   {
+    "code": "325998",
+    "title": "All Other Miscellaneous Chemical Product and Preparation Manufacturing",
+    "rank": 0.371427,
+    "snippet": "This U.S. industry comprises establishments primarily engaged in <b>manufacturing</b> chemical products (except basic chemicals, resins, and synthetic rubber … cleaning compounds, and toilet preparations; printing inks; explosives; <b>custom</b> compounding of purchased resins; and photographic films, papers, plates"
+   },
+   {
+    "code": "325991",
+    "title": "Custom Compounding of Purchased Resins",
+    "rank": 0.351656,
+    "snippet": "industry comprises establishments primarily engaged in (1) <b>custom</b> mixing and blending plastics resins made elsewhere or (2) reformulating … plastics resins from recycled plastics products. Index: <b>Custom</b> compounding (i.e., blending and mixing) of purchased plastics resins; Plastics"
+   }
+  ],
+  "A counter-service coffee shop selling espresso drinks and pastries to walk-in customers.": [
+   {
+    "code": "722515",
+    "title": "Snack and Nonalcoholic Beverage Bars",
+    "rank": 0.617295,
+    "snippet": "popcorn, or (2) serving nonalcoholic beverages, such as <b>coffee</b>, juices, or sodas for consumption on or near … premises. These establishments may carry and <b>sell</b> a combination of snack, nonalcoholic beverage, and other related products"
+   },
+   {
+    "code": "312111",
+    "title": "Soft Drink Manufacturing",
+    "rank": 0.586884,
+    "snippet": "industry comprises establishments primarily engaged in manufacturing soft <b>drinks</b> and artificially carbonated waters. Index: Artificially carbonated waters manufacturing … Beverages, fruit and vegetable <b>drinks</b>, cocktails, and ades, manufacturing; Beverages, soft <b>drink</b> (including artificially carbonated waters), manufacturing; Carbonated"
+   },
+   {
+    "code": "445298",
+    "title": "All Other Specialty Food Retailers",
+    "rank": 0.569734,
+    "snippet": "premises. Index: Bottled water providers, direct <b>selling</b>; <b>Coffee</b> and tea (i.e., packaged) stores; Dairy product stores … Frozen food and freezer meal plan providers, direct <b>selling</b>; Gourmet food stores; Ice cream (i.e., packaged) stores; Meal"
+   },
+   {
+    "code": "311813",
+    "title": "Frozen Cakes, Pies, and Other Pastries Manufacturing",
+    "rank": 0.558264,
+    "snippet": "frozen, manufacturing; Frozen cake manufacturing; Knishes, frozen, manufacturing; <b>Pastries</b> (e.g., Danish, French), frozen, manufacturing; Pies, frozen, manufacturing; Sweet"
+   },
+   {
+    "code": "337212",
+    "title": "Custom Architectural Woodwork and Millwork Manufacturing",
+    "rank": 0.524809,
+    "snippet": "industry comprises establishments primarily engaged in manufacturing <b>custom</b> designed interiors consisting of architectural woodwork and fixtures utilizing wood … made to individual order on a job <b>shop</b> basis and requires skilled craftsmen as a labor input"
+   },
+   {
+    "code": "311920",
+    "title": "Coffee and Tea Manufacturing",
+    "rank": 0.435278,
+    "snippet": "more of the following: (1) roasting <b>coffee</b>; (2) manufacturing <b>coffee</b> and tea concentrates (including instant and freeze-dried … manufacturing herbal tea; and (5) manufacturing <b>coffee</b> extracts, flavorings, and syrups. Index: <b>Coffee</b> concentrates (i.e., instant <b>coffee</b>) manufacturing"
+   },
+   {
+    "code": "722410",
+    "title": "Drinking Places (Alcoholic Beverages)",
+    "rank": 0.420227,
+    "snippet": "comprises establishments known as bars, taverns, nightclubs, or <b>drinking</b> places primarily engaged in preparing and serving alcoholic beverages … consumption. These establishments may also provide limited food <b>services</b>. Index: Alcoholic beverage <b>drinking</b> places; Bars (i.e., <b>drinking</b> places"
+   },
+   {
+    "code": "812111",
+    "title": "Barber Shops",
+    "rank": 0.413688,
+    "snippet": "This U.S. industry comprises establishments known as barber <b>shops</b> or men's hair stylist <b>shops</b> primarily engaged … shaving and trimming men's beards. Index: Barber <b>shops</b>; Hair stylist <b>services</b>, men's; Hair stylist <b>shops</b>"
+   },
+   {
+    "code": "541511",
+    "title": "Custom Computer Programming Services",
+    "rank": 0.408991,
+    "snippet": "software to meet the needs of a particular <b>customer</b>. Index: Applications software programming <b>services</b>, <b>custom</b> computer; Computer program … software development, <b>custom</b>; Computer programming <b>services</b>, <b>custom</b>; Computer software analysis and design <b>services</b>, <b>custom</b>; Computer software programming <b>services</b>"
+   },
+   {
+    "code": "722513",
+    "title": "Limited-Service Restaurants",
+    "rank": 0.40473,
+    "snippet": "industry comprises establishments primarily engaged in providing food <b>services</b> (except snack and nonalcoholic beverage bars) where patrons generally … select items and pay before eating. Food and <b>drink</b> may be consumed on premises, taken out, or delivered"
+   }
+  ],
+  "We install and service commercial heating and air conditioning systems for office buildings.": [
+   {
+    "code": "238220",
+    "title": "Plumbing, Heating, and Air-Conditioning Contractors",
+    "rank": 1.319137,
+    "snippet": "This industry comprises establishments primarily engaged in <b>installing</b> and <b>servicing</b> plumbing, <b>heating</b>, and <b>air</b>-<b>conditioning</b> equipment. Contractors … work, additions, alterations, maintenance, and repairs. Index: <b>Air</b> <b>system</b> balancing and testing; <b>Air</b> vent <b>installation</b>; <b>Air</b>-<b>conditioning</b> <b>system</b>"
+   },
+   {
+    "code": "333415",
+    "title": "Air-Conditioning and Warm Air Heating Equipment and Commercial and Industrial Refrigeration Equipment Manufacturing",
+    "rank": 1.231435,
+    "snippet": "industry comprises establishments primarily engaged in (1) manufacturing <b>air</b>-<b>conditioning</b> (except motor vehicle) and warm <b>air</b> furnace equipment … and/or (2) manufacturing <b>commercial</b> and industrial refrigeration and freezer equipment. Index: <b>Air</b>-conditioners, unit (e.g., motor home, travel"
+   },
+   {
+    "code": "221330",
+    "title": "Steam and Air-Conditioning Supply",
+    "rank": 1.078853,
+    "snippet": "industry comprises establishments primarily engaged in providing steam, <b>heated</b> <b>air</b>, or cooled <b>air</b>. The steam distribution … through mains. Index: <b>Air</b>-<b>conditioning</b> supply; Cooled <b>air</b> distribution; Distribution of cooled <b>air</b>; Distribution of <b>heated</b> <b>air</b>; Distribution"
+   },
+   {
+    "code": "423730",
+    "title": "Warm Air Heating and Air-Conditioning Equipment and Supplies Merchant Wholesalers",
+    "rank": 1.077681,
+    "snippet": "engaged in the merchant wholesale distribution of warm <b>air</b> <b>heating</b> and <b>air</b>-<b>conditioning</b> equipment and supplies. Index: <b>Air</b> … pollution control equipment and supplies merchant wholesalers; <b>Air</b>-<b>conditioning</b> equipment (except room units) merchant wholesalers; Automotive <b>air</b>-conditioners"
+   },
+   {
+    "code": "334512",
+    "title": "Automatic Environmental Control Manufacturing for Residential, Commercial, and Appliance Use",
+    "rank": 0.888527,
+    "snippet": "automatic controls and regulators for applications, such as <b>heating</b>, <b>air</b>-<b>conditioning</b>, refrigeration, and appliances. Index: <b>Air</b> flow controllers … except valves), <b>air</b>-<b>conditioning</b> and refrigeration, manufacturing; Appliance controls manufacturing; Appliance regulators (except switches) manufacturing; <b>Building</b> <b>services</b> monitoring"
+   },
+   {
+    "code": "333414",
+    "title": "Heating Equipment (except Warm Air Furnaces) Manufacturing",
+    "rank": 0.775416,
+    "snippet": "industry comprises establishments primarily engaged in manufacturing <b>heating</b> equipment (except electric and warm <b>air</b> furnaces), such as <b>heating</b> … boilers, <b>heating</b> stoves, floor and wall furnaces, and wall and baseboard <b>heating</b> units. Index: Baseboard <b>heating</b> equipment manufacturing"
+   },
+   {
+    "code": "238290",
+    "title": "Other Building Equipment Contractors",
+    "rank": 0.751711,
+    "snippet": "This industry comprises establishments primarily engaged in <b>installing</b> or <b>servicing</b> <b>building</b> equipment (except electrical, plumbing, <b>heating</b>, cooling … ventilation equipment). The repair and maintenance of miscellaneous <b>building</b> equipment is included in this industry. The work performed"
+   },
+   {
+    "code": "333413",
+    "title": "Industrial and Commercial Fan and Blower and Air Purification Equipment Manufacturing",
+    "rank": 0.644031,
+    "snippet": "comprises establishments primarily engaged in (1) manufacturing stationary <b>air</b> purification equipment, such as industrial dust and fume collection … equipment, electrostatic precipitation equipment, warm <b>air</b> furnace filters, <b>air</b> washers, and other dust collection equipment, and/or (2) manufacturing"
+   },
+   {
+    "code": "532490",
+    "title": "Other Commercial and Industrial Machinery and Equipment Rental and Leasing",
+    "rank": 0.572333,
+    "snippet": "forestry machinery and equipment without operators; and <b>office</b> machinery and equipment). Establishments in this industry rent or lease … telecommunications, motion picture, theatrical machinery and equipment, or <b>service</b> industry machinery; institutional (i.e., public <b>building</b>) furniture, such"
+   },
+   {
+    "code": "532411",
+    "title": "Commercial Air, Rail, and Water Transportation Equipment Rental and Leasing",
+    "rank": 0.568758,
+    "snippet": "except pleasure) without crew; Boat rental or leasing, <b>commercial</b>; Railroad car rental or leasing; Ship rental or leasing"
+   }
+  ],
+  "Long-haul full-truckload freight trucking across the lower 48 states for shippers.": [
+   {
+    "code": "484121",
+    "title": "General Freight Trucking, Long-Distance, Truckload",
+    "rank": 1.992578,
+    "snippet": "industry comprises establishments primarily engaged in providing <b>long</b>-distance general <b>freight</b> <b>truckload</b> (TL) <b>trucking</b>. These <b>long</b>-distance general … <b>freight</b> <b>truckload</b> carrier establishments provide <b>full</b> <b>truck</b> movement of <b>freight</b> from origin to destination. The shipment of <b>freight</b>"
+   },
+   {
+    "code": "484122",
+    "title": "General Freight Trucking, Long-Distance, Less Than Truckload",
+    "rank": 1.909776,
+    "snippet": "industry comprises establishments primarily engaged in providing <b>long</b>-distance, general <b>freight</b>, less than <b>truckload</b> (LTL) <b>trucking</b>. LTL carriage … characterized as multiple shipments combined onto a single <b>truck</b> for multiple deliveries within a network. These establishments"
+   },
+   {
+    "code": "484230",
+    "title": "Specialized Freight (except Used Goods) Trucking, Long-Distance",
+    "rank": 1.282325,
+    "snippet": "This industry comprises establishments primarily engaged in providing <b>long</b>-distance specialized <b>trucking</b>. These establishments provide <b>trucking</b> between metropolitan … areas that may <b>cross</b> North American country borders. Index: Automobile carrier <b>trucking</b>, <b>long</b>-distance; Boat <b>hauling</b>, <b>truck</b>, <b>long</b>"
+   },
+   {
+    "code": "484220",
+    "title": "Specialized Freight (except Used Goods) Trucking, Local",
+    "rank": 0.963765,
+    "snippet": "comprises establishments primarily engaged in providing local, specialized <b>trucking</b>. Local <b>trucking</b> establishments provide <b>trucking</b> within a metropolitan area … that may <b>cross</b> <b>state</b> lines. Generally the trips are same-day return. Index: Agricultural products <b>trucking</b>, local"
+   },
+   {
+    "code": "482111",
+    "title": "Line-Haul Railroads",
+    "rank": 0.870574,
+    "snippet": "This U.S. industry comprises establishments known as line-<b>haul</b> railroads primarily engaged in operating railroads for the transport … passengers and/or cargo over a <b>long</b> distance within a rail network. These establishments provide for the intercity movement"
+   },
+   {
+    "code": "484110",
+    "title": "General Freight Trucking, Local",
+    "rank": 0.861021,
+    "snippet": "comprises establishments primarily engaged in providing local general <b>freight</b> <b>trucking</b>. General <b>freight</b> <b>trucking</b> establishments handle a wide variety … container or van trailer. Local general <b>freight</b> <b>trucking</b> establishments usually provide <b>trucking</b> within a metropolitan area which"
+   },
+   {
+    "code": "488510",
+    "title": "Freight Transportation Arrangement",
+    "rank": 0.818432,
+    "snippet": "comprises establishments primarily engaged in arranging transportation of <b>freight</b> between <b>shippers</b> and carriers. These establishments are usually known … <b>freight</b> forwarders, marine shipping agents, or customs brokers and offer a combination of services spanning transportation modes"
+   },
+   {
+    "code": "722511",
+    "title": "Full-Service Restaurants",
+    "rank": 0.542333,
+    "snippet": "presenting live nontheatrical entertainment. Index: Bagel shops, <b>full</b> service; Brew pub restaurants, primarily serving meals, <b>full</b> service; Diners … <b>full</b> service; Doughnut shops, <b>full</b> service; Family restaurants, <b>full</b> service; Fine dining restaurants, <b>full</b> service; <b>Full</b> service restaurants"
+   },
+   {
+    "code": "483111",
+    "title": "Deep Sea Freight Transportation",
+    "rank": 0.459852,
+    "snippet": "from foreign ports. Index: Deep sea <b>freight</b> transportation to or from foreign ports; <b>Freight</b> transportation, deep … foreign ports; Ship chartering with crew, deep sea <b>freight</b> transportation to or from foreign ports; Shipping <b>freight</b>"
+   },
+   {
+    "code": "483113",
+    "title": "Coastal and Great Lakes Freight Transportation",
+    "rank": 0.451856,
+    "snippet": "deep seas between ports of the United <b>States</b>, Puerto Rico, and United <b>States</b> island possessions or protectorates. Marine … Great Lakes (including St. Lawrence Seaway); Coastal <b>freight</b> transportation to and from domestic ports; Coastal shipping of <b>freight</b>"
+   }
+  ],
+  "Small-animal veterinary clinic offering exams, vaccinations, and surgery for dogs and cats.": [
+   {
+    "code": "541940",
+    "title": "Veterinary Services",
+    "rank": 1.385714,
+    "snippet": "This industry comprises establishments of licensed <b>veterinary</b> practitioners primarily engaged in the practice of <b>veterinary</b> medicine, dentistry … <b>surgery</b> for <b>animals</b>; and establishments primarily engaged in providing testing services for licensed <b>veterinary</b> practitioners. Index: <b>Animal</b> hospitals"
+   },
+   {
+    "code": "311111",
+    "title": "Dog and Cat Food Manufacturing",
+    "rank": 1.190221,
+    "snippet": "industry comprises establishments primarily engaged in manufacturing <b>dog</b> and <b>cat</b> food from ingredients, such as grains, oilseed mill … products, and meat products. Index: <b>Animal</b> feed mills, <b>dog</b> and <b>cat</b>, manufacturing; <b>Animal</b> feeds, prepared, <b>dog</b> and <b>cat</b>"
+   },
+   {
+    "code": "611691",
+    "title": "Exam Preparation and Tutoring",
+    "rank": 0.855586,
+    "snippet": "This U.S. industry comprises establishments primarily engaged in <b>offering</b> preparation for standardized examinations and/or academic tutoring services. Index … literacy instruction; College board preparation centers; College entrance <b>exam</b> preparation instruction; <b>Exam</b> preparation and tutoring online learning marketplace"
+   },
+   {
+    "code": "812910",
+    "title": "Pet Care (except Veterinary) Services",
+    "rank": 0.852264,
+    "snippet": "primarily engaged in providing pet care services (except <b>veterinary</b>), such as boarding, grooming, sitting, walking, and training pets … Index: <b>Animal</b> grooming services; <b>Animal</b> shelters; Boarding services, pet; <b>Dog</b> pounds; Grooming services, <b>animal</b>; Guard <b>dog</b> training services"
+   },
+   {
+    "code": "112990",
+    "title": "All Other Animal Production",
+    "rank": 0.732808,
+    "snippet": "industry comprises establishments primarily engaged in (1) raising <b>animals</b> (except cattle, hogs and pigs, poultry, sheep and goats … apiculture, horses and other equines; and fur-bearing <b>animals</b> including rabbits) or (2) raising a combination of <b>animals</b>"
+   },
+   {
+    "code": "311119",
+    "title": "Other Animal Food Manufacturing",
+    "rank": 0.723527,
+    "snippet": "industry comprises establishments primarily engaged in manufacturing <b>animal</b> food (except <b>dog</b> and <b>cat</b>) from ingredients, such as grains … meal, dehydrated, manufacturing; Alfalfa prepared as feed for <b>animals</b>; Alfalfa, cubed, manufacturing; <b>Animal</b> feed mills (except <b>dog</b>"
+   },
+   {
+    "code": "115210",
+    "title": "Support Activities for Animal Production",
+    "rank": 0.619236,
+    "snippet": "more of the following: (1) breeding services for <b>animals</b>, including companion <b>animals</b> (e.g., <b>cats</b>, <b>dogs</b>, pet birds … spraying; and (6) sheep dipping and shearing. Index: <b>Animal</b> semen banks; Artificial insemination services for livestock; Artificial insemination"
+   },
+   {
+    "code": "311611",
+    "title": "Animal (except Poultry) Slaughtering",
+    "rank": 0.589283,
+    "snippet": "industry comprises establishments primarily engaged in slaughtering <b>animals</b> (except poultry and <b>small</b> game). Establishments that slaughter and prepare … meats are included in this industry. Index: Abattoirs; <b>Animal</b> fats (except poultry and <b>small</b> game) produced in slaughtering"
+   },
+   {
+    "code": "621210",
+    "title": "Offices of Dentists",
+    "rank": 0.425581,
+    "snippet": "Doctor of Dental Medicine), D.D.S. (Doctor of Dental <b>Surgery</b>), or D.D.Sc. (Doctor of Dental Science) primarily engaged … practice of general or specialized dentistry or dental <b>surgery</b>. These practitioners operate private or group practices in their"
+   },
+   {
+    "code": "325414",
+    "title": "Biological Product (except Diagnostic) Manufacturing",
+    "rank": 0.41963,
+    "snippet": "industry comprises establishments primarily engaged in manufacturing <b>vaccines</b>, toxoids, blood fractions, and culture media of plant or <b>animal</b> … manufacturing; Antiserums manufacturing; Antitoxins manufacturing; Antivenoms manufacturing; Bacterial <b>vaccines</b> manufacturing; Bacterins (i.e., bacterial <b>vaccines</b>) manufacturing; Blood derivatives manufacturing"
+   }
+  ],
+  "We advise companies on cybersecurity, run penetration tests, and monitor their networks.": [
+   {
+    "code": "711190",
+    "title": "Other Performing Arts Companies",
+    "rank": 0.456581,
+    "snippet": "This industry comprises <b>companies</b> or groups (except theater <b>companies</b>, dance <b>companies</b>, and musical groups and artists) primarily engaged … live theatrical presentations. Index: Carnival traveling shows; Circus <b>companies</b>; Circuses; Horse shows; Ice skating <b>companies</b>; Ice skating shows"
+   },
+   {
+    "code": "711120",
+    "title": "Dance Companies",
+    "rank": 0.409381,
+    "snippet": "This industry comprises <b>companies</b>, groups, or theaters primarily engaged in producing all types of live theatrical dance … ballet, contemporary dance, folk dance) presentations. Dance <b>companies</b> or groups may or may not operate their own theater"
+   },
+   {
+    "code": "551112",
+    "title": "Offices of Other Holding Companies",
+    "rank": 0.402716,
+    "snippet": "industry comprises legal entities known as holding <b>companies</b> (except bank holding) primarily engaged in holding the securities … other equity interests in) <b>companies</b> and enterprises for the purpose of owning a controlling interest or influencing"
+   },
+   {
+    "code": "551111",
+    "title": "Offices of Bank Holding Companies",
+    "rank": 0.40019,
+    "snippet": "industry comprises legal entities known as bank holding <b>companies</b> primarily engaged in holding the securities of (or other … equity interests in) <b>companies</b> and enterprises for the purpose of owning a controlling interest or influencing the management"
+   },
+   {
+    "code": "334515",
+    "title": "Instrument Manufacturing for Measuring and Testing Electricity and Electrical Signals",
+    "rank": 0.388447,
+    "snippet": "primarily engaged in manufacturing instruments for measuring and <b>testing</b> the characteristics of electricity and electrical signals. Examples … testers, voltmeters, ohm meters, wattmeters, multimeters, and semiconductor <b>test</b> equipment. Index: Alternator and generator testers manufacturing; Ampere-hour"
+   },
+   {
+    "code": "711110",
+    "title": "Theater Companies and Dinner Theaters",
+    "rank": 0.362117,
+    "snippet": "This industry comprises (1) <b>companies</b>, groups, or theaters primarily engaged in producing the following live theatrical presentations: musicals … consumption on the premises. Theater groups or <b>companies</b> may or may not operate their own theater or other"
+   },
+   {
+    "code": "541380",
+    "title": "Testing Laboratories and Services",
+    "rank": 0.340139,
+    "snippet": "engaged in performing physical, chemical, and other analytical <b>testing</b> services, such as acoustics or vibration <b>testing</b>, assaying, biological … <b>testing</b> (except medical and veterinary), calibration <b>testing</b>, electrical and electronic <b>testing</b>, geotechnical <b>testing</b>, mechanical <b>testing</b>, nondestructive <b>testing</b>"
+   },
+   {
+    "code": "621999",
+    "title": "All Other Miscellaneous Ambulatory Health Care Services",
+    "rank": 0.337644,
+    "snippet": "screening facilities; Blood pressure screening services; Employee drug <b>testing</b> services; Head lice removal services (except by offices … services (except by offices of health practitioners); Hearing <b>testing</b> services (except by offices of audiologists); Medical care management"
+   },
+   {
+    "code": "516210",
+    "title": "Media Streaming Distribution Services, Social Networks, and Other Media Networks and Content Providers",
+    "rank": 0.336141,
+    "snippet": "primarily providing media streaming distribution services, operating social <b>network</b> sites, operating media broadcasting and cable television <b>networks</b> … Internet, audio; Broadcasting exclusively on Internet, video; Broadcasting <b>networks</b>, radio; Broadcasting <b>networks</b>, television; Cable broadcasting <b>networks</b>; Cable television"
+   },
+   {
+    "code": "334519",
+    "title": "Other Measuring and Controlling Device Manufacturing",
+    "rank": 0.287946,
+    "snippet": "meters and counting devices; instruments for measuring and <b>testing</b> electricity and electrical signals; analytical laboratory instruments; irradiation equipment … electromedical and electrotherapeutic apparatus). Index: Abrasion <b>testing</b> machines manufacturing; Accelerometers (except aerospace type) manufacturing; Actinometers, meteorological, manufacturing; Aircraft"
+   }
+  ],
+  "We make software for insurance agencies, some as a product and some built to order.": [
+   {
+    "code": "524210",
+    "title": "Insurance Agencies and Brokerages",
+    "rank": 0.92601,
+    "snippet": "agents (i.e., brokers) in selling annuities and <b>insurance</b> policies. Index: <b>Agencies</b>, <b>insurance</b>; Brokerages, <b>insurance</b>; Brokers' offices, <b>insurance</b>; <b>Insurance</b> … <b>agencies</b>; <b>Insurance</b> brokerages; Life <b>insurance</b> <b>agencies</b>"
+   },
+   {
+    "code": "561440",
+    "title": "Collection Agencies",
+    "rank": 0.500019,
+    "snippet": "their clients. Index: Account collection services; Adjustment <b>agencies</b> (except <b>insurance</b>); Bill collection services; Collection <b>agencies</b>; Collection <b>agencies</b>, accounts"
+   },
+   {
+    "code": "524298",
+    "title": "All Other Insurance Related Activities",
+    "rank": 0.494416,
+    "snippet": "industry comprises establishments primarily engaged in providing <b>insurance</b> services on a contract or fee basis (except <b>insurance</b> <b>agencies</b> … brokerages, claims adjusting, and third party administration). <b>Insurance</b> advisory services, <b>insurance</b> actuarial services, and <b>insurance</b> ratemaking services"
+   },
+   {
+    "code": "524128",
+    "title": "Other Direct Insurance (except Life, Health, and Medical) Carriers",
+    "rank": 0.484653,
+    "snippet": "initially underwriting (e.g., assuming the risk, assigning premiums) <b>insurance</b> policies (except life, disability income, accidental death and dismemberment … health and medical, property and casualty, and title <b>insurance</b> policies). Index: Bank deposit <b>insurance</b> carriers, direct; Burial <b>insurance</b>"
+   },
+   {
+    "code": "524127",
+    "title": "Direct Title Insurance Carriers",
+    "rank": 0.463198,
+    "snippet": "underwriting (i.e., assuming the risk and assigning premiums) <b>insurance</b> policies to protect the owners of real estate … title defect to real property. Index: Guaranteeing titles; <b>Insurance</b> carriers, title, direct; <b>Insurance</b> underwriting, title, direct; Real estate"
+   },
+   {
+    "code": "525190",
+    "title": "Other Insurance Funds",
+    "rank": 0.456924,
+    "snippet": "welfare-related employee benefit funds)) organized to provide <b>insurance</b> exclusively for the sponsor, firm, or its employees … members. Self-<b>insurance</b> funds (except employee benefit funds) and workers' compensation <b>insurance</b> funds are included in this industry"
+   },
+   {
+    "code": "513210",
+    "title": "Software Publishers",
+    "rank": 0.452292,
+    "snippet": "This industry comprises establishments primarily engaged in <b>software</b> publishing. Establishments in this industry carry out operations necessary … producing and distributing computer <b>software</b>, such as designing, providing documentation, assisting in installation, and providing support services"
+   },
+   {
+    "code": "423430",
+    "title": "Computer and Computer Peripheral Equipment and Software Merchant Wholesalers",
+    "rank": 0.450178,
+    "snippet": "computer peripheral equipment, loaded computer boards, and/or computer <b>software</b>. Index: Computer boards, loaded, merchant wholesalers; Computer data storage … equipment merchant wholesalers; Computer printers merchant wholesalers; Computer <b>software</b>, packaged, merchant wholesalers; Computer terminals merchant wholesalers; Computers merchant"
+   },
+   {
+    "code": "524113",
+    "title": "Direct Life Insurance Carriers",
+    "rank": 0.417296,
+    "snippet": "risk and assigning premiums) annuities and life <b>insurance</b> policies, disability income <b>insurance</b> policies, and accidental death and dismemberment … <b>insurance</b> policies. Index: Accidental death and dismemberment <b>insurance</b> carriers, direct; Accidental death and dismemberment <b>insurance</b> underwriting, direct; Annuities"
+   },
+   {
+    "code": "922190",
+    "title": "Other Justice, Public Order, and Safety Activities",
+    "rank": 0.406841,
+    "snippet": "industry comprises government establishments primarily engaged in public <b>order</b> and safety (except courts, police protection, legal counsel … These establishments include the general administration of public <b>order</b> and safety programs. Government establishments responsible for the collection"
+   }
+  ],
+  "Marketing for local restaurants: strategy, social media ads, and campaign management.": [
+   {
+    "code": "541613",
+    "title": "Marketing Consulting Services",
+    "rank": 0.78421,
+    "snippet": "assistance to businesses and other organizations on <b>marketing</b> issues, such as developing <b>marketing</b> objectives and policies, sales forecasting … developing and pricing, licensing and franchise planning, and <b>marketing</b> planning and <b>strategy</b>. Index: Customer service <b>management</b> consulting services"
+   },
+   {
+    "code": "516210",
+    "title": "Media Streaming Distribution Services, Social Networks, and Other Media Networks and Content Providers",
+    "rank": 0.652111,
+    "snippet": "This industry comprises establishments primarily providing <b>media</b> streaming distribution services, operating <b>social</b> network sites, operating <b>media</b> broadcasting … reports, articles, pictures, and features, to the news <b>media</b>. These establishments distribute textual, audio, and/or video content"
+   },
+   {
+    "code": "492210",
+    "title": "Local Messengers and Local Delivery",
+    "rank": 0.559283,
+    "snippet": "This industry comprises establishments primarily engaged in providing <b>local</b> messenger and delivery services of small items within … delivery services (i.e., independent service from grocery store); <b>Local</b> letter and parcel delivery services (except as part"
+   },
+   {
+    "code": "541910",
+    "title": "Marketing Research and Public Opinion Polling",
+    "rank": 0.533262,
+    "snippet": "engaged in systematically gathering, recording, tabulating, and presenting <b>marketing</b> and public opinion data. Index: Broadcast <b>media</b> rating services … Internet <b>media</b> audience research services; Internet traffic monitoring research services; <b>Marketing</b> analysis services; <b>Marketing</b> research services; Opinion research"
+   },
+   {
+    "code": "541810",
+    "title": "Advertising Agencies",
+    "rank": 0.522891,
+    "snippet": "industry comprises establishments primarily engaged in creating advertising <b>campaigns</b> and placing such advertising in print and digital periodicals … newspapers, radio and television, or other <b>media</b>. These establishments are organized to provide a full range of services"
+   },
+   {
+    "code": "813410",
+    "title": "Civic and Social Organizations",
+    "rank": 0.495054,
+    "snippet": "establishments primarily engaged in promoting the civic and <b>social</b> interests of their members. Establishments in this industry … operate bars and <b>restaurants</b> for their members. Index: Alumni associations; Alumni clubs; Automobile clubs (except road and travel"
+   },
+   {
+    "code": "541830",
+    "title": "Media Buying Agencies",
+    "rank": 0.488414,
+    "snippet": "engaged in purchasing advertising time or space from <b>media</b> outlets and reselling it to advertising agencies or individual … companies directly. Index: <b>Media</b> buying agencies; <b>Media</b> buying services"
+   },
+   {
+    "code": "722511",
+    "title": "Full-Service Restaurants",
+    "rank": 0.443204,
+    "snippet": "entertainment. Index: Bagel shops, full service; Brew pub <b>restaurants</b>, primarily serving meals, full service; Diners, full service; Doughnut … shops, full service; Family <b>restaurants</b>, full service; Fine dining <b>restaurants</b>, full service; Full service <b>restaurants</b>; Pizza parlors, full"
+   },
+   {
+    "code": "813940",
+    "title": "Political Organizations",
+    "rank": 0.436163,
+    "snippet": "promoting the interests of national, state, or <b>local</b> political parties or candidates. Included are political groups organized … political party or individual candidates. Index: <b>Campaign</b> organizations, political; Constituencies' associations, political party; <b>Local</b> political organizations; PACs (Political"
+   },
+   {
+    "code": "541618",
+    "title": "Other Management Consulting Services",
+    "rank": 0.419796,
+    "snippet": "industry comprises establishments primarily engaged in providing <b>management</b> consulting services (except administrative and general <b>management</b> consulting; human resources … consulting; <b>marketing</b> consulting; or process, physical distribution, and logistics consulting). Establishments providing telecommunications or utilities <b>management</b> consulting services"
+   }
+  ],
+  "We run a bakery, a landscaping crew, and an accounting practice.": [
+   {
+    "code": "541320",
+    "title": "Landscape Architectural Services",
+    "rank": 0.657505,
+    "snippet": "structures, use of land areas, and design of <b>landscape</b> projects. Index: Architects' offices, <b>landscape</b>; Architects' private <b>practices</b>, <b>landscape</b> … Architectural services, <b>landscape</b>; City planning services; Garden planning services; Golf course design services; Industrial land use planning services"
+   },
+   {
+    "code": "115115",
+    "title": "Farm Labor Contractors and Crew Leaders",
+    "rank": 0.593709,
+    "snippet": "production or harvesting. Index: Agriculture production or harvesting <b>crews</b>; <b>Crew</b> leaders, farm labor; Farm labor contractors; Labor contractors"
+   },
+   {
+    "code": "541219",
+    "title": "Other Accounting Services",
+    "rank": 0.550067,
+    "snippet": "establishments (except offices of CPAs) engaged in providing <b>accounting</b> services (except tax return preparation services only or payroll … also provide tax return preparation or payroll services. <b>Accountant</b> (except CPA) offices, bookkeeper offices, and billing offices"
+   },
+   {
+    "code": "541211",
+    "title": "Offices of Certified Public Accountants",
+    "rank": 0.540341,
+    "snippet": "This U.S. industry comprises establishments of <b>accountants</b> that are certified to audit the <b>accounting</b> records of public … attest to compliance with generally accepted <b>accounting</b> <b>practices</b>. Offices of certified public <b>accountants</b> (CPAs) may provide"
+   },
+   {
+    "code": "311811",
+    "title": "Retail Bakeries",
+    "rank": 0.534617,
+    "snippet": "establishments primarily engaged in retailing bread and other <b>bakery</b> products not for immediate consumption made on the premises … from flour, not from prepared dough. Index: <b>Bakeries</b> with baking from flour on the premises, retailing"
+   },
+   {
+    "code": "561730",
+    "title": "Landscaping Services",
+    "rank": 0.467525,
+    "snippet": "industry comprises (1) establishments primarily engaged in providing <b>landscape</b> care and maintenance services and/or installing trees, shrubs, plants … providing these services along with the design of <b>landscape</b> plans and/or the construction (i.e., installation) of walkways, retaining"
+   },
+   {
+    "code": "541310",
+    "title": "Architectural Services",
+    "rank": 0.449779,
+    "snippet": "building codes, and building materials. Index: Architects' (except <b>landscape</b>) offices; Architects' (except <b>landscape</b>) private <b>practices</b>; Architectural (except <b>landscape</b> … consultants' offices; Architectural (except <b>landscape</b>) design services; Architectural (except <b>landscape</b>) services; Architectural construction specifications consulting services; Building architectural"
+   },
+   {
+    "code": "311812",
+    "title": "Commercial Bakeries",
+    "rank": 0.44286,
+    "snippet": "bread and bread-type rolls and other fresh <b>bakery</b> (except cookies and crackers) products. Index: Bagels made … commercial <b>bakeries</b>; <b>Bakery</b> products, fresh (i.e., bread, cakes, doughnuts, pastries), made in commercial <b>bakeries</b>; Biscuits, bread-type, made"
+   },
+   {
+    "code": "525920",
+    "title": "Trusts, Estates, and Agency Accounts",
+    "rank": 0.377242,
+    "snippet": "industry comprises legal entities, trusts, estates, or agency <b>accounts</b>, administered on behalf of the beneficiaries under the terms … trust funds; Testamentary trusts; Trusts, estates, and agency <b>accounts</b>"
+   },
+   {
+    "code": "532411",
+    "title": "Commercial Air, Rail, and Water Transportation Equipment Rental and Leasing",
+    "rank": 0.249289,
+    "snippet": "leasing without operator; Barge rental or leasing without <b>crew</b>; Boat rental (except pleasure) without <b>crew</b>; Boat rental … rental or leasing; Ship rental or leasing without <b>crew</b>; Steamship rental or leasing without <b>crew</b>; Tanker (boat) rental"
+   }
+  ],
+  "Rental properties, a food truck, and IT consulting.": [
+   {
+    "code": "532120",
+    "title": "Truck, Utility Trailer, and RV (Recreational Vehicle) Rental and Leasing",
+    "rank": 0.665929,
+    "snippet": "without drivers, one or more of the following: <b>trucks</b>, <b>truck</b> tractors, buses, semi-trailers, utility trailers … recreational vehicles). Index: Bus <b>rental</b> or leasing; Camper <b>rental</b>; Dump <b>truck</b> <b>rental</b> or leasing without operator; Mobile home"
+   },
+   {
+    "code": "531190",
+    "title": "Lessors of Other Real Estate Property",
+    "rank": 0.55124,
+    "snippet": "sites, vacant lots, and grazing land. Index: Agricultural <b>property</b> <b>rental</b> or leasing; Airport leasing, not operating airport, <b>rental</b> … nonresidential buildings, miniwarehouses, and self-storage units); Farmland <b>rental</b> or leasing; Flea market space (except under roof) <b>rental</b>"
+   },
+   {
+    "code": "532111",
+    "title": "Passenger Car Rental",
+    "rank": 0.529989,
+    "snippet": "generally for short periods of time. Index: Automobile <b>rental</b>; Car <b>rental</b>; Car <b>rental</b> agencies; Hearse <b>rental</b> without driver … Limousine <b>rental</b> without driver; Luxury automobile <b>rental</b> without driver; Passenger car <b>rental</b>; Passenger <b>truck</b> (light duty) <b>rental</b>; Passenger"
+   },
+   {
+    "code": "541618",
+    "title": "Other Management Consulting Services",
+    "rank": 0.450811,
+    "snippet": "industry comprises establishments primarily engaged in providing management <b>consulting</b> services (except administrative and general management <b>consulting</b>; human resources … <b>consulting</b>; marketing <b>consulting</b>; or process, physical distribution, and logistics <b>consulting</b>). Establishments providing telecommunications or utilities management <b>consulting</b> services"
+   },
+   {
+    "code": "531311",
+    "title": "Residential Property Managers",
+    "rank": 0.441103,
+    "snippet": "apartments; Managing residential condominiums; Managing residential real estate; <b>Property</b> managers' offices, residential real estate; <b>Property</b> managing, residential real … estate; Real estate <b>property</b> managers' offices, residential; Residential <b>property</b> managing; Residential real estate <b>property</b> managers' offices; Resort"
+   },
+   {
+    "code": "531312",
+    "title": "Nonresidential Property Managers",
+    "rank": 0.431685,
+    "snippet": "managing nonresidential real estate for others. Index: Commercial <b>property</b> managing; Commercial real estate <b>property</b> managers' offices; Condominium managers … Managing commercial condominiums; Managing commercial real estate; Nonresidential <b>property</b> managing; <b>Property</b> managers' offices, commercial real estate; <b>Property</b> managers"
+   },
+   {
+    "code": "532490",
+    "title": "Other Commercial and Industrial Machinery and Equipment Rental and Leasing",
+    "rank": 0.425177,
+    "snippet": "equipment without operators. Index: Agricultural machinery and equipment <b>rental</b> or leasing; Audio visual equipment <b>rental</b> or leasing; Carpentry … equipment <b>rental</b> or leasing; Carpet and rug cleaning equipment <b>rental</b> or leasing; Compressor, air and gas, <b>rental</b>"
+   },
+   {
+    "code": "532281",
+    "title": "Formal Wear and Costume Rental",
+    "rank": 0.409388,
+    "snippet": "laundered uniforms and work apparel). Index: Bridal wear <b>rental</b>; Clothing <b>rental</b> (except industrial launderer, linen supply); Costume <b>rental</b> … Dress suit <b>rental</b>; Formal wear <b>rental</b>; Fur <b>rental</b>; Gown <b>rental</b>; Graduation cap and gown <b>rental</b>; Motion picture wardrobe"
+   },
+   {
+    "code": "541613",
+    "title": "Marketing Consulting Services",
+    "rank": 0.405956,
+    "snippet": "marketing planning and strategy. Index: Customer service management <b>consulting</b> services; Marketing <b>consulting</b> services; Marketing management <b>consulting</b> services … product development <b>consulting</b> services; Sales management <b>consulting</b> services"
+   },
+   {
+    "code": "532210",
+    "title": "Consumer Electronics and Appliances Rental",
+    "rank": 0.40468,
+    "snippet": "refrigerators. Included in this industry are appliance <b>rental</b> centers. Index: Air-conditioner <b>rental</b>; Appliance <b>rental</b>; Camcorder <b>rental</b>; Consumer … electronics <b>rental</b>; Dryer, clothes, <b>rental</b>; Photographic equipment <b>rental</b>; Refrigerator <b>rental</b>; Stereo equipment <b>rental</b>; Tape recorder <b>rental</b>; Television <b>rental</b>"
+   }
+  ]
+ }
+}

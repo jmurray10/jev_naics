@@ -1,0 +1,148 @@
+# How the agent navigates: the visuals, and what classical code can do without a model
+
+This page explains the pictures the app draws for every result, and what they show about AI agent design: one
+PEAS agent, written in code, with a single slot that a model can fill or classical algorithms can fill instead.
+Every number in the screenshots is real output from the running app (`docker compose up`, the **Jev off**
+buttons); nothing here is a mock-up.
+
+- [The one idea](#the-one-idea-the-same-agent-one-swappable-slot)
+- [Visual 1: how the agent decided](#visual-1-how-the-agent-decided-both-tabs)
+- [Visual 2: how the tree search navigated](#visual-2-how-the-tree-search-navigated-jev-off)
+- [The Jev off pipeline](#the-jev-off-pipeline-start-to-finish)
+- [Worked example: a wrong answer, caught](#worked-example-a-wrong-answer-caught-and-recovered)
+- [The algorithms, and where they come from](#the-algorithms-and-where-they-come-from)
+- [What it can and cannot do](#what-it-can-and-cannot-do-measured)
+
+## The one idea: the same agent, one swappable slot
+
+![The same PEAS agent: environment, sensors, decide, gates, actuator; Decide filled by Jev or by three classical experts](diagrams/08-how-agents-navigate.png)
+
+The classifier is a PEAS agent (performance, environment, actuators, sensors; see [PEAS.md](../PEAS.md)). Code
+owns the sensors (search, spelling, the Census index), the gates (is it vague, do the answers agree, does the
+answer fit) and the actuators (act with a code, or hold for a person). One component, **Decide**, picks from a
+closed list of real industries that code built. With Jev on, Jev fills it. With **Jev off**, three classical
+experts vote instead, and no model runs at all. Everything else is the same code either way, which is the point:
+the agent's safety comes from its design, and a model is one way, not the only way, to fill the decision.
+
+## Visual 1: how the agent decided (both tabs)
+
+![How the agent decided: Environment, Sensors, Decide (three classical experts vote, 0 model calls), Gates all passed, Actuator act 541940](media/jev-off-agent-strip.png)
+
+Every result, on Classify and on Live assist, draws the loop as five boxes, filled only from the API response.
+
+| Box | What it shows | Who owns it |
+|---|---|---|
+| Environment | the broker's description | the world |
+| Sensors | what code read: search candidates, Census index, the tree, the specific words, and any abbreviation it read (here "vet" read as veterinary) | code |
+| **Decide** | dashed, the one swappable slot. Jev on (blue): "Jev picks from the closed list", with its probability and calls. Jev off (green): each expert's vote and "0 model calls" | Jev, or classical code |
+| Gates | each check, in the order code runs it: ✓ passed, ✗ held here, – not reached | code |
+| Actuator | act with a code, ask the pick-list question, or hold for a person | code |
+
+A hold explains itself: the ✗ marks the exact check that stopped it, and the checks after it are greyed as not
+reached. With Jev on, the API does not report the order Jev's gates ran in, so a hold there marks only the gate
+that fired and claims nothing about the others.
+
+## Visual 2: how the tree search navigated (Jev off)
+
+![How the tree search navigated: level by level from the 20 sectors to 541940 Veterinary Services, expanding 5 of 2,126 nodes](media/jev-off-tree-search.png)
+
+The tree expert is a **uniform-cost (best-first) search** down the NAICS tree, the same algorithm as Dijkstra's
+shortest path. Each node is a TF-IDF vector of its subtree's Census text; a child's bar is its similarity to the
+description, softmaxed over its siblings, and the cost of an edge is `-log` of that. The search always expands
+the cheapest open node next, so the first industry it reaches is the most probable path in the whole tree (a
+test checks that against all 1,012 industries). For "vet services for small animals" it expanded **5 of the
+2,126 nodes**. The view is drawn like Jev's own tree walk, so the two can be compared level by level.
+
+It also shows where classical search goes wrong. On a cabinet shop that "builds cabinets and sells them to
+homeowners", level 1 scores Retail Trade at 18% and Manufacturing does not reach the top five, so the tree expert
+ends in building-material dealers; the pick-list ("do you make, or resell?") is what recovers it.
+
+## The Jev off pipeline, start to finish
+
+![Jev off pipeline: read abbreviations, the vagueness gate, three experts, the unanimous vote, the theme check, the exclusion veto, and the Live assist pick-lists](diagrams/07-jev-off-method.png)
+
+## Worked example: a wrong answer, caught and recovered
+
+![Live assist, Jev off: "install hvac for residential houses"; all three experts chose 721310, the theme check held it, and the pick-list offers 238220](media/jev-off-assist-hvac.png)
+
+"install hvac for residential houses". Jev coded it 238220 (Plumbing, Heating, and Air-Conditioning Contractors).
+Jev off, before the theme check, coded it **721310 Rooming and Boarding Houses**, with all three experts agreeing.
+
+Why: every expert counts word overlap. "hvac" is the most specific word (IDF 6.2), but "residential" and
+"houses" (3.4 and 3.2) together outweigh it, and rooming *houses* matches both. The experts read the same words,
+so they make the same mistake together, and a unanimous vote cannot catch an error all three share.
+
+What was missing is what Jev's fit check supplies: does the answer describe *what the business does*? The
+classical counterpart comes from **semantic role labeling**: split the description into its theme (the activity
+and what it acts on, "install hvac") and its modifier roles (the beneficiary or location, "for residential
+houses"). The answer must cover the theme. Rooming houses' Census text has neither "install" nor "hvac"
+(coverage 0%), so the agent holds; on Live assist it offers the candidates from its closed list that do cover the
+theme, and the HVAC contractor (coverage 100%) is the one. The screenshot shows the whole chain: the votes, ✗ on
+"It covers what the business does ("install hvac")", and the pick-list.
+
+## The algorithms, and where they come from
+
+Every piece is a textbook algorithm from the course notes this project drew on (algorithms, NLP, AI agents):
+
+| Step | Algorithm | Source |
+|---|---|---|
+| Find candidates | inverted-index full-text search, IDF-weighted (Postgres) | information retrieval |
+| Read "vet", "pharma", "rehab" | binary search over the sorted Census vocabulary for prefix matches; the **Lesk algorithm** picks the sense whose industries share the description's other words | algos Module 4; NLP word-sense disambiguation |
+| Too vague? | count of specific words, by IDF | NLP vector-space semantics (M4) |
+| Index expert | coverage of Census index entries, as a person codes by hand | the Census's own method |
+| Tree expert | uniform-cost search (Dijkstra) over TF-IDF cosine similarity | algos Modules 5 and 9; NLP M4 |
+| Combine the experts | Go-with-Majority, at its strict (unanimous) end | algos Module 12 |
+| Decide when they split | logistic regression with L2 shrinkage, chosen by 5-fold cross-validation; a utility-style bar on P(right) | ML notes (classification, resampling, regularization); ai_agents 05 |
+| Keep improving safely | regression harness: tune / validation / sealed splits, bootstrap intervals | ML notes (resampling); learning agents (a deterministic critic) |
+| Order a pick-list | Go-with-Weighted-Majority: weights halved on each mistake over the dev evals (search 0.98, tree 0.02, index 0.01) | algos Module 12; learning agents (the critic is the deterministic evals) |
+| Does it fit? | theme coverage from a hand-written semantic-role pattern; the Census exclusion veto | NLP semantic role labeling (M14) |
+| Hold, or ask | code-owned actuators; a hold is never a model's choice | AI agents: PEAS, model-based reflex agents |
+
+## What it can and cannot do (measured)
+
+Measured on the dev sets the rules were set on (CALIBRATION.md, "Jev off" and "Jev off refinements"):
+
+| | Jev off now | Jev off at first | With Jev (replayed) |
+|---|---|---|---|
+| Classify, dev sets (81) | 30 right, 20 correct holds, 31 held, 0 wrong | 24 right, 1 wrong | hybrid on dev and messy dev (51): 50 right, 1 correct hold, 0 wrong |
+| Live assist, assist dev set (30) | 8 coded right, 2 settled by pick-lists, 0 wrong | 7 coded right, 1 wrong | 8 coded right, 0 wrong |
+| Model calls | **0** | 0 | 1 to about 7 |
+| **Blind refine_v2, Classify (119)** | **23 right, 4 wrong**, 15 correct holds | 22 right, 8 wrong | not run (blocked on credits) |
+| **Blind refine_techenabled (48)** | 8 right, 5 wrong | 7 right, 6 wrong | assist 43 right, 1 wrong |
+| **Blind refine_shortmodern (72)** | 13 right, 0 wrong, 12 correct holds | 8 right, 0 wrong | assist 43 right, 4 wrong |
+| **Blind ExioNAICS, 2,000 real company profiles** | 145 coded (7%), 36% match a label (before the learned check) | 138 coded, 38% | assist 1,138 coded (57%), 51% match |
+| **Blind ExioNAICS, sealed 5,669** | 441 coded (7.8%), **178 match a label** (40%, 95% CI 36-45%) | unanimous vote: 370 coded, 139 match | not run |
+
+- **Safe by holding.** The design keeps errors out by holding when its evidence is thin; it holds far more
+  descriptions than Jev, and on the earlier held-out run it coded about a quarter of what the hybrid coded.
+- **General, not tuned to an example.** No rule names a word or an industry. The reading, the theme check, and
+  the pick-lists were each set on the dev sets and checked against every dev case, and none moved a right
+  answer.
+- **On blind data it is weaker than the dev sets suggest.** On the frozen refine_v2 set (119 descriptions Jev off
+  was never tuned on, run once) it coded 22 of 104 gold cases right and **5 wrong** (81% precision); the
+  refinements cut its wrong codes from 8 to 5 without changing coverage. Three of the five are software sold to an
+  industry coded as that industry; short descriptions coded 0 of 18; the reading misfired on ordinary words ("see"
+  as seedlings). CALIBRATION.md, "Jev off on the frozen refine_v2 set".
+- **Limits a model does not have.** It reads only prefix abbreviations ("vet", not "accting" or "biz"); its theme
+  is a pattern, not a parse; and when the right industry is not in the closed list, it can only hold or ask.
+
+**At scale.** Because Jev off makes no model call, it was also run on the public ExioNAICS dataset from Hugging Face
+(13,669 real company descriptions; CALIBRATION.md, "Jev off at scale"). Two more ideas from the course notes were
+tried there and measured as negatives: decorrelating the experts by giving each a different view of the text
+(each lost more accuracy than the vote gained) and requiring the answer to cover the theme's head noun (it held
+right answers and removed no wrong one).
+
+**A little machine learning, still no model.** Most real descriptions hold because the three experts disagree,
+even though one of them often names the right code. So the decision also has a learned check: a logistic
+regression (classical statistics, from the ML notes) over a dozen numbers code computes, trained on the evals, that
+gives the candidate a P(right). Code acts when all three agree, or when that P clears 0.60; the strip shows the P
+in the Decide box and in the vote gate. A regression harness (`experiments/classical/regress.py`) checks every
+change against the dev sets and 6,000 ExioNAICS rows before it is kept. In round 1 it held the bar at 0.65, because
+lower bars coded three clean dev cases wrong ("We help businesses...", a misspelled vet clinic, revenue-only text).
+Round 2 added features for how specific the text is (total and rarest word specificity, search's absolute score,
+misspellings); the harness then passed 0.60, and on the sealed split the learned check finds 178 label matches
+against the unanimous vote's 139, with no new wrong code on any gold-labelled set. CALIBRATION.md, "The learned
+decision and the regression harness".
+
+Where Jev helps is exactly the judgment these rules approximate: knowing "vet", reading roles from any phrasing,
+and acting on far more descriptions with no wrong codes.
