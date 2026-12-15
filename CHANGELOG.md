@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **Spike: local dense vectors for Jev off** (`experiments/classical/vectors.py`; not built into the flow). Model2Vec
+  potion-retrieval-32M as a retriever reaches recall@50 0.806 on validation alone (the three lexical retrievers fused:
+  0.756), and as a ranker feature lifts pick accuracy 0.253 to 0.283 on validation and 0.74 to 0.88 on dev; fastText's
+  averaged word vectors add nothing (docs/CLASSICAL_AGENTS_PEAS.md, "Spike: local dense vectors").
+- **Design for review: the page as a teaching tool** (docs/specs/2026-12-15-learn-ui-design.md): Explain on every
+  strip, a Learn tab (the agent, side by side Jev on and off, lessons from the measurements), and guided examples.
 - **What Jev on and off show, written down.** docs/WHY_PEAS_AND_WHERE_THE_MODEL_GOES.md: the controlled comparison
   (the same agent, the judgment slot filled by Jev or by classical agents), what the design contributes (a closed
   list, fail-closed gates, measured bars, a deterministic critic), what the model adds (judgment calibrated enough to

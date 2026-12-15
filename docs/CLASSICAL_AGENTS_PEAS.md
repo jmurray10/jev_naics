@@ -316,6 +316,35 @@ choices, than 11 must-hold cases. The classical answer is the learning agent's p
 
 Batch 1 (2026-12-15): 50 descriptions from 21 sectors, coder P 0.38 to 0.57, 48 within 0.1 of the bar.
 
+### Spike: local dense vectors (2026-12-15, not built)
+
+The remaining loss is vocabulary: company wording is not Census wording, and every retriever and ranker feature was
+lexical. `experiments/classical/vectors.py` measured three local static-embedding embedders (lookup tables plus
+averaging: deterministic, CPU-only, no model call) as a dense retriever, alone and fused, and as two ranker features
+(relative cosine, reciprocal rank) over the current closed list. Tune to choose; validation read once; dev reported.
+
+| | potion-base-8M (Model2Vec, MIT, 30 MB) | potion-retrieval-32M (Model2Vec, MIT, 129 MB) | fastText wiki-news subword (CC-BY-SA, mean of word vectors) |
+|---|---|---|---|
+| dense alone, recall@50 (validation) | 0.778 | **0.806** | 0.567 |
+| fused with the three, recall@50 (validation; now 0.756) | 0.802 | **0.807** | 0.767 |
+| ranker pick accuracy, CV on tune (now 0.229) | 0.260 | 0.259 | 0.227 |
+| ranker pick accuracy, validation (now 0.253) | 0.274 (+0.013 to +0.029) | **0.283 (+0.021 to +0.039)** | 0.252 (no change) |
+| ranker pick accuracy, dev (now 0.74) | 0.84 | **0.88** | 0.76 |
+| wrong-sector picks with the gold in the list, validation (now 1,349) | 1,258 | **1,190** | 1,373 |
+
+The retrieval-tuned Model2Vec model is the largest single gain on the classical side so far: alone it retrieves
+better than the three lexical retrievers fused, and as a ranker feature it lifts pick accuracy by 3 points on
+validation and 14 on dev, removing 159 wrong-sector picks. fastText's unweighted average of word vectors is
+dominated by common words and adds nothing; Model2Vec's learned per-token weights are the difference. NVIDIA's local
+options on Hugging Face (Nemotron-3-Embed 1B and 8B, llama-nemotron-embed-1b-v2, NV-Embed-v2) are 1B+ parameter
+transformer encoders built on LLMs: a neural model at inference, out of place in Jev off (it would blur the
+comparison it exists for) and large for this image; NVIDIA's vector-search library itself (cuVS) is a GPU library, not
+on the Hub.
+
+Not built: adding a dense retriever node (`dense_retriever`, its PEAS config, a line in `pipeline.yaml`), the two
+ranker features, the 129 MB model and two dependencies (numpy, model2vec) in the image, then refitting the ranker and
+the coder and re-measuring the must-hold cases, waits for review.
+
 ## 9. What changes for the user of the page
 
 The Jev-off run becomes the coder (retrieve, rank, decide); its strip shows the stages (candidates from each
