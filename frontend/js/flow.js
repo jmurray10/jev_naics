@@ -95,7 +95,8 @@ export function agentFlow(r, ctx = {}) {
   let sensors;
   if (c && c.flow) {
     sensors = ["Search retriever: Postgres full-text", "Index retriever: Census index entries",
-      "Vector retriever: every industry's text", "Fused into one closed list (reciprocal rank fusion)",
+      "Vector retriever: every industry's text", "Dense retriever: meaning, by static embeddings",
+      "Fused into one closed list (reciprocal rank fusion)",
       `${(c.specific_words || []).length} specific Census words`,
       ...(c.readings || []).map((x) => `read "${x.typed}" as ${x.read.join(", ")} (Lesk)`)];
   } else if (c) {
@@ -200,7 +201,7 @@ export function renderFlow(container, f, explain = false) {
         const item = el("li", "gate " + g.state);
         item.title = STATE_TEXT[g.state];
         item.append(el("span", "gate-mark", MARK[g.state]), el("span", "", g.label));
-        if (notes && notes[at].gates[i]) item.append(el("span", "gate-why", " · " + notes[at].gates[i]));
+        if (notes && notes[at].gates[i]) item.append(el("span", "gate-why", notes[at].gates[i]));
         list.append(item);
       });
       box.append(list);
