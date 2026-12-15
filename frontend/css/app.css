@@ -189,5 +189,33 @@ button.secondary { border: 1px solid var(--line); background: var(--surface); bo
 .tip.ok { background: var(--ok-soft); border-left-color: var(--ok); }
 
 /* Live assist: the method toggle sits above the text box. */
-.engine { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.5rem; }
-.engine select { font: inherit; padding: 0.2rem 0.4rem; }
+#assistEngine { width: fit-content; margin: 0 0 0.5rem; }
+
+/* How the agent decided: the PEAS loop as five boxes, left to right. Decide is the one swappable slot. */
+.flow { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px; margin: 12px 0 0; padding: 0; counter-reset: none; }
+.flow-box { position: relative; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px 12px; min-width: 0; font-size: 12.5px; }
+.flow-box + .flow-box::before { content: "→"; position: absolute; left: -18px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 15px; }
+.flow-title { font-weight: 600; font-size: 13px; margin-bottom: 4px; }
+.flow-line { color: var(--muted); overflow-wrap: anywhere; font-family: inherit; }
+.flow-box[data-key="decide"] .flow-line { font-family: var(--mono); color: var(--ink); }
+.flow-slot { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 2px; }
+.flow-box.swap { border-width: 2px; border-style: dashed; }
+.flow-box.swap.jev { border-color: var(--accent); background: var(--accent-soft); }
+.flow-box.swap.jev .flow-slot { color: var(--accent); }
+.flow-box.swap.off { border-color: var(--ok); background: var(--ok-soft); }
+.flow-box.swap.off .flow-slot { color: var(--ok); }
+.flow-badge { margin-top: 6px; font-weight: 600; font-size: 12px; }
+.flow-box.act[data-key="actuator"] { border-color: var(--ok); }
+.flow-box.hold[data-key="actuator"] { border-color: var(--warn); }
+.flow-gates { list-style: none; padding: 0; margin: 0; display: grid; gap: 3px; }
+.gate { display: grid; grid-template-columns: 14px 1fr; gap: 4px; color: var(--muted); }
+.gate .gate-mark { font-weight: 700; text-align: center; }
+.gate.pass .gate-mark { color: var(--ok); }
+.gate.fail { color: var(--ink); font-weight: 600; }
+.gate.fail .gate-mark { color: var(--bad); }
+.gate.skip, .gate.unknown { opacity: 0.6; }
+.node.aside { opacity: 0.7; }
+@media (max-width: 820px) {
+  .flow { grid-template-columns: 1fr; gap: 18px; }
+  .flow-box + .flow-box::before { content: "↓"; left: 50%; top: -17px; transform: translateX(-50%); }
+}

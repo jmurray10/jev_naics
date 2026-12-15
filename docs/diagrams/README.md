@@ -12,6 +12,8 @@ everything else is code.
 | [04-hybrid-method](04-hybrid-method.png) | Hybrid: search first, the tree walk as a fallback, and when it never falls back |
 | [05-data-flow](05-data-flow.png) | Census files to the tree JSON and Postgres, then Jev and the gates |
 | [06-one-description-end-to-end](06-one-description-end-to-end.png) | For non-technical readers: one real description (the retail bakery) followed from typing to answer, with the actual numbers at each step. Yellow is the person, green is code and the database, blue dashed is Jev. |
+| [07-jev-off-method](07-jev-off-method.png) | Jev off, no model: reading abbreviations, three experts, the unanimous vote, the theme check, the exclusion veto, and Live assist's pick-lists. Green is classical code, amber a hold. |
+| [08-how-agents-navigate](08-how-agents-navigate.png) | The same PEAS agent with one swappable slot: Jev's tree walk (dashed, model calls) or three classical experts and a uniform-cost search (0 calls). Walkthrough: [../HOW_THE_AGENT_NAVIGATES.md](../HOW_THE_AGENT_NAVIGATES.md) |
 
 ## Re-rendering
 

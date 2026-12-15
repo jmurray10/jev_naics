@@ -94,6 +94,26 @@
       "description": "Its official title.",
       "title": "Title",
       "type": "string"
+     },
+     "votes": {
+      "anyOf": [
+       {
+        "items": {
+         "enum": [
+          "search",
+          "index",
+          "tree"
+         ],
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Jev off (`/classical/assist`) only: the experts that named this industry. There p, path_score, and fit are null: no model ran.",
+      "title": "Votes"
      }
     },
     "required": [
@@ -541,6 +561,410 @@
     "title": "ChecksOut",
     "type": "object"
    },
+   "ClassicalAssistOut": {
+    "description": "An assist result with Jev off: the same fields, filled from the three classical experts' vote.",
+    "examples": [
+     {
+      "calls": 1,
+      "candidates": [],
+      "checks": {
+       "delivery_mode": {
+        "choice": "own_software_product",
+        "p": 0.8
+       },
+       "is_operations_text": 0.9,
+       "single_primary_activity": 0.9,
+       "states_activity": 0.2,
+       "states_customers": 0.1,
+       "underspecified": 0.6
+      },
+      "config_version": "2026-10-05",
+      "level": 2,
+      "model": "jev",
+      "naics_partial": "51",
+      "partial_title": "Information",
+      "reason": "The text does not yet say enough to assign a code.",
+      "seconds": 0.3,
+      "sector": {
+       "code": "51",
+       "p": 0.85,
+       "title": "Information"
+      },
+      "status": "NEEDS_INFO",
+      "tooltip": "What exactly does the business do or sell? Be specific: 'scheduling software for dental offices' rather than 'software'.",
+      "tooltip_id": "states_activity"
+     }
+    ],
+    "properties": {
+     "calls": {
+      "description": "Jev calls made (1 when the text needs more information).",
+      "title": "Calls",
+      "type": "integer"
+     },
+     "candidates": {
+      "description": "The walk's top finalists, best first.",
+      "items": {
+       "$ref": "#/components/schemas/AssistCandidateOut"
+      },
+      "title": "Candidates",
+      "type": "array"
+     },
+     "checks": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ChecksOut"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Always null: no completeness check ran (they are Jev questions)."
+     },
+     "classical": {
+      "$ref": "#/components/schemas/ClassicalOut",
+      "description": "Each expert's vote and the numbers behind it."
+     },
+     "config_version": {
+      "description": "Version of the assist questions and bars (questions.py).",
+      "title": "Config Version",
+      "type": "string"
+     },
+     "level": {
+      "anyOf": [
+       {
+        "enum": [
+         6,
+         4,
+         2
+        ],
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Digits of naics_partial.",
+      "title": "Level"
+     },
+     "model": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "The Jev model that answered.",
+      "title": "Model"
+     },
+     "naics": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "The 6-digit code; only when CODED.",
+      "title": "Naics"
+     },
+     "naics_partial": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "The deepest level the text supports: 6, 4, or 2 digits.",
+      "title": "Naics Partial"
+     },
+     "naics_title": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Its official title.",
+      "title": "Naics Title"
+     },
+     "partial_title": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Its official title.",
+      "title": "Partial Title"
+     },
+     "picklist": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/PicklistOut"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "AMBIGUOUS only: the question that settles it."
+     },
+     "reading": {
+      "description": "The readings, in refine's shape (term, census), so the page shows them the same way.",
+      "items": {
+       "additionalProperties": {
+        "type": "string"
+       },
+       "type": "object"
+      },
+      "title": "Reading",
+      "type": "array"
+     },
+     "reason": {
+      "description": "One sentence.",
+      "title": "Reason",
+      "type": "string"
+     },
+     "seconds": {
+      "description": "Wall time.",
+      "title": "Seconds",
+      "type": "number"
+     },
+     "sector": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/SectorOut"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Always null: no model leans to a sector."
+     },
+     "status": {
+      "description": "CODED: a 6-digit code. PARTIAL: an industry group or a sector. AMBIGUOUS: between commonly confused codes; see picklist. NEEDS_INFO: the text does not say enough yet (never a 6-digit code). ERROR: a call failed or an answer was malformed; show nothing.",
+      "enum": [
+       "CODED",
+       "PARTIAL",
+       "AMBIGUOUS",
+       "NEEDS_INFO",
+       "ERROR"
+      ],
+      "title": "Status",
+      "type": "string"
+     },
+     "tooltip": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Its fixed copy.",
+      "title": "Tooltip"
+     },
+     "tooltip_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "The one missing thing: is_operations_text, states_activity, delivery_mode, states_customers, or single_primary_activity.",
+      "title": "Tooltip Id"
+     }
+    },
+    "required": [
+     "status",
+     "naics",
+     "naics_title",
+     "naics_partial",
+     "partial_title",
+     "level",
+     "candidates",
+     "checks",
+     "sector",
+     "tooltip_id",
+     "tooltip",
+     "picklist",
+     "reason",
+     "model",
+     "calls",
+     "seconds",
+     "config_version",
+     "classical"
+    ],
+    "title": "ClassicalAssistOut",
+    "type": "object"
+   },
+   "ClassicalOut": {
+    "description": "Jev off: what each classical expert named, and the numbers behind the vote. No model ran.",
+    "properties": {
+     "decision": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/DecisionOut"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "The learned check (when the description had enough specific words to reach it)."
+     },
+     "exclusion": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ExclusionOut"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "On agreement: the agreed industry's closest Census exclusion."
+     },
+     "min_specific_words": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "The specific-words bar this result was checked against (questions.py).",
+      "title": "Min Specific Words"
+     },
+     "outcome": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "What code decided: auto_act, or the hold reason.",
+      "title": "Outcome"
+     },
+     "readings": {
+      "description": "Words the Census text lacks, read as the Census words they abbreviate; every expert read them.",
+      "items": {
+       "$ref": "#/components/schemas/ReadingOut"
+      },
+      "title": "Readings",
+      "type": "array"
+     },
+     "specific_words": {
+      "description": "The description's specific Census words (stems); at least 3 are needed.",
+      "items": {
+       "type": "string"
+      },
+      "title": "Specific Words",
+      "type": "array"
+     },
+     "theme": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ThemeOut"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "On agreement: the description's theme (the activity, before any beneficiary or location) and how much of it the agreed industry covers."
+     },
+     "tree_path": {
+      "description": "The tree expert's path, sector to industry.",
+      "items": {
+       "type": "string"
+      },
+      "title": "Tree Path",
+      "type": "array"
+     },
+     "tree_probability": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "The tree expert's own path probability: reported, not gated.",
+      "title": "Tree Probability"
+     },
+     "tree_search": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/TreeSearchOut"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "How the tree expert navigated (null: it abstained)."
+     },
+     "vetoed_by": {
+      "anyOf": [
+       {
+        "enum": [
+         "theme",
+         "exclusion"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "On a misfit hold: which fit check fired.",
+      "title": "Vetoed By"
+     },
+     "votes": {
+      "additionalProperties": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "description": "search: the top full-text result. index: the result whose Census index entry the description holds best (null: no entry matched, a tie, or one result). tree: the end of the most probable path down the NAICS tree by text similarity (null: no Census word).",
+      "propertyNames": {
+       "enum": [
+        "search",
+        "index",
+        "tree"
+       ]
+      },
+      "title": "Votes",
+      "type": "object"
+     }
+    },
+    "required": [
+     "votes",
+     "specific_words",
+     "tree_path",
+     "tree_probability",
+     "exclusion"
+    ],
+    "title": "ClassicalOut",
+    "type": "object"
+   },
    "ClassifyIn": {
     "description": "A description of what the business does.",
     "examples": [
@@ -555,6 +979,10 @@
      {
       "description": "Family dental practice with two dentists and a hygienist.",
       "mode": "full"
+     },
+     {
+      "description": "Small-animal veterinary clinic offering exams, vaccinations, and surgery for dogs and cats.",
+      "mode": "classical"
      }
     ],
     "properties": {
@@ -566,12 +994,13 @@
      },
      "mode": {
       "default": "hybrid",
-      "description": "hybrid: search first; only when search holds because the right industry may be missing, the tree walk adds its finalists and Jev picks once over both (1 call, about 7 on a fallback). search: full-text search, then Jev picks among the results (one call). full: walk all of NAICS 2022 down the tree. tree: same as full (the library and README call this method `tree`; the response echoes whichever of the two was sent).",
+      "description": "hybrid: search first; only when search holds because the right industry may be missing, the tree walk adds its finalists and Jev picks once over both (1 call, about 7 on a fallback). search: full-text search, then Jev picks among the results (one call). full: walk all of NAICS 2022 down the tree. tree: same as full (the library and README call this method `tree`; the response echoes whichever of the two was sent). classical: Jev off, no model call: search, the Census index, and a best-first tree search each name an industry, and code acts only when all three agree (a demonstration baseline; it holds far more often).",
       "enum": [
        "hybrid",
        "search",
        "full",
-       "tree"
+       "tree",
+       "classical"
       ],
       "title": "Mode",
       "type": "string"
@@ -616,6 +1045,17 @@
       "description": "Jev calls made.",
       "title": "Calls",
       "type": "integer"
+     },
+     "classical": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ClassicalOut"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "classical only: each expert's vote."
      },
      "code": {
       "anyOf": [
@@ -673,7 +1113,8 @@
          "low_probability",
          "misfit",
          "service_error",
-         "no_match"
+         "no_match",
+         "no_consensus"
         ],
         "type": "string"
        },
@@ -681,7 +1122,7 @@
         "type": "null"
        }
       ],
-      "description": "Why it held, if it did. too_vague: the description is too vague or mixes unrelated lines of business. low_probability: the pick's probability is below its bar, or (search/hybrid) search found only one candidate, so there is nothing to compare. misfit: Jev doubts the picked industry describes the business (its fit check is below the bar). no_match: (search/hybrid) no NAICS industry's official text matches these words; Jev was not asked. invalid_answer: an answer was malformed or missing; nothing is acted on. service_error: no TypeSafe key and no recorded answer, or a TypeSafe call failed.",
+      "description": "Why it held, if it did. too_vague: the description is too vague or mixes unrelated lines of business. low_probability: the pick's probability is below its bar, or (search/hybrid) search found only one candidate, so there is nothing to compare. misfit: Jev doubts the picked industry describes the business (its fit check is below the bar). no_match: (search/hybrid) no NAICS industry's official text matches these words; Jev was not asked. invalid_answer: an answer was malformed or missing; nothing is acted on. service_error: no TypeSafe key and no recorded answer, or a TypeSafe call failed (classical: the search failed). no_consensus: (classical) the three experts did not all name the same industry. classical also holds too_vague (too few specific words), no_match, and misfit (the description matches what the Census says the agreed industry is not).",
       "title": "Hold Reason"
      },
      "mode": {
@@ -690,7 +1131,8 @@
        "hybrid",
        "search",
        "full",
-       "tree"
+       "tree",
+       "classical"
       ],
       "title": "Mode",
       "type": "string"
@@ -933,7 +1375,8 @@
          "low_probability",
          "misfit",
          "service_error",
-         "no_match"
+         "no_match",
+         "no_consensus"
         ],
         "type": "string"
        },
@@ -1060,6 +1503,70 @@
     "title": "CorrectionOut",
     "type": "object"
    },
+   "DecisionOut": {
+    "description": "Jev off's learned check: a logistic regression on features code computed (classical.decide), its weights\nlearned on the evals. Code acts when all three experts agree, or when P(right) clears the bar; the fit checks\nstill apply. No model call: the probability is arithmetic over these features.",
+    "properties": {
+     "bar": {
+      "description": "CLASSICAL_ACT_PROBABILITY: P must reach it when the experts do not all agree.",
+      "title": "Bar",
+      "type": "number"
+     },
+     "candidate": {
+      "description": "The code two or more experts named, else search's top.",
+      "title": "Candidate",
+      "type": "string"
+     },
+     "exclusion": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ExclusionOut"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "The candidate's closest Census exclusion."
+     },
+     "features": {
+      "additionalProperties": {
+       "type": "number"
+      },
+      "description": "The features the regression read (classical.DECISION_FEATURES).",
+      "title": "Features",
+      "type": "object"
+     },
+     "probability": {
+      "description": "P(right) for the candidate, from the learned weights.",
+      "title": "Probability",
+      "type": "number"
+     },
+     "vetoed": {
+      "anyOf": [
+       {
+        "enum": [
+         "theme",
+         "exclusion"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "A fit check that would hold the candidate.",
+      "title": "Vetoed"
+     }
+    },
+    "required": [
+     "candidate",
+     "probability",
+     "bar",
+     "features",
+     "vetoed"
+    ],
+    "title": "DecisionOut",
+    "type": "object"
+   },
    "DeliveryOut": {
     "description": "How Jev read the delivery of what the business sells (a closed Choice with a not_stated option).",
     "properties": {
@@ -1167,6 +1674,33 @@
     "title": "EvalOut",
     "type": "object"
    },
+   "ExclusionOut": {
+    "description": "The agreed industry's Census exclusion the description matches best.",
+    "properties": {
+     "activity": {
+      "description": "The activity, in the Census's words.",
+      "title": "Activity",
+      "type": "string"
+     },
+     "classified_in": {
+      "description": "Where the Census classifies that activity instead.",
+      "title": "Classified In",
+      "type": "string"
+     },
+     "score": {
+      "description": "How fully the description holds it; holds at 8.0 or more.",
+      "title": "Score",
+      "type": "number"
+     }
+    },
+    "required": [
+     "score",
+     "classified_in",
+     "activity"
+    ],
+    "title": "ExclusionOut",
+    "type": "object"
+   },
    "ExpandedOut": {
     "description": "A modern term search read as Census wording (from the reviewed list).",
     "properties": {
@@ -1207,6 +1741,18 @@
       ],
       "description": "Probability this industry describes the business.",
       "title": "Fit"
+     },
+     "index_score": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "classical: how fully the description holds its best Census index entry (covered IDF mass times the share covered, squared).",
+      "title": "Index Score"
      },
      "p": {
       "anyOf": [
@@ -1276,6 +1822,19 @@
       "description": "Its official title.",
       "title": "Title",
       "type": "string"
+     },
+     "votes": {
+      "description": "classical: the experts that named this industry.",
+      "items": {
+       "enum": [
+        "search",
+        "index",
+        "tree"
+       ],
+       "type": "string"
+      },
+      "title": "Votes",
+      "type": "array"
      }
     },
     "required": [
@@ -1392,7 +1951,8 @@
          "low_probability",
          "misfit",
          "service_error",
-         "no_match"
+         "no_match",
+         "no_consensus"
         ],
         "type": "string"
        },
@@ -1655,7 +2215,8 @@
          "low_probability",
          "misfit",
          "service_error",
-         "no_match"
+         "no_match",
+         "no_consensus"
         ],
         "type": "string"
        },
@@ -1839,6 +2400,42 @@
      "options"
     ],
     "title": "PicklistOut",
+    "type": "object"
+   },
+   "ReadingOut": {
+    "description": "A typed word the Census text lacks, read as the Census word it abbreviates (no model: a prefix match over\nthe Census vocabulary, the sense picked by Lesk overlap with the rest of the description).",
+    "properties": {
+     "overlap": {
+      "description": "The chosen sense's Lesk overlap with the description.",
+      "title": "Overlap",
+      "type": "number"
+     },
+     "read": {
+      "description": "The Census words it was read as, e.g. veterinary.",
+      "items": {
+       "type": "string"
+      },
+      "title": "Read",
+      "type": "array"
+     },
+     "runner_up": {
+      "description": "The best other sense's overlap (it must be beaten by CLASSICAL_READ_MARGIN).",
+      "title": "Runner Up",
+      "type": "number"
+     },
+     "typed": {
+      "description": "The word as typed, e.g. vet.",
+      "title": "Typed",
+      "type": "string"
+     }
+    },
+    "required": [
+     "typed",
+     "read",
+     "overlap",
+     "runner_up"
+    ],
+    "title": "ReadingOut",
     "type": "object"
    },
    "ReferenceOut": {
@@ -2401,6 +2998,166 @@
     "title": "StepOut",
     "type": "object"
    },
+   "ThemeOut": {
+    "description": "The theme: the description up to its first role word (for, to, with, at, in, ...), semantic role\nlabeling's split by a hand-written pattern.",
+    "properties": {
+     "coverage": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "The share of their IDF the agreed industry's Census text has; under CLASSICAL_THEME_MIN_COVERAGE holds as misfit.",
+      "title": "Coverage"
+     },
+     "text": {
+      "description": "The theme as typed, e.g. install hvac.",
+      "title": "Text",
+      "type": "string"
+     },
+     "words": {
+      "description": "Its specific Census words (stems), with any reading.",
+      "items": {
+       "type": "string"
+      },
+      "title": "Words",
+      "type": "array"
+     }
+    },
+    "required": [
+     "text",
+     "words",
+     "coverage"
+    ],
+    "title": "ThemeOut",
+    "type": "object"
+   },
+   "TreeExpandedOut": {
+    "description": "A node the uniform-cost search expanded.",
+    "properties": {
+     "node": {
+      "description": "The node (root for the sectors).",
+      "title": "Node",
+      "type": "string"
+     },
+     "title": {
+      "description": "Its title.",
+      "title": "Title",
+      "type": "string"
+     },
+     "top": {
+      "description": "Its five most probable children.",
+      "items": {
+       "$ref": "#/components/schemas/TreeOptionOut"
+      },
+      "title": "Top",
+      "type": "array"
+     }
+    },
+    "required": [
+     "node",
+     "title",
+     "top"
+    ],
+    "title": "TreeExpandedOut",
+    "type": "object"
+   },
+   "TreeOptionOut": {
+    "description": "A child the tree search weighed, with its edge probability (the search's own number; no model).",
+    "properties": {
+     "code": {
+      "description": "The child code.",
+      "title": "Code",
+      "type": "string"
+     },
+     "p": {
+      "description": "Softmax of the children's cosine similarity to the description.",
+      "title": "P",
+      "type": "number"
+     },
+     "title": {
+      "description": "Its official title.",
+      "title": "Title",
+      "type": "string"
+     }
+    },
+    "required": [
+     "code",
+     "title",
+     "p"
+    ],
+    "title": "TreeOptionOut",
+    "type": "object"
+   },
+   "TreeSearchLevelOut": {
+    "description": "One level of the tree search.",
+    "properties": {
+     "chosen": {
+      "description": "The child on the path it returned.",
+      "title": "Chosen",
+      "type": "string"
+     },
+     "expanded": {
+      "description": "The node on the path first, then up to two other nodes it expanded at this depth, cheapest first.",
+      "items": {
+       "$ref": "#/components/schemas/TreeExpandedOut"
+      },
+      "title": "Expanded",
+      "type": "array"
+     },
+     "level": {
+      "description": "1 = sectors.",
+      "title": "Level",
+      "type": "integer"
+     },
+     "path_probability": {
+      "description": "That path's probability so far (product of its edges).",
+      "title": "Path Probability",
+      "type": "number"
+     }
+    },
+    "required": [
+     "level",
+     "chosen",
+     "path_probability",
+     "expanded"
+    ],
+    "title": "TreeSearchLevelOut",
+    "type": "object"
+   },
+   "TreeSearchOut": {
+    "description": "Jev off's tree expert: a uniform-cost (best-first) search down the NAICS tree.",
+    "properties": {
+     "expanded": {
+      "description": "Nodes expanded before the first industry was reached.",
+      "title": "Expanded",
+      "type": "integer"
+     },
+     "levels": {
+      "description": "Sector to industry.",
+      "items": {
+       "$ref": "#/components/schemas/TreeSearchLevelOut"
+      },
+      "title": "Levels",
+      "type": "array"
+     },
+     "nodes": {
+      "description": "Every node in the tree, for scale.",
+      "title": "Nodes",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "expanded",
+     "nodes",
+     "levels"
+    ],
+    "title": "TreeSearchOut",
+    "type": "object"
+   },
    "UserPickIn": {
     "description": "The broker's answer to a pick-list.",
     "properties": {
@@ -2483,7 +3240,7 @@
   "/classify": {
    "post": {
     "deprecated": true,
-    "description": "`hybrid` **(1 Jev call, or about 7 on a fallback)** tries `search` first and falls back to `full` only when search is unsure. `search` **(1 Jev call)** runs the full-text search, then Jev picks one of the top 10 results in one call and checks each one's fit; without the search database it holds. `full` **(about 5 Jev calls)** walks the Census tree: one call per level with every kept node asked in parallel, the best 3 paths kept, then one call that picks among the finalists and checks each one's fit. `tree` is the same walk as `full` under the name the library and README use; the response's `mode` echoes whichever of the two was sent. Every mode **costs TypeSafe credits**. Code holds when the description is too vague, the pick's probability is under its bar, or the picked industry does not fit (bars in the response field descriptions).",
+    "description": "`hybrid` **(1 Jev call, or about 7 on a fallback)** tries `search` first and falls back to `full` only when search is unsure. `search` **(1 Jev call)** runs the full-text search, then Jev picks one of the top 10 results in one call and checks each one's fit; without the search database it holds. `full` **(about 5 Jev calls)** walks the Census tree: one call per level with every kept node asked in parallel, the best 3 paths kept, then one call that picks among the finalists and checks each one's fit. `tree` is the same walk as `full` under the name the library and README use; the response's `mode` echoes whichever of the two was sent. Every mode but `classical` **costs TypeSafe credits**. Code holds when the description is too vague, the pick's probability is under its bar, or the picked industry does not fit (bars in the response field descriptions). `classical` **(no model call, no cost)** is Jev off: three classical experts (search, the Census index, a best-first tree search) and code acts only when all three agree; a demonstration baseline that holds far more often (CALIBRATION.md).",
     "operationId": "legacy_classify",
     "requestBody": {
      "content": {
@@ -2544,7 +3301,7 @@
         }
        }
       },
-      "description": "The description is blank or too long, or mode is not hybrid, search, full, or tree."
+      "description": "The description is blank or too long, or mode is not hybrid, search, full, tree, or classical."
      },
      "503": {
       "content": {
@@ -3027,9 +3784,86 @@
     ]
    }
   },
+  "/v1/classical/assist": {
+   "post": {
+    "description": "Jev off on the Live assist tab: **no model call, no cost**. The same three classical experts as `/classify` mode `classical` (search, the Census index, a best-first search of the NAICS tree) vote. All three agree: `CODED`. Too few specific words or no match: `NEEDS_INFO` with a fixed tooltip. A split on a pair the assist already asks about: `AMBIGUOUS` with that pick-list. Any other split, or a Census exclusion: `PARTIAL`, placed at the deepest NAICS level every code the experts named shares. Two agreeing experts also code when the learned check (`classical.decision`) clears its bar. No model, completeness check, or sector lean.",
+    "operationId": "classicalAssist",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AssistIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ClassicalAssistOut"
+        }
+       }
+      },
+      "description": "The assist's meter, tooltip, and pick-list, from the classical experts' vote."
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "No credential: send `Authorization: Bearer <key>`."
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "The credential is not one of the service's keys."
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "The description is blank or too long."
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Service authentication is not configured (no `NAICS_API_KEYS`)."
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Assist as the broker types, Jev off",
+    "tags": [
+     "classify"
+    ]
+   }
+  },
   "/v1/classify": {
    "post": {
-    "description": "`hybrid` **(1 Jev call, or about 7 on a fallback)** tries `search` first and falls back to `full` only when search is unsure. `search` **(1 Jev call)** runs the full-text search, then Jev picks one of the top 10 results in one call and checks each one's fit; without the search database it holds. `full` **(about 5 Jev calls)** walks the Census tree: one call per level with every kept node asked in parallel, the best 3 paths kept, then one call that picks among the finalists and checks each one's fit. `tree` is the same walk as `full` under the name the library and README use; the response's `mode` echoes whichever of the two was sent. Every mode **costs TypeSafe credits**. Code holds when the description is too vague, the pick's probability is under its bar, or the picked industry does not fit (bars in the response field descriptions).",
+    "description": "`hybrid` **(1 Jev call, or about 7 on a fallback)** tries `search` first and falls back to `full` only when search is unsure. `search` **(1 Jev call)** runs the full-text search, then Jev picks one of the top 10 results in one call and checks each one's fit; without the search database it holds. `full` **(about 5 Jev calls)** walks the Census tree: one call per level with every kept node asked in parallel, the best 3 paths kept, then one call that picks among the finalists and checks each one's fit. `tree` is the same walk as `full` under the name the library and README use; the response's `mode` echoes whichever of the two was sent. Every mode but `classical` **costs TypeSafe credits**. Code holds when the description is too vague, the pick's probability is under its bar, or the picked industry does not fit (bars in the response field descriptions). `classical` **(no model call, no cost)** is Jev off: three classical experts (search, the Census index, a best-first tree search) and code acts only when all three agree; a demonstration baseline that holds far more often (CALIBRATION.md).",
     "operationId": "classify",
     "requestBody": {
      "content": {
@@ -3090,7 +3924,7 @@
         }
        }
       },
-      "description": "The description is blank or too long, or mode is not hybrid, search, full, or tree."
+      "description": "The description is blank or too long, or mode is not hybrid, search, full, tree, or classical."
      },
      "503": {
       "content": {

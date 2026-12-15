@@ -1,0 +1,27 @@
+{
+ "dev": {
+  "right": 33,
+  "wrong": 0,
+  "correct_hold": 20
+ },
+ "tune": {
+  "cases": 1000,
+  "coded": 81,
+  "match": 31,
+  "match_rate": 0.3827,
+  "match_rate_95": [
+   0.284,
+   0.4938
+  ]
+ },
+ "validation": {
+  "cases": 5000,
+  "coded": 438,
+  "match": 212,
+  "match_rate": 0.484,
+  "match_rate_95": [
+   0.4406,
+   0.532
+  ]
+ }
+}

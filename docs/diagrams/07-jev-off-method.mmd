@@ -1,0 +1,23 @@
+flowchart TD
+    D["Description<br/>'vet services for small animals'"] --> R["Read abbreviations (sensor)<br/>binary search: Census words 'vet' begins<br/>Lesk: the sense the other words point to<br/>vet → veterinary (no clear sense: no reading)"]
+    R --> V{"At least 3 specific<br/>Census words?"}
+    V -->|"no"| HV["hold: too_vague<br/>Live assist: NEEDS_INFO, one fixed tip"]
+    V -->|"yes"| E1["Search expert<br/>Postgres full-text, top result"]
+    V -->|"yes"| E2["Index expert<br/>Census index-entry coverage"]
+    V -->|"yes"| E3["Tree expert<br/>uniform-cost search down the tree<br/>(exact: the most probable path)"]
+    E1 --> U{"All three name<br/>the same industry?"}
+    E2 --> U
+    E3 --> U
+    U -->|"yes"| T{"Does it cover the theme?<br/>(semantic roles: 'install hvac',<br/>not 'for residential houses')"}
+    T -->|"no"| HT["hold: misfit<br/>Live assist: pick-list of the<br/>candidates that cover the theme"]
+    T -->|"yes"| X{"A Census exclusion<br/>rules it out?"}
+    X -->|"no"| A["auto_act(code)<br/>Live assist: CODED"]
+    X -->|"yes"| HM["hold: misfit"]
+    U -->|"no"| HC["Classify: hold (no_consensus)"]
+    U -->|"no, Live assist"| L{"Two agree, all in<br/>one subsector?"}
+    L -->|"yes"| P["Experts' pick-list<br/>Census titles, ordered by<br/>weighted-majority weights<br/>learned on the evals"]
+    L -->|"no"| N["PARTIAL where the codes meet,<br/>or NEEDS_INFO across sectors"]
+    classDef code fill:#e3f4ea,stroke:#17784a
+    classDef hold fill:#fcf0dc,stroke:#a15c00
+    class R,E1,E2,E3,P code
+    class HV,HM,HC,N,HT hold

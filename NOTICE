@@ -5,6 +5,10 @@ The Census Bureau NAICS 2022 source files under data/census-2022/, and the text 
 are works of the United States Government, obtained from https://www.census.gov/naics/, and are not
 covered by this licence.
 
+backend/src/jev_naics/data/english_words.txt.gz is the word list of Webster's Second International
+Dictionary (1934; the BSD /usr/share/dict/web2 file, whose README states the copyright has lapsed), lower-cased,
+words of three letters or more. It is in the public domain.
+
 TypeSafe Jev is a hosted model from TypeSafe (https://docs.typesafe.ai). This licence covers the code
 in this repository, not the model or TypeSafe's API; using the API live is subject to TypeSafe's own
 terms.

@@ -9,24 +9,27 @@ import os
 import re
 import time
 import uuid
-from contextlib import asynccontextmanager
 from collections.abc import Callable
+from contextlib import asynccontextmanager
 from typing import Any, Literal
 
 import uvicorn
-from fastapi import APIRouter, Depends, FastAPI, HTTPException, Path as PathParam, Query, Request, Response
+from fastapi import APIRouter, Depends, FastAPI, HTTPException, Query, Request, Response
+from fastapi import Path as PathParam
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-from jev_naics._jev.openapi import SWAGGER_UI
-from jev_naics._jev import Decider, ReplayMissing, decider_for
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from jev_naics import __version__, database_searcher, db, logs
+from jev_naics._jev import Decider, ReplayMissing, decider_for
+from jev_naics._jev.openapi import SWAGGER_UI
 from jev_naics.api.auth import bind_host, check_startup, require_api_key
 from jev_naics.env import load_typesafe_api_key
 from jev_naics.full import FULL_TRANSCRIPT, HoldReason, classify_full, level_name
 from jev_naics.full_eval import FULL_EVALS
 from jev_naics.questions import (
+    CLASSICAL_EXCLUSION_VETO,
+    CLASSICAL_MIN_SPECIFIC_WORDS,
     NOUL_FULL_FIT_HOLD,
     NOUL_FULL_UNDERSPECIFIED,
     NOUL_SEARCH_FIT_HOLD,
@@ -193,16 +196,20 @@ class ClassifyIn(BaseModel):
     """A description of what the business does."""
 
     description: str = Field(max_length=4000, description="The description of operations. Must not be blank.")
-    mode: Literal["hybrid", "search", "full", "tree"] = Field(
+    mode: Literal["hybrid", "search", "full", "tree", "classical"] = Field(
         default="hybrid", description="hybrid: search first; only when search holds because the right industry may "
         "be missing, the tree walk adds its finalists and Jev picks once over both (1 call, about 7 on a "
         "fallback). search: full-text search, then Jev picks among the results (one call). full: walk all of "
         "NAICS 2022 down the tree. tree: same as full (the library and README call this method `tree`; the "
-        "response echoes whichever of the two was sent).")
+        "response echoes whichever of the two was sent). classical: Jev off, no model call: search, the Census "
+        "index, and a best-first tree search each name an industry, and code acts only when all three agree "
+        "(a demonstration baseline; it holds far more often).")
     model_config = ConfigDict(json_schema_extra={"examples": [
         {"description": "Mobile car detailing at customers' homes.", "mode": "hybrid"},
         {"description": "Small-animal veterinary clinic.", "mode": "search"},
-        {"description": "Family dental practice with two dentists and a hygienist.", "mode": "full"}]})
+        {"description": "Family dental practice with two dentists and a hygienist.", "mode": "full"},
+        {"description": "Small-animal veterinary clinic offering exams, vaccinations, and surgery for dogs and cats.",
+         "mode": "classical"}]})
 
     @field_validator("description")
     @classmethod
@@ -267,12 +274,119 @@ class FinalistOut(BaseModel):
         "never returned; it has no search rank or score).")
     search_score: float | None = Field(default=None, description="search: its full-text score.")
     fit: float | None = Field(description="Probability this industry describes the business.")
+    index_score: float | None = Field(default=None, description="classical: how fully the description holds its "
+                                      "best Census index entry (covered IDF mass times the share covered, squared).")
+    votes: list[Literal["search", "index", "tree"]] = Field(
+        default_factory=list, description="classical: the experts that named this industry.")
+
+
+class ExclusionOut(BaseModel):
+    """The agreed industry's Census exclusion the description matches best."""
+
+    score: float = Field(description="How fully the description holds it; holds at "
+                         f"{CLASSICAL_EXCLUSION_VETO:.1f} or more.")
+    classified_in: str = Field(description="Where the Census classifies that activity instead.")
+    activity: str = Field(description="The activity, in the Census's words.")
+
+
+class ReadingOut(BaseModel):
+    """A typed word the Census text lacks, read as the Census word it abbreviates (no model: a prefix match over
+    the Census vocabulary, the sense picked by Lesk overlap with the rest of the description)."""
+
+    typed: str = Field(description="The word as typed, e.g. vet.")
+    read: list[str] = Field(description="The Census words it was read as, e.g. veterinary.")
+    overlap: float = Field(description="The chosen sense's Lesk overlap with the description.")
+    runner_up: float = Field(description="The best other sense's overlap (it must be beaten by CLASSICAL_READ_MARGIN).")
+
+
+class DecisionOut(BaseModel):
+    """Jev off's learned check: a logistic regression on features code computed (classical.decide), its weights
+    learned on the evals. Code acts when all three experts agree, or when P(right) clears the bar; the fit checks
+    still apply. No model call: the probability is arithmetic over these features."""
+
+    candidate: str = Field(description="The code two or more experts named, else search's top.")
+    probability: float = Field(description="P(right) for the candidate, from the learned weights.")
+    bar: float = Field(description="CLASSICAL_ACT_PROBABILITY: P must reach it when the experts do not all agree.")
+    features: dict[str, float] = Field(description="The features the regression read (classical.DECISION_FEATURES).")
+    vetoed: Literal["theme", "exclusion"] | None = Field(description="A fit check that would hold the candidate.")
+    exclusion: ExclusionOut | None = Field(default=None, description="The candidate's closest Census exclusion.")
+
+
+class ThemeOut(BaseModel):
+    """The theme: the description up to its first role word (for, to, with, at, in, ...), semantic role
+    labeling's split by a hand-written pattern."""
+
+    text: str = Field(description="The theme as typed, e.g. install hvac.")
+    words: list[str] = Field(description="Its specific Census words (stems), with any reading.")
+    coverage: float | None = Field(description="The share of their IDF the agreed industry's Census text has; under "
+                                   "CLASSICAL_THEME_MIN_COVERAGE holds as misfit.")
+
+
+class TreeOptionOut(BaseModel):
+    """A child the tree search weighed, with its edge probability (the search's own number; no model)."""
+
+    code: str = Field(description="The child code.")
+    title: str = Field(description="Its official title.")
+    p: float = Field(description="Softmax of the children's cosine similarity to the description.")
+
+
+class TreeExpandedOut(BaseModel):
+    """A node the uniform-cost search expanded."""
+
+    node: str = Field(description="The node (root for the sectors).")
+    title: str = Field(description="Its title.")
+    top: list[TreeOptionOut] = Field(description="Its five most probable children.")
+
+
+class TreeSearchLevelOut(BaseModel):
+    """One level of the tree search."""
+
+    level: int = Field(description="1 = sectors.")
+    chosen: str = Field(description="The child on the path it returned.")
+    path_probability: float = Field(description="That path's probability so far (product of its edges).")
+    expanded: list[TreeExpandedOut] = Field(description="The node on the path first, then up to two other nodes "
+                                            "it expanded at this depth, cheapest first.")
+
+
+class TreeSearchOut(BaseModel):
+    """Jev off's tree expert: a uniform-cost (best-first) search down the NAICS tree."""
+
+    expanded: int = Field(description="Nodes expanded before the first industry was reached.")
+    nodes: int = Field(description="Every node in the tree, for scale.")
+    levels: list[TreeSearchLevelOut] = Field(description="Sector to industry.")
+
+
+class ClassicalOut(BaseModel):
+    """Jev off: what each classical expert named, and the numbers behind the vote. No model ran."""
+
+    votes: dict[Literal["search", "index", "tree"], str | None] = Field(
+        description="search: the top full-text result. index: the result whose Census index entry the description "
+        "holds best (null: no entry matched, a tie, or one result). tree: the end of the most probable path down "
+        "the NAICS tree by text similarity (null: no Census word).")
+    specific_words: list[str] = Field(description=f"The description's specific Census words (stems); at least "
+                                      f"{CLASSICAL_MIN_SPECIFIC_WORDS} are needed.")
+    tree_path: list[str] = Field(description="The tree expert's path, sector to industry.")
+    tree_probability: float | None = Field(description="The tree expert's own path probability: reported, not gated.")
+    exclusion: ExclusionOut | None = Field(description="On agreement: the agreed industry's closest Census exclusion.")
+    tree_search: TreeSearchOut | None = Field(default=None, description="How the tree expert navigated (null: it "
+                                              "abstained).")
+    outcome: str | None = Field(default=None, description="What code decided: auto_act, or the hold reason.")
+    min_specific_words: int | None = Field(default=None, description="The specific-words bar this result was "
+                                           "checked against (questions.py).")
+    theme: ThemeOut | None = Field(default=None, description="On agreement: the description's theme (the activity, "
+                                   "before any beneficiary or location) and how much of it the agreed industry covers.")
+    vetoed_by: Literal["theme", "exclusion"] | None = Field(default=None, description="On a misfit hold: which fit "
+                                                             "check fired.")
+    decision: DecisionOut | None = Field(default=None, description="The learned check (when the description had "
+                                         "enough specific words to reach it).")
+    readings: list[ReadingOut] = Field(default_factory=list, description="Words the Census text lacks, read as the "
+                                       "Census words they abbreviate; every expert read them.")
 
 
 class ClassifyOut(BaseModel):
     """The result: a NAICS code, or a hold, and how Jev got there."""
 
-    mode: Literal["hybrid", "search", "full", "tree"] = Field(
+    mode: Literal["hybrid", "search", "full", "tree", "classical"] = Field(
         description="Which classifier ran: echoes what was sent (full and tree are the same walk).")
     gate: Literal["auto_act", "hold"] = Field(description="auto_act: code emitted. hold: a person decides.")
     code: str | None = Field(description="The NAICS 2022 code; null on a hold.")
@@ -292,7 +406,10 @@ class ClassifyOut(BaseModel):
         "picked industry describes the business (its fit check is below the bar). no_match: "
         "(search/hybrid) no NAICS industry's official text matches these words; Jev was not asked. "
         "invalid_answer: an answer was malformed or missing; nothing is acted on. service_error: no "
-        "TypeSafe key and no recorded answer, or a TypeSafe call failed."))
+        "TypeSafe key and no recorded answer, or a TypeSafe call failed (classical: the search failed). "
+        "no_consensus: (classical) the three experts did not all name the same industry. classical also holds "
+        "too_vague (too few specific words), no_match, and misfit (the description matches what the Census says "
+        "the agreed industry is not)."))
     reason: str = Field(description="One sentence.")
     underspecified_noul: float | None = Field(description="Probability the description is too vague; holds at "
                                               f"{NOUL_SEARCH_UNDERSPECIFIED:.2f} (search) or "
@@ -308,6 +425,7 @@ class ClassifyOut(BaseModel):
     calls: int = Field(description="Jev calls made.")
     seconds: float = Field(description="Wall time.")
     fallback: bool = Field(default=False, description="hybrid: the tree walk ran because search held.")
+    classical: ClassicalOut | None = Field(default=None, description="classical only: each expert's vote.")
     model_config = ConfigDict(json_schema_extra={"examples": [{
         "mode": "full", "gate": "auto_act", "code": "621210", "title": "Offices of Dentists", "probability": 1.0,
         "path_score": 1.0, "path": [{"code": "62", "title": "Health Care and Social Assistance", "level": "sector"}],
@@ -430,6 +548,9 @@ class AssistCandidateOut(BaseModel):
     p: float | None = Field(description="Its probability in the walk's final pick.")
     path_score: float | None = Field(description="Its path score from the walk.")
     fit: float | None = Field(description="Probability this industry describes the business.")
+    votes: list[Literal["search", "index", "tree"]] | None = Field(
+        default=None, description="Jev off (`/classical/assist`) only: the experts that named this industry. "
+        "There p, path_score, and fit are null: no model ran.")
 
 
 class SectorOut(BaseModel):
@@ -516,6 +637,16 @@ class RefineOut(AssistOut):
     usage: dict[str, int] = Field(description="Jev token usage summed over the calls.")
     reading: list[dict[str, str]] = Field(description="Lexicon terms read in the text and the Census wording each means "
                                           "(empty wording: recognised, nothing added).")
+
+
+class ClassicalAssistOut(AssistOut):
+    """An assist result with Jev off: the same fields, filled from the three classical experts' vote."""
+
+    checks: ChecksOut | None = Field(description="Always null: no completeness check ran (they are Jev questions).")
+    sector: SectorOut | None = Field(description="Always null: no model leans to a sector.")
+    classical: ClassicalOut = Field(description="Each expert's vote and the numbers behind it.")
+    reading: list[dict[str, str]] = Field(default_factory=list, description="The readings, in refine's shape "
+                                          "(term, census), so the page shows them the same way.")
 
 
 class UserPickIn(BaseModel):
@@ -705,7 +836,8 @@ def classify_context(request: Request, body: ClassifyIn) -> ClassifyIn:
 @router.post(
     "/classify", dependencies=_PROTECTED, response_model=ClassifyOut,
     responses={**_AUTH_ERRORS, 409: _err("No TypeSafe key is set and no answer is recorded for this exact description."),
-               422: _err("The description is blank or too long, or mode is not hybrid, search, full, or tree.")},
+               422: _err("The description is blank or too long, or mode is not hybrid, search, full, tree, or "
+                         "classical.")},
     tags=["classify"], summary="Classify a description",
     response_description="A NAICS code or a hold, with the path and every step Jev took.",
     description=(
@@ -716,9 +848,12 @@ def classify_context(request: Request, body: ClassifyIn) -> ClassifyIn:
         "`full` **(about 5 Jev calls)** walks the Census tree: one call per level with every kept node asked in "
         "parallel, the best 3 paths kept, then one call that picks among the finalists and checks each one's "
         "fit. `tree` is the same walk as `full` under the name the library and README use; the response's "
-        "`mode` echoes whichever of the two was sent. Every mode **costs TypeSafe credits**. Code holds when "
-        "the description is too vague, the pick's probability is under its bar, or the picked industry does "
-        "not fit (bars in the response field descriptions)."
+        "`mode` echoes whichever of the two was sent. Every mode but `classical` **costs TypeSafe credits**. "
+        "Code holds when the description is too vague, the pick's probability is under its bar, or the picked "
+        "industry does not fit (bars in the response field descriptions). "
+        "`classical` **(no model call, no cost)** is Jev off: three classical experts (search, the Census index, "
+        "a best-first tree search) and code acts only when all three agree; a demonstration baseline that holds "
+        "far more often (CALIBRATION.md)."
     ),
 )
 def classify_endpoint(request: Request, body: ClassifyIn = Depends(classify_context),
@@ -734,6 +869,10 @@ def classify_endpoint(request: Request, body: ClassifyIn = Depends(classify_cont
             r = classify_hybrid(body.description, decider=hybrid_decider, searcher=searcher, strict=True)
         elif body.mode == "search":
             r = classify_search(body.description, decider=search_decider, searcher=searcher, strict=True)
+        elif body.mode == "classical":
+            from jev_naics.classical import classify_classical
+
+            r = classify_classical(body.description, searcher=searcher)
         else:
             r = classify_full(body.description, decider=full_decider, strict=True)
         request.scope[_LOG_FIELDS].update(
@@ -745,8 +884,8 @@ def classify_endpoint(request: Request, body: ClassifyIn = Depends(classify_cont
                 "reason": r.reason, "underspecified_noul": r.underspecified_noul, "fit_noul": r.fit_noul,
                 "finalists": r.finalists, "trace": r.trace, "model": r.model, "calls": r.calls,
                 "search_notes": (_search_notes(body.description, spelling)
-                                 if body.mode in ("search", "hybrid") else None),
-                "seconds": r.seconds, "fallback": r.fallback}
+                                 if body.mode in ("search", "hybrid", "classical") else None),
+                "seconds": r.seconds, "fallback": r.fallback, "classical": r.classical}
     except ReplayMissing as exc:
         raise HTTPException(status_code=409, detail=f"no recorded answer and no TypeSafe key: {exc}") from exc
 
@@ -880,6 +1019,42 @@ def assist_endpoint(request: Request, body: AssistIn, decider: Decider = Depends
             "sector": r.sector, "tooltip_id": r.tooltip_id, "tooltip": r.tooltip, "picklist": r.picklist,
             "reason": r.reason, "model": r.model, "calls": r.calls, "seconds": r.seconds,
             "config_version": r.config_version}
+
+
+@v1_only.post(
+    "/classical/assist", dependencies=_PROTECTED, response_model=ClassicalAssistOut,
+    responses={**_AUTH_ERRORS, 422: _err("The description is blank or too long.")},
+    tags=["classify"], summary="Assist as the broker types, Jev off",
+    response_description="The assist's meter, tooltip, and pick-list, from the classical experts' vote.",
+    description=(
+        "Jev off on the Live assist tab: **no model call, no cost**. The same three classical experts as "
+        "`/classify` mode `classical` (search, the Census index, a best-first search of the NAICS tree) vote. All "
+        "three agree: `CODED`. Too few specific words or no match: `NEEDS_INFO` with a fixed tooltip. A split on a "
+        "pair the assist already asks about: `AMBIGUOUS` with that pick-list. Any other split, or a Census "
+        "exclusion: `PARTIAL`, placed at the deepest NAICS level every code the experts named shares. Two agreeing "
+        "experts also code when the learned check (`classical.decision`) clears its bar. No model, completeness "
+        "check, or sector lean."
+    ),
+)
+def classical_assist_endpoint(request: Request, body: AssistIn,
+                              searcher: Searcher = Depends(get_searcher)) -> dict[str, Any]:
+    from jev_naics.classical import assess_classical
+
+    text = body.description
+    request.scope[_LOG_FIELDS] = {
+        "event": "classical_assist", "description_len": len(text),
+        "description_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest()[:12]}
+    r = assess_classical(text, searcher=searcher)
+    request.scope[_LOG_FIELDS].update(assist_status=r.status, code=r.naics, digits=r.level, tooltip=r.tooltip_id,
+                                      picklist=r.picklist and r.picklist["id"], calls=0, model=None,
+                                      votes=(r.classical or {}).get("votes"))
+    return {"status": r.status, "naics": r.naics, "naics_title": r.naics_title, "naics_partial": r.naics_partial,
+            "partial_title": r.partial_title, "level": r.level, "candidates": r.candidates, "checks": None,
+            "sector": None, "tooltip_id": r.tooltip_id, "tooltip": r.tooltip, "picklist": r.picklist,
+            "reason": r.reason, "model": None, "calls": 0, "seconds": r.seconds,
+            "config_version": r.config_version, "classical": r.classical,
+            "reading": [{"term": x["typed"], "census": " ".join(x["read"])}
+                        for x in (r.classical or {}).get("readings", [])]}
 
 
 @v1_only.post(
@@ -1113,6 +1288,7 @@ _OPERATION_IDS = {
     "triage_endpoint": "triage",
     "tree_first_endpoint": "treeFirst",
     "assist_endpoint": "assist",
+    "classical_assist_endpoint": "classicalAssist",
     "refine_endpoint": "refineAssist",
     "finalize_endpoint": "finalize",
     "full_text_search": "fullTextSearch",

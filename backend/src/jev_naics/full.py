@@ -48,7 +48,8 @@ FINAL = "full_final"
 SUM_TOLERANCE = 0.02
 CRITERION_CHARS = 520  # long enough to keep most "except ..." clauses of the official text
 FINALIST_INDEX_TERMS = 8  # the first Census index terms shown with each finalist
-HoldReason = Literal["too_vague", "invalid_answer", "low_probability", "misfit", "service_error", "no_match"]
+HoldReason = Literal["too_vague", "invalid_answer", "low_probability", "misfit", "service_error", "no_match",
+                     "no_consensus"]
 LEVEL_NAMES = {2: "sector", 3: "subsector", 4: "industry group", 5: "NAICS industry", 6: "national industry"}
 
 
@@ -107,6 +108,7 @@ class FullResult:
     calls: int = 0
     seconds: float = 0.0
     fallback: bool = False  # hybrid (JEV-53): the tree walk ran because search held
+    classical: dict[str, Any] | None = None  # Jev off (classical.py): each expert's vote and its numbers
 
 
 def _criterion(tree: NaicsTree, code: str) -> str:

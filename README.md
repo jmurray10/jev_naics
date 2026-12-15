@@ -51,6 +51,7 @@ Three methods, one set of gates (see [DESIGN.md](DESIGN.md)):
 | **hybrid** (recommended) | Search first; only when search holds, the tree walk adds its finalists and Jev picks once over both | 1, or about 7 on a fallback |
 | search | Postgres full-text search of the official Census text, then Jev picks among the top 10 | 1 |
 | tree | Jev walks the NAICS tree from the 20 sectors down, keeping the 3 best paths, then picks among the finalists | about 5 |
+| classical (**Jev off**) | No model: search, the Census index, and a best-first tree search each name an industry; code acts only when all three agree. A baseline that shows what Jev adds | 0 |
 
 The API and the page call the tree walk `full` (`mode: "full"`); the library and this README call
 it `tree` (`method="tree"`). The API accepts both spellings for it, and the response's `mode` field
@@ -68,10 +69,64 @@ industry group or sector), `AMBIGUOUS` (a pick-list between codes that are commo
 `NEEDS_INFO` with one fixed tip on what to add, or `ERROR`. It never blocks a submission and never
 writes text. Bars and their measurements: CALIBRATION.md, "Real-time assist".
 
+**Jev off, on both tabs.** Pick **Jev off** on Classify, or as the Method on Live assist
+(`POST /v1/classical/assist`), and the same PEAS agent runs with no model at all. Three classical
+experts, each a textbook technique, name an industry: full-text search, the Census index as a person
+codes by hand, and a best-first (uniform-cost) search down the NAICS tree. Code acts only when all
+three agree. Live assist reads the vote onto the same meter: `CODED` on agreement, `NEEDS_INFO` with
+one fixed tip when the text is too vague or the experts scatter across sectors, the assist's pick-list
+when they split on a pair it already asks about, `PARTIAL` where their codes meet. Every check is 0
+calls and well under a second, and every number shown (votes, specific words, the tree's path) is
+something code computed. It is a baseline, honest about its limits: it holds far more often than Jev,
+and because its experts read the same words they can be wrong together.
+
+**Seeing the agent work.** Every result, on both tabs, carries a **How the agent decided** strip: the
+PEAS loop as five boxes, Environment → Sensors → **Decide** → Gates → Actuator, filled only from the
+response. Four of the boxes are the same agent code whichever method ran. Decide is the one slot that
+changes: Jev picking from the closed list code built, or, with Jev off, the three experts' votes and
+"0 model calls". The gates show which check passed and which one held, so a hold explains itself
+("✗ All three experts agree"). With Jev off, a second view shows **how the tree search navigated**:
+level by level from the 20 sectors, the children it weighed with its own similarity scores, the branch
+it took, and how few of the tree's 2,126 nodes it expanded (8 for the vet clinic). It is drawn like
+Jev's tree walk, so the two can be compared, and it shows where classical search goes wrong too: on a
+cabinet shop it scores Retail above Manufacturing at the first level.
+
+**Classical algorithms doing a model's job.** Jev knows "vet" means veterinary. Jev off learns it
+from the Census text alone: binary search finds the Census words "vet" begins, and the Lesk algorithm
+picks the one whose industries share the description's other words ("small animals" → veterinary,
+not veterans). When the experts split between near neighbours, Live assist asks the broker,
+ordering the options by weights Go-with-Weighted-Majority learned from the evals. And because three
+experts that read the same words can agree on a wrong answer ("install hvac for residential houses"
+voted Rooming *Houses*), a fit check borrowed from semantic role labeling asks whether the answer
+covers the description's theme, the activity before its customer or location ("install hvac", not
+"for residential houses"); it holds, and Live assist offers the HVAC contractor instead. On the dev
+sets Jev off now makes no wrong codes. On a blind set it was never tuned on (refine_v2, 119
+descriptions, run once) it is weaker: 22 of 104 right and 5 wrong, down from 8 wrong before the
+refinements; most of the wrong ones are software sold to an industry coded as that industry, the
+kind of judgement Jev supplies. And because it costs nothing to run, Jev off was also measured on the
+public ExioNAICS dataset from Hugging Face (13,669 real company profiles): on the 2,000 rows Jev was
+run on, Jev off coded 7% with about a third matching a dataset label, against Jev's 57% at about half
+(CALIBRATION.md, "Jev off at scale"). Its decision now also has a learned check (a logistic
+regression over numbers code computes, trained on the evals; still no model), kept only as far as a
+regression harness allows: no clean dev case may become wrong. Two rounds of that loop took it from 139
+to 178 label matches on 5,669 held-out profiles, with no new wrong code on the gold-labelled sets. A third
+taught its reading real text (a public-domain dictionary and a spelling channel) and added a fixed
+"your own software, or the service?" question; on Live assist's dev set it now codes 9 of 11 clear
+descriptions right, one more than Jev's assist, and offers the right code on the other two. Details and the measured trade-offs: CALIBRATION.md,
+"Jev off refinements" and "The theme check".
+
+**See how the agents navigate:** [docs/HOW_THE_AGENT_NAVIGATES.md](docs/HOW_THE_AGENT_NAVIGATES.md)
+walks through the strip, the tree-search view, the Jev off pipeline, and the HVAC example, with
+screenshots from the running app.
+
+![How the agent decided, Jev off: three experts vote 541940 with 0 model calls, every gate passed](docs/media/jev-off-agent-strip.png)
+
 ![The classifier as a PEAS agent: environment, sensors, code-owned gates, and the act-or-hold actuators](docs/diagrams/01-peas-agent.png)
 
 New to this? [Follow one description from typing to answer](docs/diagrams/06-one-description-end-to-end.png).
-More pictures of each method and the data flow are in [docs/diagrams/](docs/diagrams/README.md).
+More pictures of each method and the data flow are in [docs/diagrams/](docs/diagrams/README.md); Jev off's
+pipeline is [07-jev-off-method](docs/diagrams/07-jev-off-method.png), and the swappable slot is
+[08-how-agents-navigate](docs/diagrams/08-how-agents-navigate.png).
 
 ## What runs without a key
 
@@ -85,6 +140,7 @@ refused rather than guessed (the library holds it with `service_error`; the API 
 | The full test suite and every eval, replayed from `backend/transcripts/` | Classify or assist on any description live |
 | The page's examples and every recorded description, on both tabs | Re-record transcripts (`JEV_DECIDER=record`) |
 | Search the Census text: `GET /v1/naics/search`, `GET /v1/naics?q=` (no model) | Re-measure thresholds on a new model pin (CALIBRATION.md) |
+| Classify or assist on any description with Jev off (`mode: "classical"`, `/v1/classical/assist`; needs the search database, no model) | |
 | Browse the tree and export the reference data (no model, no database) | |
 | Build and verify the Postgres search database | |
 
@@ -101,6 +157,13 @@ committed by a separate agent before the hybrid existed, and run once.
 | Dev (33) | 32 right, 1 correct hold | 30 right, 1 correct hold, 2 held | 32 right, 1 correct hold |
 | Messy dev (18: typos, jargon) | 18 right | 17 right, 1 held | 18 right |
 | **Wrong codes** | 0 | 0 | 0 |
+
+**Jev off** (`mode: "classical"`, no model; its first version, before the refinements below): on the 93 cases of these sets, 26 right, 65 held, and 1
+wrong (a CrossFit gym coded as a housing program), against the hybrid's 90 right, 2 held, 0 wrong. The PEAS
+structure by itself holds most descriptions rather than guess; Jev is what lets it act. Per set: CALIBRATION.md.
+On Live assist's dev set (30), Jev off coded 7 of 11 clear descriptions right with no model and settled an
+eighth through the pick-list, kept 13 of 14 revenue-only or generic texts at `NEEDS_INFO`, and coded one
+confusable case wrong; the assist with Jev coded 8 right and none wrong.
 
 On the blind set the hybrid used 56 Jev calls for 16 descriptions (search is sure on half of them,
 so those cost 1 call); the tree walk alone used 84. Details and every threshold: [CALIBRATION.md](CALIBRATION.md).

@@ -1,7 +1,8 @@
 import { initAssist } from "./assist.js";
+import { agentFlow, renderFlow, renderTreeSearch } from "./flow.js";
 import { finalistsHeading } from "./labels.js";
 
-// NAICS with Jev: search the official text, classify a description, and show how. Text goes in via
+// NAICS selection with AI agents (Jev on or off): search the official text, classify a description, and show how. Text goes in via
 // textContent only; search snippets are split on Postgres's <b> marks, never parsed as HTML.
 
 const $ = (id) => document.getElementById(id);
@@ -13,6 +14,7 @@ const HOLD = {
   invalid_answer: "An answer was malformed, so nothing was acted on.",
   service_error: "The call failed.",
   no_match: "No industry's official text matches these words.",
+  no_consensus: "The three classical experts did not agree.",
 };
 
 function el(tag, cls, text) {
@@ -54,7 +56,9 @@ function renderVerdict(r) {
   const outcome = $("outcome");
   outcome.className = "outcome " + (acted ? "act" : "hold");
   outcome.textContent = acted ? r.code : "Hold";
-  $("verdict-title").textContent = acted ? r.title : (HOLD[r.hold_reason] || r.hold_reason || "Hold");
+  const holdText = r.mode === "classical" && r.hold_reason === "misfit"
+    ? "The Census says the agreed industry is not this business." : HOLD[r.hold_reason];
+  $("verdict-title").textContent = acted ? r.title : (holdText || r.hold_reason || "Hold");
   $("verdict-reason").textContent = r.reason;
   // On a hold there is no answer: no path is shown, and Jev's best path is labelled as not the answer.
   const crumbs = $("crumbs");
@@ -65,7 +69,18 @@ function renderVerdict(r) {
     li.append(el("b", "", s.code), document.createTextNode(s.title), el("small", "", s.level));
     return li;
   }));
-  const facts = [
+  // Jev off reports the experts' votes and its learned check's P(right); no model, no fit probability.
+  const c = r.classical;
+  const facts = (c ? [
+    ["search", c.votes.search || "–"],
+    ["index", c.votes.index || "–"],
+    ["tree", c.votes.tree || "–"],
+    ["specific words", c.specific_words.length],
+    c.decision && ["learned P(right)", c.decision.probability.toFixed(2)],
+    ["calls", r.calls],
+    r.seconds && ["time", r.seconds.toFixed(1) + "s"],
+    ["model", "none (Jev off)"],
+  ] : [
     [finalistsHeading(r).factLabel, pct(r.probability)],
     r.path_score !== null && ["path score", pct(r.path_score)],
     r.fit_noul !== null && ["fits", pct(r.fit_noul)],
@@ -73,7 +88,7 @@ function renderVerdict(r) {
     ["calls", r.calls],
     r.seconds && ["time", r.seconds.toFixed(1) + "s"],
     ["model", r.model || "–"],
-  ].filter(Boolean);
+  ]).filter(Boolean);
   $("facts").replaceChildren(...facts.map(([k, v]) => {
     const span = el("span", "", k + " ");
     span.append(el("b", "", v));
@@ -90,7 +105,36 @@ function renderVerdict(r) {
   }
 }
 
+const WALK_TITLE = "How Jev walked the tree";
+const WALK_NOTE = "Each level is one call: every kept path's node is asked at once. Bars are Jev's probabilities " +
+  "over that node's children; highlighted rows stayed on the beam.";
+
+// Words that say who decided: code owns the loop either way; only the Decide box changes.
+export const FLOW_NOTE = {
+  jev: "Code built the closed list and owns every gate and action; Jev filled the one highlighted slot.",
+  off: "No model ran. The same agent, with its one swappable slot filled by three classical experts.",
+};
+
+function renderAgent(r, description) {
+  const f = agentFlow(r, { surface: "classify", words: description.split(/\s+/).filter(Boolean).length });
+  $("flow-card").hidden = !f;
+  $("flow-note").textContent = f ? (f.jev ? FLOW_NOTE.jev : FLOW_NOTE.off) : "";
+  renderFlow($("flow"), f);
+}
+
 function renderWalk(r) {
+  const ts = r.classical && r.classical.tree_search;
+  if (ts) {
+    // Jev off's tree expert: a uniform-cost search, drawn like Jev's walk so the two can be compared.
+    $("walk-card").hidden = false;
+    $("walk-title").textContent = "How the tree search navigated (no model)";
+    $("walk-note").textContent = `A uniform-cost (best-first) search from the 20 sectors: it expanded ${ts.expanded} ` +
+      `of ${ts.nodes.toLocaleString()} nodes before reaching an industry. Bars are each child's text similarity to ` +
+      "the description, softmaxed (the search's own numbers, not a model's); the highlighted row is the branch it took.";
+    return renderTreeSearch($("walk"), ts);
+  }
+  $("walk-title").textContent = WALK_TITLE;
+  $("walk-note").textContent = WALK_NOTE;
   $("walk-card").hidden = !r.trace.length;
   $("walk").replaceChildren(...r.trace.map((level) => {
     const kept = new Set(level.beam.map((b) => b.path[b.path.length - 1]));
@@ -129,7 +173,7 @@ function renderWalk(r) {
 
 function renderFinalists(r) {
   $("finalists-card").hidden = !r.finalists.length;
-  const fromSearch = r.mode === "search" || r.mode === "hybrid";
+  const fromSearch = r.mode === "search" || r.mode === "hybrid" || r.mode === "classical";
   const heading = finalistsHeading(r);
   $("finalists-title").textContent = heading.title;
   $("finalists-note").textContent = heading.note;
@@ -142,9 +186,15 @@ function renderFinalists(r) {
       return cell;
     };
     const nums = el("div", "nums");
-    nums.append(num(heading.pickLabel, pct(f.p)),
-      fromSearch ? num("search", f.search_rank ? "#" + f.search_rank : f.source === "tree" ? "tree" : "–") : num("path", pct(f.path_score)),
-      num("fits", pct(f.fit)));
+    const rank = num("search", f.search_rank ? "#" + f.search_rank : f.source === "tree" ? "tree" : "–");
+    if (r.mode === "classical") {
+      const votes = f.votes || [];
+      nums.append(num(heading.pickLabel, votes.length ? votes.join(" ") : "–"), rank,
+        num("index", f.index_score ? f.index_score.toFixed(1) : "–"));
+    } else {
+      nums.append(num(heading.pickLabel, pct(f.p)), fromSearch ? rank : num("path", pct(f.path_score)),
+        num("fits", pct(f.fit)));
+    }
     row.append(el("code", "", f.code), el("span", "", f.title), nums);
     return row;
   }));
@@ -207,12 +257,14 @@ async function classify() {
   }
   const button = $("go");
   button.disabled = true;
-  button.textContent = mode === "full" ? "Walking the tree…" : mode === "search" || mode === "hybrid" ? "Searching, then asking Jev…" : "Asking Jev…";
+  button.textContent = mode === "full" ? "Walking the tree…" : mode === "classical" ? "Searching, then voting (no model)…"
+    : mode === "search" || mode === "hybrid" ? "Searching, then asking Jev…" : "Asking Jev…";
   try {
     const r = await api("POST", "/classify", { description, mode });
     $("results-card").hidden = true;
     renderVerdict(r);
     renderNotes($("verdict-notes"), r.search_notes);
+    renderAgent(r, description);
     renderWalk(r);
     renderFinalists(r);
   } catch (error) {

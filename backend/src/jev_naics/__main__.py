@@ -28,6 +28,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--hybrid-eval", dest="hybrid_eval", action="store_true",
                         help="Search first, tree walk as a fallback (JEV-53), on the dev and seen sets; with "
                              "--heldout also the JEV-53 blind set (run once, when the hybrid is final)")
+    parser.add_argument("--classical-eval", dest="classical_eval", action="store_true",
+                        help="Jev off (classical.py): three classical experts and a vote, no model, on its dev "
+                             "sets from the saved search results; with --heldout also the four held-out sets it "
+                             "was never tuned on. No key, no database")
     parser.add_argument("--serve", action="store_true", help="Run the API on :8095 (JEV-48)")
     parser.add_argument("--openapi", action="store_true",
                         help="Print the API's OpenAPI schema as JSON (JEV-55); redirect to backend/openapi.json")
@@ -46,11 +50,44 @@ def main(argv: Sequence[str] | None = None) -> int:
         sys.stdout.buffer.write((json.dumps(reference(), indent=1, sort_keys=True) + "\n").encode("utf-8"))
         sys.stdout.flush()
         return 0
-    if not (args.text or args.full_eval or args.search_eval or args.hybrid_eval or args.serve or args.openapi):
+    if not (args.text or args.full_eval or args.search_eval or args.hybrid_eval or args.classical_eval or args.serve
+            or args.openapi):
         parser.print_help()
         return 2
     if args.text and not args.full:
         parser.error("--text requires --full")
+
+    if args.classical_eval:
+        # Jev off: no model, so no key and no decider; the saved search results stand in for the database.
+        from jev_naics.full_eval import FULL_EVALS, HELDOUT
+        from jev_naics.search_eval import (
+            ASSIST_CANDIDATES,
+            ASSIST_DEV,
+            HELDOUT_CANDIDATES,
+            HYBRID_CANDIDATES,
+            HYBRID_HELDOUT,
+            MESSY_DEV,
+            MESSY_HELDOUT,
+            SEARCH_HELDOUT,
+            classical_assist_report,
+            classical_report,
+            print_classical_assist_report,
+            print_classical_report,
+            saved_searcher,
+        )
+
+        reports = [("dev", classical_report(saved_searcher(), FULL_EVALS)),
+                   ("messy dev", classical_report(saved_searcher(), MESSY_DEV)),
+                   ("assist dev", classical_report(saved_searcher(ASSIST_CANDIDATES), ASSIST_DEV))]
+        if args.heldout:
+            # Written before Jev off existed and never used to tune it (CALIBRATION.md, "Jev off").
+            reports += [("JEV-48 held-out", classical_report(saved_searcher(), HELDOUT)),
+                        ("fresh held-out", classical_report(saved_searcher(), SEARCH_HELDOUT)),
+                        ("messy blind held-out", classical_report(saved_searcher(HELDOUT_CANDIDATES), MESSY_HELDOUT)),
+                        ("JEV-53 blind held-out", classical_report(saved_searcher(HYBRID_CANDIDATES), HYBRID_HELDOUT))]
+        coded = print_classical_report(*reports)
+        # Live assist with Jev off: the same vote, read onto the assist's meter, tooltip, and pick-list.
+        return max(coded, print_classical_assist_report(classical_assist_report(saved_searcher(ASSIST_CANDIDATES))))
 
     # With a key the default decider is live Jev; without one it replays recorded answers.
     load_typesafe_api_key()

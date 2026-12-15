@@ -40,3 +40,12 @@ def test_an_assigned_code_keeps_the_existing_headings() -> None:
     assert _heading({"mode": "hybrid", "gate": "auto_act", "fallback": False})["pickLabel"] == "final pick"
     assert _heading({"mode": "hybrid", "gate": "auto_act", "fallback": False})["factLabel"] == "pick"
     assert _heading({"mode": "full", "gate": "auto_act", "fallback": False})["title"] == "Finalists"
+
+
+def test_jev_off_titles_its_candidates_by_the_vote_not_a_pick() -> None:
+    acted = _heading({"mode": "classical", "gate": "auto_act", "fallback": False})
+    assert acted["title"] == "What all three experts agreed on"
+    assert "no model" in acted["note"].lower() and acted["pickLabel"] == "votes" and acted["factLabel"] == "votes"
+    held = _heading({"mode": "classical", "gate": "hold", "fallback": False})
+    assert held["title"] == "Candidates it considered (none chosen)"
+    assert "jev" not in held["note"].lower() and held["pickLabel"] == "votes"

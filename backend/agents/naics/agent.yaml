@@ -17,7 +17,8 @@ agent:
     boundary: >-
       The only actuator emits a code Jev picked from a closed list built in code (search results, tree
       finalists, or both; in refine, the best candidates of a wide pick over all 1,012 industries). Hold is
-      code-owned, never an option.
+      code-owned, never an option. With Jev off (classical.py) the same closed list is voted on by three
+      classical experts instead, and code acts only when all three agree.
   architecture: "model-based-reflex"  # search, tree walk, or hybrid: Jev only ever picks from a closed candidate set code built
   performance:
     metrics: ["correct code on auto-act", "correct hold", "no wrong auto-act", "Jev calls per description"]

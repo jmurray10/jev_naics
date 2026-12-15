@@ -181,3 +181,57 @@ def test_each_method_carries_its_own_gate_and_hint() -> None:
     out = subprocess.run(["node", "--input-type=module", "-e", code], capture_output=True, text=True, encoding="utf-8")
     a, r, ha, hr = json.loads(out.stdout)
     assert (a, r) == (3, 1) and "three words" in ha and "SaaS" in hr
+
+
+# ---- Jev off on Live assist: POST /v1/classical/assist, no model -------------------------------------
+
+def _engines(expr: str):
+    module = (WEB / "js" / "assist-view.js").resolve().as_uri()
+    code = f"import {{ ENGINES as E }} from {json.dumps(module)};\nconsole.log(JSON.stringify({expr}));"
+    out = subprocess.run(["node", "--input-type=module", "-e", code], capture_output=True, text=True, encoding="utf-8")
+    assert out.returncode == 0, out.stderr
+    return json.loads(out.stdout)
+
+
+def test_jev_off_is_a_third_method_with_its_own_endpoint_and_the_three_word_gate() -> None:
+    path, body, words, hint, cands = _engines(
+        "[E.classical.path, E.classical.body('t'), E.classical.minWords, E.classical.hint, E.classical.candidates]")
+    assert (path, body, words) == ("/classical/assist", {"description": "t"}, 3)
+    assert "no model" in hint and "experts" in cands
+
+
+def test_jev_off_submit_codes_only_a_unanimous_vote_or_the_brokers_pick() -> None:
+    coded = _call("classicalFinal", {"status": "CODED", "naics": "541940", "naics_title": "Veterinary Services",
+                                     "reason": "r"}, None)
+    assert (coded["gate"], coded["code"], coded["source"]) == ("auto_act", "541940", "classical")
+    assert _call("finalSummary", coded) == ("541940 Veterinary Services · from Jev off: search, the Census index, "
+                                            "and the tree search agreed")
+    for status in ("NEEDS_INFO", "PARTIAL", "AMBIGUOUS", "ERROR"):
+        held = _call("classicalFinal", {"status": status, "naics": "541940", "reason": "why"}, None)
+        assert held["gate"] == "hold" and held["code"] is None, status
+    picked = _call("classicalFinal", {"status": "AMBIGUOUS", "reason": "x"}, {"picklist_id": "make_or_resell",
+                                                                              "code": "337110"})
+    assert (picked["gate"], picked["code"], picked["source"]) == ("auto_act", "337110", "user_pick")
+
+
+def test_jev_off_facts_show_the_votes_not_jev_checks() -> None:
+    r = {"status": "PARTIAL", "calls": 0, "seconds": 0.12, "classical": {
+        "votes": {"search": "541211", "index": "541213", "tree": None}, "specific_words": ["cpa", "audit", "tax"]}}
+    assert _call("factRows", r, "classical") == [
+        ["search", "541211"], ["index", "541213"], ["tree", "–"], ["specific words", "3"], ["calls", "0"],
+        ["model", "none (Jev off)"], ["time", "0.12s"]]
+    assert [k for k, _ in _call("factRows", {}, "assist")][:2] == ["operations", "specific"]
+
+
+def test_jev_off_candidates_show_who_voted_for_them() -> None:
+    assert _call("candidateValue", {"code": "541940", "p": None, "votes": ["search", "tree"]}) == "search + tree"
+    assert _call("candidateValue", {"code": "541940", "p": None, "votes": []}) == "no vote"
+    assert _call("candidateValue", {"code": "541940", "p": 0.42}) == "42%"
+
+
+def test_live_assist_has_a_jev_off_button_like_classify() -> None:
+    page = (WEB / "index.html").read_text(encoding="utf-8")
+    assert '<div class="seg" id="assistEngine" role="radiogroup"' in page and "<select id=\"assistEngine\"" not in page
+    for engine in ("assist", "refine", "classical"):
+        assert f'data-engine="{engine}"' in page
+    assert 'data-engine="classical"' in page.split(">Jev off</button>")[-2].rsplit("<button", 1)[-1]

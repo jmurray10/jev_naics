@@ -40,9 +40,9 @@ CHANGELOG.md for what changed in the move and DESIGN.md / PEAS.md for the archit
   names questions and actuators; it never restates a threshold.
 - Questions and thresholds: `backend/src/jev_naics/questions.py` only.
 - The library surface: `jev_naics.classify()` (`backend/src/jev_naics/__init__.py`) — the one
-  function most callers need; `method="hybrid"` (default), `"search"`, or `"tree"`.
+  function most callers need; `method="hybrid"` (default), `"search"`, `"tree"`, or `"classical"` (Jev off, no model).
 - The three classifiers: `full.py` (tree walk), `search_pick.py` (search then pick), `hybrid.py`
-  (search first, tree as fallback). Spelling and modern-term handling: `terms.py`, used by `db.py`.
+  (search first, tree as fallback); Jev off, the no-model baseline: `classical.py` (Classify and Live assist, `/v1/classical/assist`). Spelling and modern-term handling: `terms.py`, used by `db.py`.
 - The API: `backend/src/jev_naics/api/app.py` (FastAPI, `/v1`).
 - Census data and the two builds: `fetch_census.py`, `build_tree.py`, `build_search.py`; see
   DATA.md.
@@ -64,6 +64,8 @@ cd backend && NAICS_TEST_DATABASE_URL=postgresql://jev:jev@127.0.0.1:5435/jev_na
 cd backend && ../.venv/Scripts/python -m jev_naics --hybrid-eval             # dev + seen sets, replay, no key
 cd backend && ../.venv/Scripts/python -m jev_naics --hybrid-eval --heldout   # plus the JEV-53 blind set (already run once)
 cd backend && ../.venv/Scripts/python -m jev_naics --search-eval             # search + Jev pick eval
+cd backend && ../.venv/Scripts/python -m jev_naics --classical-eval          # Jev off: no model, no key, no database
+cd backend && ../.venv/Scripts/python ../experiments/classical/regress.py check   # Jev off regression check (needs .scratch/exionaics)
 
 .venv/Scripts/python tools/uat.py                  # Chrome UAT against the running compose stack
 

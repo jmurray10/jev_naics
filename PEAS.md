@@ -100,6 +100,33 @@ that code decides; it is never an option Jev chooses.
 The lexicon is the only place wording is added for Jev, it is reported back to the user (`reading`), and it is a draft no
 person has reviewed.
 
+## Jev off: the same PEAS, a classical decider
+
+`mode: "classical"` (`classical.py`) keeps the spec above and swaps only the component Jev fills. Each part maps to
+a textbook technique, with no model anywhere:
+
+| Agent component | With Jev | Jev off |
+|---|---|---|
+| Sensors | search, spelling, modern terms, the tree | the same, plus the Census index and exclusions read in code, and abbreviations read by prefix search and Lesk ("vet" as veterinary) |
+| Action selection | Jev's Choice over the closed list | three experts: search rank, index-entry coverage, uniform-cost tree search |
+| Combining evidence | one calibrated distribution | a unanimous vote (Go-with-Majority, strict), or a learned P(right) (logistic regression on code-computed features) when two agree; on Live assist, a pick-list ordered by Go-with-Weighted-Majority weights learned on the evals |
+| "Does it fit?" | Jev's fit Noul | the theme check (does the answer cover the activity, by semantic roles) and the Census exclusion veto |
+| "Too vague?" | Jev's vagueness Noul | fewer than 3 specific (rare) Census words |
+| Actuators | `auto_act`, `hold` (code-owned) | unchanged |
+| Performance | the same eval sets, strict | the same; first version 26 right, 65 held, 1 wrong of 93 vs the hybrid's 90, 2, 0; now dev 30 right, 0 wrong, and 178 label matches on 5,669 sealed ExioNAICS profiles |
+| Live assist | Jev's completeness checks, then the tree walk | the same vote, on each typing pause: the meter, one fixed tip, the assist's pick-lists; 0 calls |
+
+The comparison is the point of the mode. The architecture alone keeps the error rate low by holding when its
+experts disagree; what Jev adds is enough judgment to act on most descriptions (CALIBRATION.md, "Jev off").
+Both tabs run with Jev off, so the page can show the classical agent end to end: classify, check as the broker
+types, ask the pick-list question, and submit, all with no model. Each result draws this table as a flow
+(**How the agent decided**: Environment → Sensors → Decide → Gates → Actuator), with Decide marked as the one
+slot that changes, and Jev off adds the tree search's own navigation, level by level.
+
+![The same PEAS agent with one swappable slot](docs/diagrams/08-how-agents-navigate.png)
+
+Walkthrough with screenshots: [docs/HOW_THE_AGENT_NAVIGATES.md](docs/HOW_THE_AGENT_NAVIGATES.md).
+
 ## What Jev is never offered
 
 Codes outside the candidate list, a "hold" or "none" option, or free text. Every Choice is built from

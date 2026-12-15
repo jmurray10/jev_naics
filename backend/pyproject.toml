@@ -60,7 +60,7 @@ jev-naics = "jev_naics.__main__:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-jev_naics = ["data/*.json", "migrations/*.sql", "_jev/providers.yaml"]
+jev_naics = ["data/*.json", "data/*.txt.gz", "migrations/*.sql", "_jev/providers.yaml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
