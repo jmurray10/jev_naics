@@ -143,3 +143,13 @@ def test_the_learned_check_shows_in_decide_and_in_the_vote_gate() -> None:
     assert "learned P(right) 0.26 for 541940" in f["boxes"][2]["lines"] and f["boxes"][2]["badge"] == "0 model calls"
     gate = f["boxes"][3]["gates"][3]
     assert gate["label"] == "All three agree, or learned P(right) ≥ 0.65 (P 0.26)" and gate["state"] == "fail"
+
+
+def test_a_single_expert_run_shows_that_expert_and_its_own_bar() -> None:
+    c = {**classical("low_probability"), "single": {"expert": "tree", "candidate": "541940", "confidence": 0.11,
+                                                    "bar": 0.25, "measure": "path probability"}}
+    r = {"mode": "classical_tree", "gate": "hold", "hold_reason": "low_probability", "calls": 0, "finalists": [],
+         "classical": c}
+    f = flow(r, {"surface": "classify"})
+    assert f["boxes"][2]["title"] == "Decide: the tree expert alone (no model)" and f["boxes"][2]["badge"] == "0 model calls"
+    assert gates(f)[3] == ("The tree expert's path probability clears 0.25", "fail")

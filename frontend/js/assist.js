@@ -294,6 +294,16 @@ export function initAssist() {
     if (tooShort($("assistText").value, minWords())) return (reset(), showTooShort($("assistText").value));
     timer = setTimeout(evaluate, PAUSE_MS);
   });
+  // Jev on or off: offer only that kind of method; switching re-checks the text with the method now chosen.
+  $("assistJevSeg").addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    for (const b of $("assistJevSeg").querySelectorAll("button")) b.setAttribute("aria-checked", String(b === button));
+    const methods = [...$("assistEngine").querySelectorAll("button")];
+    for (const b of methods) b.hidden = b.dataset.jev !== button.dataset.jev;
+    const current = methods.find((b) => b.dataset.engine === engine);
+    if (current.hidden) methods.find((b) => !b.hidden).click();
+  });
   $("assistEngine").addEventListener("click", (event) => {
     const button = event.target.closest("button");
     if (!button || button.dataset.engine === engine) return;

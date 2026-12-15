@@ -118,6 +118,11 @@ most probable children and their edge probabilities, the child it took, the path
 number of nodes expanded out of the whole tree. The page draws it like Jev's tree walk. Every number is the
 search's own.
 
+**Single-expert runs and Run all.** `classical_tree` and `classical_search` run one classical expert alone, each
+acting only when its own confidence (the tree's path probability, search's score margin) clears a measured bar
+(CALIBRATION.md, "Single-expert runs and Run all"); the page's Jev on / off toggle and Run all set them beside their
+Jev counterparts, and every result's badge reads the reply's own model-call count.
+
 **Two refinements, both classical** (CALIBRATION.md, "Jev off refinements"). A sensor reads a word the Census
 text lacks as the Census word it abbreviates: binary search over the sorted vocabulary finds the prefix matches
 and the Lesk algorithm picks the sense by overlap with the rest of the description, so "vet" beside "small

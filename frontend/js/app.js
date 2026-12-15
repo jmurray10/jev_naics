@@ -1,6 +1,7 @@
 import { initAssist } from "./assist.js";
 import { agentFlow, renderFlow, renderTreeSearch } from "./flow.js";
 import { finalistsHeading } from "./labels.js";
+import { isClassical, jevBadge, resultText, runSummary, runsFor, versusAnswer } from "./runs.js";
 
 // NAICS selection with AI agents (Jev on or off): search the official text, classify a description, and show how. Text goes in via
 // textContent only; search snippets are split on Postgres's <b> marks, never parsed as HTML.
@@ -56,8 +57,15 @@ function renderVerdict(r) {
   const outcome = $("outcome");
   outcome.className = "outcome " + (acted ? "act" : "hold");
   outcome.textContent = acted ? r.code : "Hold";
-  const holdText = r.mode === "classical" && r.hold_reason === "misfit"
-    ? "The Census says the agreed industry is not this business." : HOLD[r.hold_reason];
+  const single = r.classical && r.classical.single;
+  const holdText = isClassical(r.mode) && r.hold_reason === "misfit"
+    ? "The answer does not fit what the business does, by the Census text."
+    : single && r.hold_reason === "low_probability"
+    ? `The ${single.expert} expert's ${single.measure} did not clear its bar.`
+    : HOLD[r.hold_reason];
+  const badge = jevBadge(r);
+  $("jev-badge").className = "jev-badge " + badge.kind;
+  $("jev-badge").textContent = badge.text;
   $("verdict-title").textContent = acted ? r.title : (holdText || r.hold_reason || "Hold");
   $("verdict-reason").textContent = r.reason;
   // On a hold there is no answer: no path is shown, and Jev's best path is labelled as not the answer.
@@ -173,7 +181,7 @@ function renderWalk(r) {
 
 function renderFinalists(r) {
   $("finalists-card").hidden = !r.finalists.length;
-  const fromSearch = r.mode === "search" || r.mode === "hybrid" || r.mode === "classical";
+  const fromSearch = r.mode === "search" || r.mode === "hybrid" || isClassical(r.mode);
   const heading = finalistsHeading(r);
   $("finalists-title").textContent = heading.title;
   $("finalists-note").textContent = heading.note;
@@ -187,7 +195,7 @@ function renderFinalists(r) {
     };
     const nums = el("div", "nums");
     const rank = num("search", f.search_rank ? "#" + f.search_rank : f.source === "tree" ? "tree" : "–");
-    if (r.mode === "classical") {
+    if (isClassical(r.mode)) {
       const votes = f.votes || [];
       nums.append(num(heading.pickLabel, votes.length ? votes.join(" ") : "–"), rank,
         num("index", f.index_score ? f.index_score.toFixed(1) : "–"));
@@ -257,16 +265,12 @@ async function classify() {
   }
   const button = $("go");
   button.disabled = true;
-  button.textContent = mode === "full" ? "Walking the tree…" : mode === "classical" ? "Searching, then voting (no model)…"
+  button.textContent = mode === "full" ? "Walking the tree…" : isClassical(mode) ? "Deciding with no model…"
     : mode === "search" || mode === "hybrid" ? "Searching, then asking Jev…" : "Asking Jev…";
   try {
     const r = await api("POST", "/classify", { description, mode });
     $("results-card").hidden = true;
-    renderVerdict(r);
-    renderNotes($("verdict-notes"), r.search_notes);
-    renderAgent(r, description);
-    renderWalk(r);
-    renderFinalists(r);
+    showResult(r, description);
   } catch (error) {
     toast(error.message);
   } finally {
@@ -275,11 +279,103 @@ async function classify() {
   }
 }
 
-$("modeSeg").addEventListener("click", (event) => {
-  const button = event.target.closest("button");
-  if (!button) return;
+function showResult(r, description) {
+  renderVerdict(r);
+  renderNotes($("verdict-notes"), r.search_notes);
+  renderAgent(r, description);
+  renderWalk(r);
+  renderFinalists(r);
+}
+
+function selectMode(button) {
   mode = button.dataset.mode;
   for (const b of $("modeSeg").querySelectorAll("button")) b.setAttribute("aria-checked", String(b === button));
+}
+
+$("modeSeg").addEventListener("click", (event) => {
+  const button = event.target.closest("button");
+  if (button) selectMode(button);
+});
+
+// Jev on or off: offer only the runs of that kind, keeping the choice when it is still on offer.
+$("jevSeg").addEventListener("click", (event) => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  const jev = button.dataset.jev;
+  for (const b of $("jevSeg").querySelectorAll("button")) b.setAttribute("aria-checked", String(b === button));
+  const runs = [...$("modeSeg").querySelectorAll("button")];
+  for (const b of runs) b.hidden = b.dataset.jev !== jev;
+  const current = runs.find((b) => b.dataset.mode === mode);
+  if (current.hidden) selectMode(runs.find((b) => !b.hidden));
+});
+
+// Run all: every run on the same description at once; rows fill in as each reply arrives. A Jev run with no key and
+// no recording fails with its reason; the no-model runs always run.
+let runResults = [];
+async function runAll() {
+  const description = $("description").value.trim();
+  if (!description) return toast("Type a description first.");
+  // Follows the Jev toggle: Jev off runs only the no-model runs, so Jev is never called.
+  const jev = $("jevSeg").querySelector("[aria-checked=true]").dataset.jev;
+  const runs = runsFor(jev);
+  const example = loadedExample && $("description").value.trim() === loadedExample.ops_description.trim()
+    ? loadedExample : null;
+  $("runs-vs").hidden = !example;
+  const button = $("runAll");
+  button.disabled = true;
+  button.textContent = "Running…";
+  $("runs-card").hidden = false;
+  $("results-card").hidden = true;
+  runResults = runs.map((x) => ({ ...x }));
+  const tbody = $("runs");
+  tbody.replaceChildren(...runResults.map((x, i) => {
+    const tr = el("tr", "pending");
+    tr.dataset.index = String(i);
+    const vs = el("td", "vs");
+    vs.hidden = !example;
+    tr.append(el("td", "", x.label), el("td", "", "…"), el("td", "muted", "running"), vs, el("td", "num", ""));
+    return tr;
+  }));
+  $("runs-summary").textContent = "";
+  await Promise.all(runResults.map(async (x, i) => {
+    const started = performance.now();
+    try {
+      x.result = await api("POST", "/classify", { description, mode: x.mode });
+    } catch (error) {
+      x.error = error.message;
+    }
+    const tr = tbody.children[i];
+    tr.className = x.result ? (x.result.gate === "auto_act" ? "act" : "hold") : "failed";
+    const badgeCell = el("td");
+    if (x.result) {
+      const b = jevBadge(x.result);
+      badgeCell.append(el("span", "jev-badge " + b.kind, b.text));
+    } else {
+      badgeCell.append(el("span", "muted", x.jev ? "needs Jev" : "–"));
+    }
+    const what = x.result ? resultText(x.result) : x.error;
+    const verdict = x.result && example ? versusAnswer(x.result, example.expect_code, example.expect_hold) : "";
+    const vs = el("td", "vs " + verdict.replace(/[^a-z]+/g, "-"), verdict);
+    vs.hidden = !example;
+    const seconds = x.result && x.result.seconds ? x.result.seconds.toFixed(2) + "s"
+      : ((performance.now() - started) / 1000).toFixed(2) + "s";
+    tr.replaceChildren(el("td", "", x.label), badgeCell, el("td", "", what), vs, el("td", "num", seconds));
+    $("runs-summary").textContent = runSummary(runResults.filter((y) => y.result || y.error));
+  }));
+  button.disabled = false;
+  button.textContent = "Run all";
+  const first = runResults.find((x) => x.result);
+  if (first) showResult(first.result, description);
+}
+
+$("runAll").addEventListener("click", runAll);
+$("runs").addEventListener("click", (event) => {
+  const tr = event.target.closest("tr");
+  const x = tr && runResults[Number(tr.dataset.index)];
+  if (!x || !x.result) return;
+  for (const row of $("runs").children) row.classList.toggle("selected", row === tr);
+  showResult(x.result, $("description").value.trim());
+  $("verdict").scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
 // Typed (default) classifies only what you write; an example is opt-in and shows its gold answer.

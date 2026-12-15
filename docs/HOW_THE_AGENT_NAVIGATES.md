@@ -24,6 +24,24 @@ closed list of real industries that code built. With Jev on, Jev fills it. With 
 experts vote instead, and no model runs at all. Everything else is the same code either way, which is the point:
 the agent's safety comes from its design, and a model is one way, not the only way, to fill the decision.
 
+## Jev on or off, and Run all
+
+Both tabs have a **Jev on / Jev off** toggle; it offers only the runs of that kind. With Jev off on Classify there are
+three: the **expert vote** (three classical experts and the learned check), the **classical tree walk** (the
+uniform-cost search alone), and **search only**. Each sits beside its Jev counterpart: search + tree fallback, search
++ Jev pick, and Jev's tree walk. **Run all** runs all six on one description and lists them side by side, with how
+many agree and how many of those needed no model.
+
+Run all follows the toggle: with Jev off it runs only the three no-model runs, so Jev is never called. A hold shows
+the code the run had picked ("Hold: low probability · its pick 541940"), and on a picked example a "vs answer" column
+says whether that pick was right. Across the 33 examples, search alone held 20 right picks and the classical tree
+walk 22, while search + Jev pick, reading the same candidates, coded 32 right: the gap is the decision, not the search
+(CALIBRATION.md, "Run all on the 33 examples").
+
+How you know Jev was not used: every result carries a badge read from the reply itself, the count of model calls it
+made and the model it names. **"No model: 0 calls"** (green) or **"Jev: 5 calls"** (blue). The no-model runs never
+create a Jev client, and tests fail if one tries.
+
 ## Visual 1: how the agent decided (both tabs)
 
 ![How the agent decided: Environment, Sensors, Decide (three classical experts vote, 0 model calls), Gates all passed, Actuator act 541940](media/jev-off-agent-strip.png)

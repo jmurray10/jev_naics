@@ -234,4 +234,11 @@ def test_live_assist_has_a_jev_off_button_like_classify() -> None:
     assert '<div class="seg" id="assistEngine" role="radiogroup"' in page and "<select id=\"assistEngine\"" not in page
     for engine in ("assist", "refine", "classical"):
         assert f'data-engine="{engine}"' in page
-    assert 'data-engine="classical"' in page.split(">Jev off</button>")[-2].rsplit("<button", 1)[-1]
+    # Both tabs have a Jev on / off toggle; each method says which side it belongs to.
+    assert 'id="jevSeg"' in page and 'id="assistJevSeg"' in page
+    assert 'data-engine="classical" data-jev="off"' in page and 'data-engine="assist" data-jev="on"' in page
+    for mode in ("classical", "classical_tree", "classical_search"):
+        assert f'data-mode="{mode}" data-jev="off"' in page
+    for mode in ("hybrid", "search", "full"):
+        assert f'data-mode="{mode}" data-jev="on"' in page
+    assert 'id="runAll"' in page and 'id="jev-badge"' in page

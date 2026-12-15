@@ -135,6 +135,15 @@ CLASSICAL_DECISION_GOLD_WEIGHT = 3
 # Round 3's software veto (classical._act_on_decision), spiked behind this switch: hold when the text sells software
 # (classical._SOFTWARE_CUES) but the candidate is not a software industry. CALIBRATION.md, "Round 3".
 CLASSICAL_SOFTWARE_VETO = 0
+# Single-expert runs (classify_classical(expert=...); modes classical_tree and classical_search): one classical
+# expert alone acts when its own confidence clears its bar (and the theme and exclusion checks pass). Measured
+# 2026-12-14 under the harness rule (no wrong dev code) on the dev sets, then read on the ExioNAICS validation split:
+# the tree's path probability first passes at 0.25 (dev 2 right, 0 wrong; validation 89 coded, 22 label matches, 25%;
+# at 0.20 dev has 3 wrong); search's score margin first passes at 0.55 (dev 2 right, 0 wrong; validation 19 coded, 14
+# matches, 74%; at 0.50 dev has 1 wrong). Alone, each expert holds nearly everything: the vote and the learned check
+# are what make Jev off code. CALIBRATION.md, "Single-expert runs".
+CLASSICAL_TREE_ACT_PROBABILITY = 0.25
+CLASSICAL_SEARCH_ACT_MARGIN = 0.55
 CLASSICAL_DECISION_WEIGHTS: dict[str, float] = {
     "bias": -11.7936,
     "agree2": -0.0178,

@@ -55,6 +55,12 @@
   signals (`sw_cue`, `sw_mismatch`) drive a Live assist software-or-service question; a Classify software veto was
   measured negative and is off. Weights refit with gold rows weighted 3x (`CLASSICAL_DECISION_GOLD_WEIGHT`). Dev 33
   right, 0 wrong; Live assist dev 9 of 11 clear coded right; the 2,000 Jev rows 52 -> 71 label matches.
+- **Jev on / off toggle, Run all, and the Jev badge:** two more no-model runs, `classical_tree` (the tree search
+  alone) and `classical_search` (search alone), each with a measured bar (`CLASSICAL_TREE_ACT_PROBABILITY` 0.25,
+  `CLASSICAL_SEARCH_ACT_MARGIN` 0.55); a Jev on / off toggle on both tabs; **Run all** on Classify (all six runs side
+  by side, `frontend/js/runs.js`); every result badged "Jev: N calls" or "No model: 0 calls" from the reply itself.
+  Run all follows the toggle (Jev off never calls Jev); a hold shows its pick, and a picked example adds a "vs answer"
+  column.
 - **Docs and pictures:** docs/HOW_THE_AGENT_NAVIGATES.md (the strip, the tree-search view, the Jev off pipeline,
   the HVAC example, the algorithms and their sources); diagrams 07-jev-off-method and 08-how-agents-navigate;
   screenshots in docs/media/jev-off-*.png.

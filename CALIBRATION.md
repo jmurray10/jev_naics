@@ -635,6 +635,58 @@ configuration:
 software question is asked 26 times and offers the right code (513210) in 19. **Live assist dev**: 9 of 11 clear
 cases coded right (Jev's assist: 8), the other two on a pick-list that offers the right code, 0 wrong.
 
+### Single-expert runs and Run all (2026-12-14)
+
+| Constant | Value |
+|---|---|
+| `CLASSICAL_TREE_ACT_PROBABILITY` | 0.25 |
+| `CLASSICAL_SEARCH_ACT_MARGIN` | 0.55 |
+
+Two more no-model runs, so each classical expert can be compared with its Jev counterpart: `classical_tree` (the
+uniform-cost tree search alone; beside Jev's tree walk) and `classical_search` (full-text search alone; beside
+search + Jev pick). Each acts when its own confidence clears its bar, the tree's path probability or search's score
+margin, (top - second) / top, and the theme and exclusion checks pass; otherwise it holds. Justification, copied from
+`questions.py`:
+
+> Measured 2026-12-14 under the harness rule (no wrong dev code) on the dev sets, then read on the ExioNAICS validation
+> split: the tree's path probability first passes at 0.25 (dev 2 right, 0 wrong; validation 89 coded, 22 label
+> matches, 25%; at 0.20 dev has 3 wrong); search's score margin first passes at 0.55 (dev 2 right, 0 wrong; validation
+> 19 coded, 14 matches, 74%; at 0.50 dev has 1 wrong). Alone, each expert holds nearly everything: the vote and the
+> learned check are what make Jev off code.
+
+| One expert alone, no bar | Dev acts | Dev right | Validation acts | Label matches |
+|---|---|---|---|---|
+| tree | 62 | 36 | 2,596 | 340 (13%) |
+| search | 58 | 40 | 3,022 | 776 (26%) |
+
+Alone, the classical tree search is a weak classifier (13% of its picks match a label) and search a better but still
+weak one; each needs a high bar to stop coding dev cases wrong, so each codes very little. That is the comparison the
+page now makes visible: **Run all** sends one description to all six runs (three with Jev, three with no model) and
+lists them side by side with a badge that reads each reply's own `calls` and `model` ("Jev: 5 calls" or "No model: 0
+calls"), plus a summary of how many agree and how many of those needed no model.
+
+### Run all on the 33 examples (2026-12-14): where Jev's help comes from
+
+Every run on every example the page offers (`/v1/evals`, the dev set), through the API as Run all sends them, with
+the Jev runs replayed from their recordings. "Held, pick right" is a hold whose pick (a single expert's pick, the
+vote's candidate, or Jev's most probable finalist) was the gold code: the page now shows that pick on every hold.
+
+| Run | Jev | Right | Wrong | Held, pick right | Held, pick wrong | Correct hold | Jev calls |
+|---|---|---|---|---|---|---|---|
+| Search + tree fallback | on | 32 | 0 | 0 | 0 | 1 | 33 |
+| Search + Jev pick | on | 32 | 0 | 0 | 0 | 1 | 33 |
+| Tree walk (Jev) | on | 29 | 0 | 1 | 2 | 1 | 175 |
+| Expert vote | off | 16 | 0 | 6 | 10 | 1 | 0 |
+| Tree walk (classical) | off | 0 | 0 | 22 | 10 | 1 | 0 |
+| Search only (classical) | off | 1 | 0 | 20 | 11 | 1 | 0 |
+
+Search + Jev pick and search only read the same 10 candidates from the same code; only the decision differs. Search's
+top pick was already right 21 times, but its own confidence (the score margin), like the tree's path probability,
+does not separate right picks from wrong ones, so the only bar that keeps dev clean holds nearly everything. Jev's
+contribution is the calibrated judgment between candidates that are already in the closed list. The classical route
+to more of it is the same methodology, not a fix for these cases: a learned candidate ranker (a regression over each
+candidate's code-computed features), trained on tune, chosen on validation under the harness.
+
 ## The eval sets these thresholds are checked against
 
 Quoted from `backend/README.md`'s history sections (JEV-48, JEV-50, JEV-52, JEV-53), all live on
