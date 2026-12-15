@@ -9,6 +9,11 @@ backend/src/jev_naics/data/english_words.txt.gz is the word list of Webster's Se
 Dictionary (1934; the BSD /usr/share/dict/web2 file, whose README states the copyright has lapsed), lower-cased,
 words of three letters or more. It is in the public domain.
 
+The static embeddings Jev off's dense retriever reads (Model2Vec potion-retrieval-32M, by Minish Lab,
+https://huggingface.co/minishlab/potion-retrieval-32M, at the revision pinned in backend/src/jev_naics/vectors.py)
+are under the MIT License, are not in this repository, and are fetched at build or with
+`python -m jev_naics.vectors`; the API image carries them with their own licence terms.
+
 TypeSafe Jev is a hosted model from TypeSafe (https://docs.typesafe.ai). This licence covers the code
 in this repository, not the model or TypeSafe's API; using the API live is subject to TypeSafe's own
 terms.

@@ -31,6 +31,7 @@ nothing more:
 | `NAICS_WEB_ORIGIN` | the single CORS-allowed origin (default `http://127.0.0.1:8097`), never a wildcard | `api/app.py`'s `CORSMiddleware`; the environment only |
 | `NAICS_MIGRATE_ON_START` | `true` (default): the API migrates and loads the database at start. `false` (Compose and production): it never does; a deploy step runs `python -m jev_naics.db_cli build`, and `/v1/health` answers 503 until the database is ready. Any other value refuses to start | `api/app.py`'s `migrate_on_start()`; the environment only |
 | `NAICS_LOG_LEVEL` | the `jev_naics` logger's level: `DEBUG`, `INFO` (default), `WARNING`, or `ERROR`; anything else refuses to start | `logs.log_level()`; the environment only |
+| `NAICS_VECTORS_DIR` | where Jev off's dense retriever reads its pinned static embeddings (default `backend/models/potion-retrieval-32M`; in the image, `/app/models/potion-retrieval-32M`). Nothing is downloaded at run time; missing files make that retriever, and so the `classical_flow` run, hold | `vectors.py`'s `vectors_dir()`; the environment only |
 | `JEV_DECIDER` | which decider answers Jev questions: `jev` (live), `record`, `record-missing`, or `replay` | `_jev/deciders.py::decider_for`; the environment only — unset means live with a key, else replay |
 
 The web image reads up to three more, at container start, not the backend: `NAICS_API_UPSTREAM` and
@@ -129,7 +130,8 @@ only when it is 1-64 characters of `A-Z a-z 0-9 _ -`.
 ## The images
 
 The API image runs as an unprivileged user (uid 10001) and carries no `.env`, no key, and no
-Census spreadsheets (`.dockerignore`). The release workflow (`.github/workflows/release.yml`)
+Census spreadsheets (`.dockerignore`). It does carry Jev off's static embeddings (Model2Vec, MIT), fetched from
+Hugging Face at build time at a pinned revision (`jev_naics/vectors.py`); the running API makes no download. The release workflow (`.github/workflows/release.yml`)
 pushes the api and web images to GHCR with the workflow's own `GITHUB_TOKEN`; no other secret is
 stored in GitHub.
 

@@ -613,7 +613,7 @@ FLOW_SHOWN = 10  # how many ranked candidates the response lists (display only; 
 
 def classify_flow(description: str, *, searcher: Searcher, data: SearchData | None = None,
                   tree: NaicsTree | None = None, k: int = SEARCH_K) -> FullResult:
-    """Jev off, revision 2: the reader, three retrievers in parallel, fusion, the ranker, and the coder, run as nodes by
+    """Jev off, revision 2: the reader, four retrievers in parallel, fusion, the ranker, and the coder, run as nodes by
     the orchestrator (pipeline.yaml). Holds, all code-owned: service_error (search failed, or a node's output failed
     its check), no_match (no retriever found an industry), too_vague (as revision 1), low_probability (the coder's
     P(right) for the best candidate is under its bar; the response names the candidate and a shortlist)."""
@@ -647,7 +647,8 @@ def classify_flow(description: str, *, searcher: Searcher, data: SearchData | No
                                      for n, lst in r.lists.items()},
                       "fused": [c for c, _ in r.fused[:FLOW_SHOWN]], "ranked": []}
     if r.errors:
-        return hold("service_error", f"The search failed: {r.errors.get('search', 'error')}")
+        failed = ", ".join(f"{name} ({kind})" for name, kind in sorted(r.errors.items()))
+        return hold("service_error", f"A retriever could not run: {failed}. Held (fail closed).")
     if not r.fused:
         return hold("no_match", "No NAICS industry's official text matches these words.")
     if len(flow.words) < CLASSICAL_MIN_SPECIFIC_WORDS:

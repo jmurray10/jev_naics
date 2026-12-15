@@ -684,12 +684,12 @@ vote's candidate, or Jev's most probable finalist) was the gold code: the page n
 | Search + Jev pick | on | 32 | 0 | 0 | 0 | 1 | 33 |
 | Tree walk (Jev) | on | 29 | 0 | 1 | 2 | 1 | 175 |
 | Panel (the expert vote) | off | 16 | 0 | 6 | 10 | 1 | 0 |
-| Flow (revision 2, comparison; 2026-12-15) | off | 20 | 1 | 6 | 6 | 0 | 0 |
+| Flow (revision 2, comparison; with the dense retriever, 2026-12-15) | off | 26 | 0 | 3 | 3 | 1 | 0 |
 | Tree-walk agent, alone | off | 0 | 0 | 22 | 10 | 1 | 0 |
 | Search agent, alone | off | 1 | 0 | 20 | 11 | 1 | 0 |
 
-The flow's one wrong code is the set's must-hold case, coded instead of held: the gap CALIBRATION.md "Revision 2,
-phase 3" measures. Search + Jev pick and the search agent alone read the same 10 candidates from the same code; only the decision differs. Search's
+With the dense retriever the flow codes none of the 33 wrong and holds the set's must-hold case; before it, it coded
+that case (20 right, 1 wrong). Search + Jev pick and the search agent alone read the same 10 candidates from the same code; only the decision differs. Search's
 top pick was already right 21 times, but its own confidence (the score margin), like the tree's path probability,
 does not separate right picks from wrong ones, so the only bar that keeps dev clean holds nearly everything. Jev's
 contribution is the calibrated judgment between candidates that are already in the closed list. The classical route
@@ -825,6 +825,32 @@ logistic regression trained on the dev sets and refine_shortmodern, must-hold as
 Only 11 must-hold cases pass the vagueness gate (all 12 of refine_shortmodern's are stopped by it), too few to learn
 from: no bar kept the gold sets clean (at 0.5 it holds one of the two dev cases and lets the other through), and on
 validation it held 9 of 4,998. Not added to the flow; refine_v2, its planned blind check, was not read.
+
+### Revision 2, the dense retriever (2026-12-15): meaning, from local static embeddings
+
+The spike (docs/CLASSICAL_AGENTS_PEAS.md, "Spike: local dense vectors") chose Model2Vec potion-retrieval-32M (pinned
+in `jev_naics/vectors.py`; DATA.md). Built as the fourth retriever in the flow's parallel stage (`dense_retriever`),
+with two ranker features (`rr_dense`, `rel_dense`); the ranker and the coder refitted, every number re-measured. Tune
+to choose, validation reported, dev reported; sealed not read.
+
+| | Before (three lexical retrievers) | With the dense retriever |
+|---|---|---|
+| the dense retriever alone, recall@50 (validation) | – | 0.806 |
+| the closed list, recall@50 (validation) | 0.756 | **0.807** |
+| the closed list's own order, gold first (validation) | 0.240 | 0.271 |
+| the ranker, gold first: CV on tune | 0.229 | 0.257 |
+| the ranker, gold first: validation | 0.253 | **0.284** (panel 0.220; +0.054 to +0.075 over it) |
+| the ranker, gold first: dev (50) | 0.74 | **0.88** |
+| the coder at 0.5, dev sets (cross-fitted): right, wrong, must-hold coded | 35, 0, 2 | **45, 0, 5** |
+| the coder at 0.5, validation: coded, label matches | 566, 311 (55%) | **765, 425 (56%)** (panel: 438, 212) |
+| the 33 examples: right, wrong, held with the right pick | 20, 1, 6 | **26, 0, 3** (panel: 16, 0, 6) |
+
+The dense retriever reads what the lexical ones cannot (company wording against Census wording), and the gain shows
+at every stage. It also makes the ranker more confident on vague text: the coder now codes 5 of dev's must-hold cases
+at its bar (nothing on dev is coded wrong from 0.85, where it codes 13), so the panel stays Jev off's decider until
+the labelling loop teaches the coder when text cannot support a code. Speed: about 25 ms per description on a CPU
+(the industry matrix is built once per process). The constants `RETRIEVAL_RRF_C` and `RETRIEVAL_FUSED_K` were kept:
+their recall curves were flat (phase 1), and the closed list's recall at 50 with four retrievers is 0.807.
 
 ## The eval sets these thresholds are checked against
 

@@ -137,13 +137,25 @@ export const FLOW_NOTE = {
   flow: "No model ran. The same agent, with its one swappable slot filled by a flow of classical agents.",
 };
 
+// Explain (phase L1): the strip says what each part is and why it is code or the swappable slot.
+let explaining = false;
+let lastAgent = null;
+
 function renderAgent(r, description) {
+  lastAgent = [r, description];
   const f = agentFlow(r, { surface: "classify", words: description.split(/\s+/).filter(Boolean).length });
   $("flow-card").hidden = !f;
   $("flow-note").textContent = f ? (f.jev ? FLOW_NOTE.jev : r.classical && r.classical.flow ? FLOW_NOTE.flow
     : FLOW_NOTE.off) : "";
-  renderFlow($("flow"), f);
+  renderFlow($("flow"), f, explaining);
 }
+
+$("explain").addEventListener("click", () => {
+  explaining = !explaining;
+  $("explain").setAttribute("aria-pressed", String(explaining));
+  $("explain").textContent = explaining ? "Hide explanations" : "Explain";
+  if (lastAgent) renderAgent(...lastAgent);
+});
 
 function renderWalk(r) {
   const ranking = flowRanking(r.classical);
@@ -151,7 +163,7 @@ function renderWalk(r) {
     // Jev off's flow: the nodes as they ran, then the ranker's order, with what moved each candidate.
     $("walk-card").hidden = false;
     $("walk-title").textContent = "How the flow ranked the candidates (no model)";
-    $("walk-note").textContent = "Three retrievers proposed candidates in parallel; fusion made one closed list; the " +
+    $("walk-note").textContent = "Four retrievers proposed candidates in parallel; fusion made one closed list; the " +
       "ranker gave each a P(right) from code-computed features (the largest are listed under each); the coder then " +
       "acted on the highlighted one or held. Bars are the ranker's own numbers, not a model's.";
     return renderFlowRanking($("walk"), ranking);

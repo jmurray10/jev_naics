@@ -117,3 +117,22 @@ def test_the_problem_generator_picks_the_cases_nearest_the_bar_across_sectors() 
     assert [c["id"] for c in batch] == ["a", "c", "b"]  # nearest first, then round robin over sectors 48 and 54
     assert cases_to_label(cases, bar=0.5, n=3) == batch  # deterministic
     assert {c["id"] for c in cases_to_label(cases, bar=0.5, n=10)} == {"a", "b", "c", "d"}  # no NaN, no pick: skipped
+
+
+def test_without_the_vectors_the_flow_holds_closed(monkeypatch) -> None:
+    from jev_naics import vectors
+
+    def missing():
+        raise vectors.VectorsUnavailable("no vectors")
+
+    monkeypatch.setattr(vectors, "load_embedder", missing)
+    vectors.industry_matrix.cache_clear()
+    r = classify_classical(VET, searcher=vet_search, expert="flow")
+    assert r.gate == "hold" and r.hold_reason == "service_error" and "dense" in r.reason
+
+
+def test_the_dense_retriever_ranks_every_industry_by_cosine() -> None:
+    ranked = R.dense_retriever(VET, depth=1012)
+    assert len(ranked) > 10 and all(0 < s <= 1 + 1e-6 for _, s in ranked)
+    assert [s for _, s in ranked] == sorted((s for _, s in ranked), reverse=True)
+    assert set(c for c, _ in ranked) <= set(load_search_data().industries)

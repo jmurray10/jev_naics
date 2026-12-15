@@ -74,6 +74,9 @@ def collect(cases, searcher, alphas=(R.RETRIEVAL_NB_ALPHA,), widths=(R.RETRIEVAL
         t = time.perf_counter()
         row["vector"] = R.vector_retriever(view)
         clock["vector"] += time.perf_counter() - t
+        t = time.perf_counter()
+        row["dense"] = R.dense_retriever(text)
+        clock["dense"] += time.perf_counter() - t
         out.append(row)
     print("  ms per case:", {k: round(1000 * v / len(cases), 1) for k, v in clock.items()})
     return out

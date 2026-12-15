@@ -65,6 +65,23 @@ A hold explains itself: the ✗ marks the exact check that stopped it, and the c
 reached. With Jev on, the API does not report the order Jev's gates ran in, so a hold there marks only the gate
 that fired and claims nothing about the others.
 
+**Explain.** The strip's **Explain** button adds, to each box, what that part of a PEAS agent is and why it is code
+or the one swappable slot, and to each gate the failure it prevents ("a service error becomes a hold, not a
+guess"). The agents panel gives each agent's AIMA architecture in a sentence. The words are fixed copy
+(`frontend/js/glossary.js`); the numbers on the strip are still only the response's own.
+
+## The flow (Jev off, revision 2): agents as nodes
+
+**Flow · retrieve, rank, code** (`mode: "classical_flow"`) runs Jev off as a cooperative pipeline of agents, each
+its own PEAS spec, wired by `backend/agents/classical/pipeline.yaml`: the reader; four retrievers in parallel
+(search, the Census index, every industry's text by TF-IDF cosine, and its meaning by local static embeddings);
+fusion into one closed list; a learned ranker; and a coder that acts on its own learned confidence or holds with the
+ranker's shortlist. Its Decide box shows the ranker's top three and the coder's P(right) and expected utilities; a
+second view, **How the flow ranked the candidates**, lists each node with its time and the ranked candidates with
+the features that moved each. On the 33 examples it codes 26 right and none wrong (the panel 16, Jev 32). It is a
+comparison run: it still codes some descriptions that should be held, so the panel decides Jev off
+(docs/CLASSICAL_AGENTS_PEAS.md; CALIBRATION.md, "Revision 2, the dense retriever").
+
 ## Visual 2: how the tree search navigated (Jev off)
 
 ![How the tree search navigated: level by level from the 20 sectors to 541940 Veterinary Services, expanding 5 of 2,126 nodes](media/jev-off-tree-search.png)
@@ -125,7 +142,8 @@ Every piece is a textbook algorithm from the course notes this project drew on (
 
 ## What it can and cannot do (measured)
 
-Measured on the dev sets the rules were set on (CALIBRATION.md, "Jev off" and "Jev off refinements"):
+This table is the panel, Jev off's decider; the flow's numbers are in the section above and in CALIBRATION.md,
+"Revision 2". Measured on the dev sets the rules were set on (CALIBRATION.md, "Jev off" and "Jev off refinements"):
 
 | | Jev off now | Jev off at first | With Jev (replayed) |
 |---|---|---|---|

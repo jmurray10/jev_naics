@@ -10,6 +10,9 @@ COPY backend/transcripts ./transcripts
 # The classical agents' PEAS specs (GET /v1/agents); specs only, no data.
 COPY backend/agents ./agents
 RUN pip install --no-cache-dir -e ".[api]"
+# Jev off's dense retriever: the pinned Model2Vec vectors (MIT, about 130 MB; jev_naics.vectors pins the revision),
+# fetched at build so nothing is downloaded at run time.
+RUN python -m jev_naics.vectors
 # Run unprivileged (JEV-56). The code stays root-owned and read-only to this user; nothing is
 # written at run time (JEV_DECIDER=record is a developer step, never run in the image).
 RUN groupadd --system --gid 10001 jev && useradd --system --uid 10001 --gid jev --no-create-home \

@@ -1,7 +1,7 @@
 # Agent notes: backend
 
 The rules for this whole repo, including this package, are in the repo-root
-[`AGENTS.md`](../AGENTS.md) (and [`CLAUDE.md`](../CLAUDE.md) for Claude Code specifics). Read
+[`AGENTS.md`](../AGENTS.md) (and [`CLAUDE.md`](../CLAUDE.md), which imports it and adds the commands). Read
 those first.
 
 Package-specific reminders:

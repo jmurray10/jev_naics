@@ -1,6 +1,8 @@
 # The page as a teaching tool: PEAS, AI agents, and where a model belongs (design for review)
 
-**Status: design for review (2026-12-15). Nothing here is built.**
+**Status: approved 2026-12-15 with the recommendations (a third tab; the panel by default in the side-by-side view,
+with a switch to the flow; typed text shows the Jev side as needing a key). Phase L1 (the glossary and Explain on
+the strip and the agent cards) is built; L2 to L4 are next.**
 
 ## Goal
 

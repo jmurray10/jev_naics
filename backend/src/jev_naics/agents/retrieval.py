@@ -10,6 +10,8 @@ Five are built and measured; three are fused (FUSED, chosen on ExioNAICS tune):
               examples, and index entries), uniform prior; every industry is scored, so it can propose one search
               never matched (not fused: a ranker feature in phase 2)
 - vector      TF-IDF cosine against every industry's Census text (Rocchio), exhaustive, no tree
+- dense       cosine against every industry with static embeddings (Model2Vec, jev_naics.vectors): reads meaning
+              the lexical retrievers miss (company wording against Census wording); no model call
 - hierarchy   local beam search (AIMA 4.1.3) down the NAICS tree on the tree-walk agent's edge probabilities,
               keeping the best `width` nodes per level; returns every industry reached, by path probability
               (not fused: measured weaker than the vector retriever, and it lowered fused recall)
@@ -43,10 +45,11 @@ from jev_naics.search_pick import Searcher
 from jev_naics.tree import ROOT, load_tree
 from psycopg import Error as DatabaseError
 
-RETRIEVERS = ("search", "index", "classifier", "vector", "hierarchy")
-# The fused list (measured on ExioNAICS tune, questions.py): search + index + vector. The classifier added about a
-# point (within noise) and becomes a ranker feature; the hierarchy's beam lowered fused recall.
-FUSED = ("search", "index", "vector")
+RETRIEVERS = ("search", "index", "classifier", "vector", "dense", "hierarchy")
+# The fused list (measured on ExioNAICS tune, questions.py): search + index + vector, and since the vectors spike the
+# dense retriever (validation recall@50 0.756 -> 0.807). The classifier added about a point (within noise) and is a
+# ranker feature; the hierarchy's beam lowered fused recall.
+FUSED = ("search", "index", "vector", "dense")
 
 Ranked = list[tuple[str, float]]  # (industry, the retriever's own score), best first
 
@@ -168,6 +171,20 @@ def _leaves() -> tuple[str, ...]:
     return tuple(load_tree().leaves())
 
 
+# ---- dense retriever: static embeddings, every industry -----------------------------------------------------------
+
+def dense_retriever(description: str, depth: int = RETRIEVAL_DEPTH) -> Ranked:
+    """Every industry by cosine between the description's static embedding and its Census text's (jev_naics.vectors).
+    Raises VectorsUnavailable when the pinned vectors are not installed."""
+    import numpy as np
+    from jev_naics import vectors
+
+    codes, matrix = vectors.industry_matrix()
+    sims = matrix @ vectors.load_embedder()([description])[0]
+    top = np.argsort(-sims, kind="stable")[:depth]
+    return [(codes[i], float(sims[i])) for i in top if sims[i] > 0]
+
+
 # ---- hierarchy retriever: local beam search down the tree ------------------------------------------------------------
 
 def hierarchy_retriever(text: str, width: int = RETRIEVAL_BEAM_WIDTH, depth: int = RETRIEVAL_DEPTH) -> Ranked:
@@ -228,6 +245,13 @@ def retrieve(description: str, *, searcher: Searcher, search_k: int, use: tuple[
         lists["classifier"] = classifier_retriever(text)
     if "vector" in use:
         lists["vector"] = vector_retriever(text)
+    if "dense" in use:
+        from jev_naics.vectors import VectorsUnavailable
+
+        try:
+            lists["dense"] = dense_retriever(description)
+        except VectorsUnavailable:
+            errors["dense"] = "VectorsUnavailable"
     if "hierarchy" in use:
         lists["hierarchy"] = hierarchy_retriever(text)
     return Retrieval(text=text, read=read, lists=lists, fused=reciprocal_rank_fusion(lists, c, k), errors=errors)

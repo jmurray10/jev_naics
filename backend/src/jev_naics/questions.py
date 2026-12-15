@@ -205,29 +205,31 @@ RETRIEVAL_RRF_C = 10
 # 2 (the ranker) re-measures whether a shorter list ranks better.
 RETRIEVAL_FUSED_K = 50
 # RANKER_WEIGHTS (agents/ranker.py): the ranker's logistic-regression weights, one per ranker.FEATURES entry (L2 on
-# all but the bias). Fitted 2026-12-15 on ExioNAICS tune (1,000 cases, 50,000 candidate rows; label: the candidate
-# matches one of the row's labels) by experiments/classical/ranker.py; L2 1.0 has the lowest 5-fold CV log-loss
-# (folds grouped by case; 0.07424 / 0.07423 / 0.0743 / 0.07533 at 0.1 / 1 / 10 / 100). Pick accuracy (the first
-# candidate is right): CV on tune 0.229 against the fused order's 0.219; validation 0.253 against the panel's 0.220
-# and the fused order's 0.240 (CALIBRATION.md, "Revision 2, phase 2").
+# all but the bias). Refitted 2026-12-15 with the dense retriever in the fused list, on ExioNAICS tune (1,000 cases,
+# 50,000 candidate rows; label: the candidate matches one of the row's labels) by experiments/classical/ranker.py; L2
+# 1.0 has the lowest 5-fold CV log-loss (folds grouped by case; 0.07909 / 0.07907 / 0.07917 / 0.08063 at 0.1 / 1 /
+# 10 / 100). Pick accuracy (the first candidate is right), CV on tune 0.257 against the fused order's 0.254; validation
+# and dev: CALIBRATION.md, "Revision 2, the dense retriever".
 RANKER_WEIGHTS: dict[str, float] = {
-    "bias": -6.1858, "rr_fused": -0.3224, "rr_search": 0.7419, "rr_index": 0.1226, "rr_vector": 0.8808,
-    "rel_search": 0.0601, "rel_index": 0.9304, "rel_vector": 0.9906, "retrievers": 1.0678, "classifier": 0.301,
-    "rr_classifier": 0.3657, "sibling_contrast": 0.6934, "group_mass": 1.4228, "sector_mass": 0.9359,
-    "theme_coverage": 0.526, "exclusion": 0.6976,
+    "bias": -6.4417, "rr_fused": 0.1162, "rr_search": 0.5966, "rr_index": -0.2298, "rr_vector": 0.5546,
+    "rr_dense": 0.9097, "rel_search": -0.1078, "rel_index": 0.8401, "rel_vector": -0.0337, "rel_dense": 2.2202,
+    "retrievers": 0.9275, "classifier": 0.0876, "rr_classifier": 0.043, "sibling_contrast": 0.68, "group_mass": 1.3786,
+    "sector_mass": -0.0461, "theme_coverage": 0.4624, "exclusion": 0.2218,
 }
 
 # CODER_WEIGHTS and CODER_ACT_PROBABILITY (agents/coder.py): the coder's confidence model (a logistic regression
-# over agents.coder.CONFIDENCE_FEATURES) and its act bar. Weights fitted 2026-12-15 by experiments/classical/coder.py
-# on ExioNAICS tune (1,000) and the dev sets (72 past the vagueness gate, weighted CLASSICAL_DECISION_GOLD_WEIGHT);
-# L2 1.0 by 5-fold CV log-loss. The bar serves the comparison run (classical_flow), not Jev off's decision: at 0.5
-# the dev sets' cross-fitted outcome is 35 right, 0 wrong codes, 2 must-hold cases coded; validation 566 coded, 311
-# label matches (55%), against the panel's 438 and 212. The bar that holds both must-hold cases, 0.775, leaves 15
-# right on dev (CALIBRATION.md, "Revision 2, phase 3").
+# over agents.coder.CONFIDENCE_FEATURES) and its act bar. Refitted 2026-12-15 with the dense retriever by
+# experiments/classical/coder.py on ExioNAICS tune (1,000) and the dev sets (72 past the vagueness gate, weighted
+# CLASSICAL_DECISION_GOLD_WEIGHT); L2 0.1 by 5-fold CV log-loss (0.5391 / 0.539 / 0.541 / 0.5531 at 0.01 / 0.1 / 1 /
+# 10). The bar serves the comparison run (classical_flow), not Jev off's decision: at 0.5 the dev sets' cross-fitted
+# outcome is 45 right, 0 wrong codes, 5 must-hold cases coded; validation 765 coded, 425 label matches (56%), against
+# the panel's 438 and 212. Nothing is coded on dev only from 0.85 (13 right) (CALIBRATION.md, "Revision 2, the dense
+# retriever").
 CODER_WEIGHTS: dict[str, float] = {
-    "bias": -2.4267, "rank_logit": 0.4621, "margin": 1.8034, "share": 2.5224, "first_in": 0.5831, "retrievers": 0.4411,
-    "theme_coverage": 0.4118, "exclusion": -0.3546, "words": -0.3454, "max_idf": 0.2863, "idf_mass": 0.0571,
-    "coverage": 2.0541, "entropy": -1.4902, "sectors": 0.7517,
+    "bias": -2.2588, "rank_logit": -3.5732, "margin": 0.1538, "share": 6.6049, "first_in": 0.3829,
+    "retrievers": -0.1166,
+    "theme_coverage": 0.5239, "exclusion": -0.2584, "words": -2.4405, "max_idf": -1.1427, "idf_mass": 2.2416,
+    "coverage": 2.4637, "entropy": -1.2625, "sectors": 0.5574,
 }
 CODER_ACT_PROBABILITY = 0.5
 

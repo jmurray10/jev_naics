@@ -18,3 +18,5 @@ test_data/
 
 # Playwright MCP snapshots and screenshots (local verification only)
 .playwright-mcp/
+# Jev off's dense retriever: the pinned vectors (python -m jev_naics.vectors); fetched, never committed
+backend/models/

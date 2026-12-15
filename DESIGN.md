@@ -129,7 +129,10 @@ from `backend/agents/classical/` (the API image copies those files; the loader c
 checkouts only, since the image does not ship the experiments). The page labels each Jev-off run as its agent and
 shows the specs in a panel, in two groups: revision 1 (the panel, Jev off's decider) and revision 2's flow
 (`group: flow`, the nodes of `backend/agents/classical/pipeline.yaml`, run by `mode: "classical_flow"`, whose
-response's `classical.flow` carries each node's trace and the ranked candidates). Design:
+response's `classical.flow` carries each node's trace and the ranked candidates). The flow's fourth retriever reads
+meaning with local static embeddings (Model2Vec, pinned in `jev_naics/vectors.py`, fetched into the image at build):
+a lookup table and an average, no model call; missing vectors make the flow hold, never skip the retriever. The
+strip's **Explain** toggle says what each part of the agent is (`frontend/js/glossary.js`). Design:
 docs/CLASSICAL_AGENTS_PEAS.md.
 
 **Single-expert runs and Run all.** `classical_tree` and `classical_search` run one classical expert alone, each

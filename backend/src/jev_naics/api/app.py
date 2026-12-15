@@ -462,7 +462,7 @@ class FlowRankedOut(BaseModel):
 
 
 class FlowOut(BaseModel):
-    """Jev off's flow, revision 2: three retrievers in parallel, fusion, the ranker, the coder. No model ran."""
+    """Jev off's flow, revision 2: four retrievers in parallel, fusion, the ranker, the coder. No model ran."""
 
     trace: list[FlowStepOut] = Field(description="Each node in order, with the agents it ran and its time.")
     retrievers: dict[str, list[FlowCandidateOut]] = Field(description="Each retriever's top five.")
@@ -1271,7 +1271,7 @@ CODE = PathParam(description="A NAICS 2022 code (2 to 6 digits, or a range secto
         "(utility-based coordinator), the search agent (simple reflex), the index agent (model-based reflex), the "
         "tree-walk agent (goal-based: uniform-cost search), the assist agent, and the offline learning agent. "
         "Revision 2 (`group: flow`, the classical_flow comparison run): the nodes of "
-        "`backend/agents/classical/pipeline.yaml`, three retrievers, the ranker, and the coder. Each is declared by a "
+        "`backend/agents/classical/pipeline.yaml`, four retrievers, the ranker, and the coder. Each is declared by a "
         "PEAS config, "
         "`backend/agents/classical/<name>/agent.yaml`; design and justification: docs/CLASSICAL_AGENTS_PEAS.md. "
         "**No model call, no cost.**"

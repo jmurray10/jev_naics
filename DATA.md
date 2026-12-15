@@ -42,6 +42,16 @@ Webster's Second International (1934), the BSD `/usr/share/dict/web2` file, publ
 reading uses it so that a real English word the Census text lacks ("since", "three") is never "corrected"; rebuild
 it from any `web2` copy with the one-liner in CALIBRATION.md, "Round 3".
 
+## Static embeddings (Jev off's dense retriever; fetched, not in the repo)
+
+Model2Vec `minishlab/potion-retrieval-32M` (MIT; NOTICE), pinned to revision
+`6fc8051fab2a1e0ee76689cf08c853792ac285e7` in `jev_naics/vectors.py`: a static token-embedding table (about 130 MB,
+`model.safetensors` sha256 `07609e5bd33aad37900b3fd62f4ec96f6daec88ca4d46b9d8b928bfababf6ea0`) and its tokenizer. A description's vector is a lookup and an average: no model
+call, CPU only, deterministic. `python -m jev_naics.vectors` fetches those files into `backend/models/` (git-ignored),
+or `NAICS_VECTORS_DIR`; the API image fetches them at build, so nothing downloads at run time. Each industry is
+embedded from its Census title (twice), description, and index entries. Changing the revision means re-measuring
+(CALIBRATION.md, "Revision 2, the dense retriever").
+
 ## Benchmark data (not in the repo)
 
 The external check in the README (JEV-57) uses the public

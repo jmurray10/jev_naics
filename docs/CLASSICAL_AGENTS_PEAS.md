@@ -6,7 +6,8 @@ still deciding, because the coder codes 2 of dev's must-hold cases (section 8, "
 the page; the labelling loop is the next step (section 8, "The labelling loop"); and the design amended by them (section 8, "Phase 1 result", "Phase 2
 result"): the flat vector retriever replaces the tree's beam, the classifier moves from retrieval to the ranker, and
 two ranker features (coverage, activity fit) were measured and dropped.** Revision 1 (the three experts and a voting
-panel) is built, measured, and still what `mode="classical"` runs; section 2 shows, stage by stage on every labelled case, why it falls short of the
+panel) is built, measured, and still what `mode="classical"` runs; the flow gained a fourth, dense retriever after a
+spike ("Spike: local dense vectors"); section 2 shows, stage by stage on every labelled case, why it falls short of the
 goal, and the rest of this document redesigns the agents around that evidence. Revision 1's spec, its phase 1 and
 phase 4 results, stay at the end (section 11) as history.
 
@@ -341,9 +342,12 @@ transformer encoders built on LLMs: a neural model at inference, out of place in
 comparison it exists for) and large for this image; NVIDIA's vector-search library itself (cuVS) is a GPU library, not
 on the Hub.
 
-Not built: adding a dense retriever node (`dense_retriever`, its PEAS config, a line in `pipeline.yaml`), the two
-ranker features, the 129 MB model and two dependencies (numpy, model2vec) in the image, then refitting the ranker and
-the coder and re-measuring the must-hold cases, waits for review.
+**Built (2026-12-15, after review):** `dense_retriever` is the flow's fourth retriever (its PEAS config, a line in
+`pipeline.yaml`, `jev_naics/vectors.py` for the pinned vectors, `model2vec` as a dependency, the vectors fetched into
+the API image at build), with the two ranker features; the ranker and the coder were refitted. Results with every
+stage re-measured: CALIBRATION.md, "Revision 2, the dense retriever". In short: recall@50 0.756 to 0.807, the ranker's
+pick 0.253 to 0.284 on validation and 0.74 to 0.88 on dev, the flow 26 of the 33 examples right with none wrong; the
+coder now codes 5 of dev's must-hold cases at its bar, so the panel still decides.
 
 ## 9. What changes for the user of the page
 

@@ -2296,7 +2296,7 @@
     "type": "object"
    },
    "FlowOut": {
-    "description": "Jev off's flow, revision 2: three retrievers in parallel, fusion, the ranker, the coder. No model ran.",
+    "description": "Jev off's flow, revision 2: four retrievers in parallel, fusion, the ranker, the coder. No model ran.",
     "properties": {
      "fused": {
       "description": "The closed candidate list's first ten, in fusion order.",
@@ -3691,7 +3691,7 @@
   "/agents": {
    "get": {
     "deprecated": true,
-    "description": "Jev off is a set of classical agents (no model). Revision 1 (`group: panel`, Jev off's decider): the panel (utility-based coordinator), the search agent (simple reflex), the index agent (model-based reflex), the tree-walk agent (goal-based: uniform-cost search), the assist agent, and the offline learning agent. Revision 2 (`group: flow`, the classical_flow comparison run): the nodes of `backend/agents/classical/pipeline.yaml`, three retrievers, the ranker, and the coder. Each is declared by a PEAS config, `backend/agents/classical/<name>/agent.yaml`; design and justification: docs/CLASSICAL_AGENTS_PEAS.md. **No model call, no cost.**",
+    "description": "Jev off is a set of classical agents (no model). Revision 1 (`group: panel`, Jev off's decider): the panel (utility-based coordinator), the search agent (simple reflex), the index agent (model-based reflex), the tree-walk agent (goal-based: uniform-cost search), the assist agent, and the offline learning agent. Revision 2 (`group: flow`, the classical_flow comparison run): the nodes of `backend/agents/classical/pipeline.yaml`, four retrievers, the ranker, and the coder. Each is declared by a PEAS config, `backend/agents/classical/<name>/agent.yaml`; design and justification: docs/CLASSICAL_AGENTS_PEAS.md. **No model call, no cost.**",
     "operationId": "legacy_listAgents",
     "responses": {
      "200": {
@@ -4182,7 +4182,7 @@
   },
   "/v1/agents": {
    "get": {
-    "description": "Jev off is a set of classical agents (no model). Revision 1 (`group: panel`, Jev off's decider): the panel (utility-based coordinator), the search agent (simple reflex), the index agent (model-based reflex), the tree-walk agent (goal-based: uniform-cost search), the assist agent, and the offline learning agent. Revision 2 (`group: flow`, the classical_flow comparison run): the nodes of `backend/agents/classical/pipeline.yaml`, three retrievers, the ranker, and the coder. Each is declared by a PEAS config, `backend/agents/classical/<name>/agent.yaml`; design and justification: docs/CLASSICAL_AGENTS_PEAS.md. **No model call, no cost.**",
+    "description": "Jev off is a set of classical agents (no model). Revision 1 (`group: panel`, Jev off's decider): the panel (utility-based coordinator), the search agent (simple reflex), the index agent (model-based reflex), the tree-walk agent (goal-based: uniform-cost search), the assist agent, and the offline learning agent. Revision 2 (`group: flow`, the classical_flow comparison run): the nodes of `backend/agents/classical/pipeline.yaml`, four retrievers, the ranker, and the coder. Each is declared by a PEAS config, `backend/agents/classical/<name>/agent.yaml`; design and justification: docs/CLASSICAL_AGENTS_PEAS.md. **No model call, no cost.**",
     "operationId": "listAgents",
     "responses": {
      "200": {

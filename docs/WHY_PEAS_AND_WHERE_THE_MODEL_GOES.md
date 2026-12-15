@@ -21,7 +21,7 @@ same code; only the decision differs.
 | Search + Jev pick (Jev decides) | 32 | 0 | 0 |
 | Search agent alone (code decides) | 1 | 0 | 20 |
 | Panel: three classical agents vote | 16 | 0 | 6 |
-| Flow: retrieve, rank, code (classical, revision 2) | 20 | 1 | 6 |
+| Flow: retrieve, rank, code (classical, revision 2) | 26 | 0 | 3 |
 
 The classical runs usually *found* the right code: they held it, because their confidence could not be trusted. Jev's
 judgment, between candidates code had already found, turns those holds into codes.
@@ -33,7 +33,7 @@ Every classical run picked the right industry, 484121 (long-distance truckload),
   trucking (that is 484122), and a word-overlap check matches that phrase (score 10.5 against a veto of 8.0), because
   counting words cannot see "less than" or tell it from "full truckloads";
 - the search agent held it: 484121 and 484122 share almost every word, so their scores differ by 0.02, under its bar;
-- the classical flow coded it (the exclusion is one weighted feature there, not a veto), at P 0.62;
+- the classical flow coded it (the exclusion is one weighted feature there, not a veto);
 - Jev coded it with one call: P 1.00 for the pick, 0.98 that it fits.
 
 **4. At scale, the same pattern.** On real company profiles (ExioNAICS, labels noisy; comparable splits, so the
@@ -42,8 +42,9 @@ about half matching a label; the best no-model design, the flow, codes 11% at 55
 classical designs are safe because they hold; the model makes it safe to act.
 
 **5. The classical ceiling is about meaning and labels, not algorithms.** Revision 2 rebuilt Jev off around the
-evidence (docs/CLASSICAL_AGENTS_PEAS.md): retrieval recall rose from 55% to 76%, the right code came first more
-often, and the coder beat the panel. What it could not do: read paraphrase and negation; give a probability that says
+evidence (docs/CLASSICAL_AGENTS_PEAS.md): retrieval recall rose from 55% to 81% (the last step from local static
+embeddings, which read meaning the lexical retrievers miss, with no model call), the right code came first more
+often, and the coder beat the panel. What it could not do: read negation; give a probability that says
 when a pick is *correct* (its probabilities were calibrated to noisy labels, and on clean text they understate); or
 learn when text cannot support a code at all, from the 11 examples available. Those are exactly what the model
 supplies in the one slot.

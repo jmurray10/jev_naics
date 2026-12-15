@@ -253,3 +253,9 @@ table.runs td.vs.held-pick-wrong, table.runs td.vs.held { color: var(--muted); }
 .agent dl { display: grid; grid-template-columns: 92px 1fr; gap: 3px 8px; margin: 0; }
 .agent dt { color: var(--muted); }
 .agent dd { margin: 0; overflow-wrap: anywhere; }
+
+/* Explain (phase L1): definitions on the strip */
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.flow-explain { font-size: 11.5px; color: var(--ink, inherit); margin: 6px 0 0; line-height: 1.35; }
+.flow-explain.why { color: var(--muted); font-style: italic; margin-top: 2px; }
+.gate-why { color: var(--muted); font-size: 11px; }

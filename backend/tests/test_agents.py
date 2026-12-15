@@ -125,7 +125,7 @@ def test_a_served_image_loads_the_specs_without_the_experiments_they_name(tmp_pa
     shutil.copytree(ROOT, tmp_path / "classical")  # the specs alone, as the image ships them
     names = [s.name for s in list_classical_agents(tmp_path / "classical")]
     assert names == ["panel", "search", "index", "tree_walk", "assist", "learning",
-                     "search_retriever", "index_retriever", "vector_retriever", "ranker", "coder"]
+                     "search_retriever", "index_retriever", "vector_retriever", "dense_retriever", "ranker", "coder"]
 
 
 # ---- the NAICS agents: each matches its PEAS config; the panel decides as before ---------------------------------
@@ -230,7 +230,7 @@ def test_the_agents_endpoint_serves_every_agents_peas_spec(api) -> None:
 def test_each_agent_is_in_the_panel_or_the_flow(api) -> None:
     body = {a["name"]: a["group"] for a in api.get("/v1/agents").json()}
     assert {n for n, g in body.items() if g == "flow"} == {"search_retriever", "index_retriever", "vector_retriever",
-                                                          "ranker", "coder"}
+                                                          "dense_retriever", "ranker", "coder"}
     assert body["panel"] == "panel" and body["tree_walk"] == "panel"
 
 
@@ -245,4 +245,4 @@ def test_the_flow_runs_through_the_api_as_classical_flow(api) -> None:
     assert c["agent"] == {"name": "coder", "architecture": "utility"}
     assert [s["node"] for s in c["flow"]["trace"]] == ["reader", "retrieve", "fusion", "ranker", "coder"]
     assert c["flow"]["ranked"] and c["flow"]["ranked"][0]["code"] == c["decision"]["candidate"]
-    assert set(c["flow"]["retrievers"]) == {"search", "index", "vector"}
+    assert set(c["flow"]["retrievers"]) == {"search", "index", "vector", "dense"}

@@ -1,4 +1,5 @@
 import { agentTitle } from "./agents.js";
+import { explainBox, gatePrevents } from "./glossary.js";
 
 // "How the agent decided": the PEAS loop as five boxes, filled only from the API's response (nothing is
 // invented). Environment -> Sensors -> Decide -> Gates -> Actuator. Decide is the one slot that changes between
@@ -46,8 +47,9 @@ function flowGates(c) {
 // Gates whose order is known: before the one that fired passed, after it were not reached.
 function ordered(specs, fired) {
   const at = fired ? specs.findIndex(([, reasons]) => reasons.includes(fired)) : -1;
-  if (fired && at < 0) return specs.map(([label]) => ({ label, state: "unknown" }));
-  return specs.map(([label], i) => ({ label, state: !fired || i < at ? "pass" : i === at ? "fail" : "skip" }));
+  if (fired && at < 0) return specs.map(([label, reasons]) => ({ label, reason: reasons[0], state: "unknown" }));
+  return specs.map(([label, reasons], i) => ({ label, reason: reasons[0],
+    state: !fired || i < at ? "pass" : i === at ? "fail" : "skip" }));
 }
 
 // With Jev on Classify, the response names the gate that fired but not the order the others ran in, so a hold
@@ -60,8 +62,9 @@ function jevClassifyGates(r) {
     ["The pick's probability clears its bar", ["low_probability"]],
     ["The pick fits the business (Jev's check, code's bar)", ["misfit"]],
   ];
-  if (r.gate === "auto_act") return specs.map(([label]) => ({ label, state: "pass" }));
-  return specs.map(([label, reasons]) => ({ label, state: reasons.includes(r.hold_reason) ? "fail" : "unknown" }));
+  if (r.gate === "auto_act") return specs.map(([label, reasons]) => ({ label, reason: reasons[0], state: "pass" }));
+  return specs.map(([label, reasons]) => ({ label, reason: reasons[0],
+    state: reasons.includes(r.hold_reason) ? "fail" : "unknown" }));
 }
 
 // The assist runs its checks, then the walk (assist.py), so the order is known.
@@ -172,12 +175,20 @@ function el(tag, cls, text) {
 const MARK = { pass: "✓", fail: "✗", skip: "–", unknown: "·" };
 const STATE_TEXT = { pass: "passed", fail: "held here", skip: "not reached", unknown: "not reported" };
 
-export function renderFlow(container, f) {
+// Explain (phase L1): per box, what it is and why it is code or the slot; per gate, the failure it prevents.
+export function explainFlow(f) {
+  if (!f) return null;
+  return f.boxes.map((b) => ({ key: b.key, ...explainBox(b.key, f.jev),
+    gates: (b.gates || []).map((g) => gatePrevents(g.reason)) }));
+}
+
+export function renderFlow(container, f, explain = false) {
   if (!f) {
     container.replaceChildren();
     return;
   }
-  container.replaceChildren(...f.boxes.map((b) => {
+  const notes = explain ? explainFlow(f) : null;
+  container.replaceChildren(...f.boxes.map((b, at) => {
     const box = el("li", "flow-box" + (b.swappable ? " swap" + (f.jev ? " jev" : " off") : "") + (b.tone ? " " + b.tone : ""));
     box.dataset.key = b.key;
     if (b.swappable) box.append(el("p", "flow-slot", f.jev ? "the one slot Jev fills" : "same slot, no model"));
@@ -185,13 +196,17 @@ export function renderFlow(container, f) {
     for (const line of b.lines) box.append(el("p", "flow-line", line));
     if (b.gates) {
       const list = el("ul", "flow-gates");
-      for (const g of b.gates) {
+      b.gates.forEach((g, i) => {
         const item = el("li", "gate " + g.state);
         item.title = STATE_TEXT[g.state];
         item.append(el("span", "gate-mark", MARK[g.state]), el("span", "", g.label));
+        if (notes && notes[at].gates[i]) item.append(el("span", "gate-why", " · " + notes[at].gates[i]));
         list.append(item);
-      }
+      });
       box.append(list);
+    }
+    if (notes && notes[at].what) {
+      box.append(el("p", "flow-explain", notes[at].what), el("p", "flow-explain why", notes[at].why));
     }
     if (b.badge) box.append(el("p", "flow-badge", b.badge));
     return box;

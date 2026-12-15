@@ -27,7 +27,7 @@ code owns.
 **What Jev on and Jev off show.** The same agent runs with Jev filling its judgment slot, or with classical agents
 and no model at all, so the difference is what the model adds, measured. Code finds the right answer: it is among
 search's candidates for every dev case with a code. With the same ten candidates, Jev codes 32 of the 33 page
-examples and the classical search agent codes 1, holding 20 whose pick was right; the best classical design codes 20.
+examples and the classical search agent codes 1, holding 20 whose pick was right; the best classical design codes 26.
 The design gives the safety (a closed list, gates that fail closed, measured bars, code-owned holds); the model gives
 the judgment that makes acting safe. A model makes an agent far more capable inside a slot of a PEAS design; a
 one-shot prompt that replaces the design gives all of that up. The argument and every number:
@@ -61,7 +61,7 @@ Three methods, one set of gates (see [DESIGN.md](DESIGN.md)):
 | search | Postgres full-text search of the official Census text, then Jev picks among the top 10 | 1 |
 | tree | Jev walks the NAICS tree from the 20 sectors down, keeping the 3 best paths, then picks among the finalists | about 5 |
 | classical (**Jev off**: the panel) | No model: search, the Census index, and a best-first tree search each name an industry; code acts when all three agree, or two agree and a learned check (logistic regression over code-computed features) clears its bar. A baseline that shows what Jev adds | 0 |
-| classical_flow (**Jev off**, revision 2) | No model: three retrievers (search, the Census index, a TF-IDF vector over every industry), fused, ranked by a learned ranker, and a coder that acts on a learned confidence; a comparison run while the panel decides (docs/CLASSICAL_AGENTS_PEAS.md) | 0 |
+| classical_flow (**Jev off**, revision 2) | No model: four retrievers (search, the Census index, a TF-IDF vector over every industry, and local static embeddings for meaning), fused, ranked by a learned ranker, and a coder that acts on a learned confidence; a comparison run while the panel decides (docs/CLASSICAL_AGENTS_PEAS.md) | 0 |
 | classical_tree, classical_search (**Jev off**) | No model: one classical expert alone, the tree search or search, acting only when its own confidence clears a measured bar; it holds nearly everything, which shows why the vote and Jev matter | 0 |
 
 The API and the page call the tree walk `full` (`mode: "full"`); the library and this README call
@@ -103,14 +103,16 @@ Jev's tree walk, so the two can be compared, and it shows where classical search
 cabinet shop it scores Retail above Manufacturing at the first level.
 
 **The flow (Jev off, revision 2), a comparison run.** **Flow · retrieve, rank, code** runs Jev off as
-agents in nodes (`backend/agents/classical/pipeline.yaml`): three retrievers in parallel (search, the
-Census index, every industry's text by TF-IDF cosine), fused into one closed list, a learned ranker that
-gives each candidate a P(right), and a coder that acts on its own learned confidence or holds with the
-ranker's shortlist. Its view shows each node as it ran and the ranked candidates with the features that
-moved them. It codes more right answers than the panel (20 against 16 on the 33 examples; 311 against
+agents in nodes (`backend/agents/classical/pipeline.yaml`): four retrievers in parallel (search, the
+Census index, every industry's text by TF-IDF cosine, and its meaning by local static embeddings,
+Model2Vec, no model call), fused into one closed list, a learned ranker that gives each candidate a
+P(right), and a coder that acts on its own learned confidence or holds with the ranker's shortlist. Its
+view shows each node as it ran and the ranked candidates with the features that moved them. It codes
+more right answers than the panel (26 against 16 on the 33 examples, with no wrong code; 425 against
 212 label matches on 5,000 company profiles) but codes some descriptions that should be held, so the
-panel still decides Jev off. The agents panel groups the two sets of agents. Design and every number:
-docs/CLASSICAL_AGENTS_PEAS.md, CALIBRATION.md "Revision 2".
+panel still decides Jev off. The agents panel groups the two sets of agents, and **Explain** on the
+strip says what each part of the agent is and why it is code or the swappable slot. Design and every
+number: docs/CLASSICAL_AGENTS_PEAS.md, CALIBRATION.md "Revision 2".
 
 **Classical algorithms doing a model's job.** Jev knows "vet" means veterinary. Jev off learns it
 from the Census text alone: binary search finds the Census words "vet" begins, and the Lesk algorithm
@@ -280,6 +282,7 @@ Outside Docker, build the search database yourself once `NAICS_DATABASE_URL` is 
 ```
 python -m jev_naics.db_cli build     # migrate, then load
 python -m jev_naics.db_cli verify    # counts, data version, a known query; exit 1 on a problem
+python -m jev_naics.vectors          # the pinned vectors for Jev off's dense retriever (the image does this at build)
 ```
 
 As a library:

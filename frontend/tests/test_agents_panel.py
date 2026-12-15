@@ -55,3 +55,8 @@ def test_the_agents_are_grouped_into_the_panel_and_the_flow() -> None:
     assert [s["name"] for s in groups[0]["specs"]] == ["panel", "learning"]
     assert [s["name"] for s in groups[1]["specs"]] == ["ranker", "coder"]
     assert call("agentTitle", "vector_retriever") == "Vector retriever"
+
+
+def test_an_agent_card_explains_its_architecture() -> None:
+    rows = dict(call("agentCard", TREE)["rows"])
+    assert rows["Architecture"].startswith("Goal-based: searches for a sequence of actions")

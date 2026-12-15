@@ -31,8 +31,9 @@ from jev_naics.questions import RANKER_WEIGHTS
 from jev_naics.search_data import load_search_data
 from jev_naics.tree import load_tree, sector_of
 
-FEATURES = ("bias", "rr_fused", "rr_search", "rr_index", "rr_vector", "rel_search", "rel_index", "rel_vector",
-            "retrievers", "classifier", "rr_classifier", "sibling_contrast", "group_mass", "sector_mass",
+FEATURES = ("bias", "rr_fused", "rr_search", "rr_index", "rr_vector", "rr_dense", "rel_search", "rel_index",
+            "rel_vector", "rel_dense", "retrievers", "classifier", "rr_classifier", "sibling_contrast", "group_mass",
+            "sector_mass",
             "theme_coverage", "exclusion")
 
 

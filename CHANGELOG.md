@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+- **Jev off's flow reads meaning: a dense retriever.** `dense_retriever`, the flow's fourth retriever, scores every
+  industry by cosine between local static embeddings (Model2Vec potion-retrieval-32M, MIT, pinned in
+  `jev_naics/vectors.py`; a lookup and an average, no model call). New dependency `model2vec`; the API image fetches
+  the pinned vectors at build (`python -m jev_naics.vectors` for a source checkout; `NAICS_VECTORS_DIR`); missing
+  vectors make the flow hold. The ranker gains `rr_dense` and `rel_dense`; `RANKER_WEIGHTS` and `CODER_WEIGHTS`
+  refitted. Validation: recall@50 0.756 to 0.807, the ranker's pick 0.253 to 0.284; the 33 examples: 26 right and
+  none wrong (was 20 and 1). The coder still codes 5 of dev's must-hold cases, so the panel stays the decider
+  (CALIBRATION.md, "Revision 2, the dense retriever").
+- **Explain, on the page (the learning-UI design, phase L1).** A toggle on "How the agent decided" says what each part
+  of the PEAS agent is, why it is code or the swappable slot, and what each gate prevents; agent cards say what their
+  AIMA architecture means (`frontend/js/glossary.js`).
+- Two lines in CLAUDE.md and backend/AGENTS.md reworded to name no tool.
 - **Spike: local dense vectors for Jev off** (`experiments/classical/vectors.py`; not built into the flow). Model2Vec
   potion-retrieval-32M as a retriever reaches recall@50 0.806 on validation alone (the three lexical retrievers fused:
   0.756), and as a ranker feature lifts pick accuracy 0.253 to 0.283 on validation and 0.74 to 0.88 on dev; fastText's

@@ -53,7 +53,7 @@
           <button role="radio" aria-checked="false" data-mode="search" data-jev="on" title="Full-text search, then Jev picks among the top results in one call">Search + Jev pick</button>
           <button role="radio" aria-checked="false" data-mode="full" data-jev="on" title="Jev walks the tree level by level, about 5 calls">Tree walk (Jev)</button>
           <button role="radio" aria-checked="false" data-mode="classical" data-jev="off" hidden title="The panel, a utility-based agent: consults the search, index, and tree-walk agents, then acts when they all agree or the expected utility of acting beats holding. No model, no cost.">Panel · utility</button>
-          <button role="radio" aria-checked="false" data-mode="classical_flow" data-jev="off" hidden title="The flow (revision 2), agents as nodes: three retrievers in parallel (search, the Census index, every industry's text), fusion, a learned ranker, and a coder that acts on a learned confidence. A comparison run: the panel still decides Jev off. No model, no cost.">Flow · retrieve, rank, code</button>
+          <button role="radio" aria-checked="false" data-mode="classical_flow" data-jev="off" hidden title="The flow (revision 2), agents as nodes: four retrievers in parallel (search, the Census index, every industry's text, and its meaning by static embeddings), fusion, a learned ranker, and a coder that acts on a learned confidence. A comparison run: the panel still decides Jev off. No model, no cost.">Flow · retrieve, rank, code</button>
           <button role="radio" aria-checked="false" data-mode="classical_tree" data-jev="off" hidden title="The tree-walk agent, goal-based: uniform-cost search over the NAICS tree as a search problem; acts alone only when its path probability clears its bar. No model, no cost.">Tree-walk agent · goal-based</button>
           <button role="radio" aria-checked="false" data-mode="classical_search" data-jev="off" hidden title="The search agent, simple reflex: full-text search and condition-action rules; acts alone only when its top result clearly beats the next. No model, no cost.">Search agent · simple reflex</button>
         </div>
@@ -104,7 +104,10 @@
     </section>
 
     <section class="card" id="flow-card" hidden>
-      <h2>How the agent decided</h2>
+      <div class="card-head">
+        <h2>How the agent decided</h2>
+        <button class="secondary small" id="explain" aria-pressed="false" title="Say what each part of the agent is, why it is code or the one slot a model fills, and what each gate prevents">Explain</button>
+      </div>
       <p class="muted small" id="flow-note"></p>
       <ol id="flow" class="flow"></ol>
     </section>

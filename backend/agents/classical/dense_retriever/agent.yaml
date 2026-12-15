@@ -1,0 +1,20 @@
+# backend/agents/classical/dense_retriever/agent.yaml: a retriever (revision 2). Spec: docs/CLASSICAL_AGENTS_PEAS.md.
+agent:
+  name: "dense_retriever"
+  goal: "Put the correct industry in the candidates by meaning, where the description's words are not the Census's."
+  architecture: "model-based-reflex"   # its model: a static embedding table and one vector per industry
+  performance:
+    metrics: ["recall@K of its list", "MRR", "wrong-sector picks it removes through the ranker"]
+    eval: "../../../../experiments/classical/vectors.py"
+  environment:
+    type: "partially-observable, stochastic, episodic, static, discrete, single-agent"
+    source: "Model2Vec potion-retrieval-32M static embeddings (MIT, pinned revision) of every industry's Census text"
+  sensors:
+    - {name: "description", type: "text", from: "the request"}
+  actuators:
+    - {name: "propose_list", type: "deterministic", argument: "up to RETRIEVAL_DEPTH industries, by cosine"}
+  judgment:
+    component: "retrieval"
+    decider: "classical"
+    algorithm: "dense retrieval: cosine between static embeddings (a token table and averaging; no model call)"
+    thresholds: ["RETRIEVAL_DEPTH"]

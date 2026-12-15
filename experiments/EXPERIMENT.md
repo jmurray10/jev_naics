@@ -28,6 +28,7 @@ closed list, or a gate. It never gives Jev an actuator.
 | E13 | ExioNAICS, an external labelled set (JEV-57 data): refine v assist, small and medium, off-label judged blind | small and medium done |
 | E14 | ExioNAICS large (2,000) | done: refine +59 usable codes, indefensible level (6 v 7); pick-lists 32% |
 | E15 | The lexicon: modern terms, abbreviations and short text, read before Jev | built and tested; the blind measurement is blocked on credits |
+| Jev off, revision 2 | The classical agents redesigned from a stage-by-stage loss analysis: retrievers (and a local dense one), a learned ranker, a utility-based coder, a labelling loop | built as the `classical_flow` comparison run; every phase and number in docs/CLASSICAL_AGENTS_PEAS.md and CALIBRATION.md, "Revision 2"; scripts in `experiments/classical/` (funnel, retrieval, ranker, domain, coder, codability, vectors, label_batch) |
 
 ---
 

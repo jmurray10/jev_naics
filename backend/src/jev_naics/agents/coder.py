@@ -20,6 +20,7 @@ from typing import Any
 
 from jev_naics import classical as C
 from jev_naics.agents import ranker as K
+from jev_naics.agents import retrieval as R
 from jev_naics.agents.naics import expected_utility
 from jev_naics.questions import CODER_ACT_PROBABILITY, CODER_WEIGHTS
 from jev_naics.tree import sector_of
@@ -54,14 +55,14 @@ def confidence_features(ranked: list[K.Ranked], words: list[str]) -> dict[str, f
     top = ranked[0]
     second = ranked[1].p if len(ranked) > 1 else 0.0
     x = top.features
-    firsts = sum(x[f"rr_{name}"] == 1.0 for name in ("search", "index", "vector"))
+    firsts = sum(x[f"rr_{name}"] == 1.0 for name in R.FUSED)
     idf = [k.industry_idf[w] for w in words]
     own = k.words.get(top.code, frozenset())
     total = sum(r.p for r in ranked) or 1.0
     q = [r.p / total for r in ranked]
     entropy = -sum(v * math.log(v) for v in q if v > 0) / math.log(len(q)) if len(q) > 1 else 0.0
     return {"bias": 1.0, "rank_logit": _logit(top.p) / 10.0, "margin": top.p - second, "share": q[0],
-            "first_in": firsts / 3.0, "retrievers": x["retrievers"], "theme_coverage": x["theme_coverage"],
+            "first_in": firsts / len(R.FUSED), "retrievers": x["retrievers"], "theme_coverage": x["theme_coverage"],
             "exclusion": x["exclusion"], "words": min(len(words), 10) / 10.0,
             "max_idf": max(idf, default=0.0) / 10.0, "idf_mass": min(sum(idf), 40.0) / 40.0,
             "coverage": sum(k.industry_idf[w] for w in words if w in own) / sum(idf) if idf else 0.0,

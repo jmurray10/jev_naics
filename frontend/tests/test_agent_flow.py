@@ -211,3 +211,26 @@ def test_the_flow_ranking_lists_the_nodes_and_the_ranked_candidates() -> None:
     assert got["nodes"][1] == "retrieve (search_retriever, index_retriever, vector_retriever) · 21.5 ms"
     assert [x["code"] for x in got["ranked"]] == ["541940", "812910"] and got["ranked"][0]["kept"]
     assert got["ranked"][0]["why"] == "rel vector +0.99"
+
+
+def explain(r, ctx):
+    module = (WEB / "js" / "flow.js").resolve().as_uri()
+    code = (f"import {{ agentFlow, explainFlow }} from {json.dumps(module)};\n"
+            f"console.log(JSON.stringify(explainFlow(agentFlow({json.dumps(r)}, {json.dumps(ctx)}))));")
+    out = subprocess.run(["node", "--input-type=module", "-e", code], capture_output=True, text=True, encoding="utf-8")
+    assert out.returncode == 0, out.stderr
+    return json.loads(out.stdout)
+
+
+def test_explain_says_what_each_box_is_and_who_fills_the_slot() -> None:
+    off = {"mode": "classical_flow", "gate": "hold", "code": None, "title": None, "calls": 0, "model": None,
+           "hold_reason": "low_probability", "finalists": [], "classical": FLOW}
+    notes = explain(off, {"surface": "classify"})
+    assert [n["key"] for n in notes] == ["environment", "sensors", "decide", "gates", "actuator"]
+    assert all(n["what"] and n["why"] for n in notes)
+    assert "Classical agents fill it" in notes[2]["what"] and "swappable" in notes[2]["term"]
+    assert "fail closed" in notes[3]["why"] and "hold" in notes[4]["why"]
+    assert notes[3]["gates"][-1] == "a pick the decider is not sure enough of is held"
+    on = {"mode": "search", "gate": "auto_act", "code": "541940", "title": "Veterinary Services", "calls": 1,
+          "model": "jev", "hold_reason": None, "probability": 0.98, "finalists": [], "classical": None}
+    assert explain(on, {"surface": "classify"})[2]["what"].startswith("Jev fills it")
