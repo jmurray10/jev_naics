@@ -7,8 +7,8 @@ no model call at inference.
 Embedders:
   m2v-8M        minishlab/potion-base-8M (Model2Vec, MIT)
   m2v-ret-32M   minishlab/potion-retrieval-32M (Model2Vec, MIT)
-  fasttext      Facebook's wiki-news-300d-1M-subword vectors (CC-BY-SA 3.0), the plain-text .vec, read only for the words
-                needed; a description's vector is the mean of its words' vectors (stop words dropped)
+  fasttext      Facebook's wiki-news-300d-1M-subword vectors (CC-BY-SA 3.0), the plain-text .vec, read only for
+                the words needed; a description's vector is the mean of its words' vectors (stop words dropped)
 
 Measures (tune to choose; validation reported once; dev reported): (a) recall@K alone and in the fused list (search,
 index, vector, + dense; RRF c and K as questions.py); (b) as two ranker features (the dense cosine relative to the
