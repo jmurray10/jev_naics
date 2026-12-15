@@ -1,8 +1,9 @@
 # Classical agents for NAICS, specified first (PEAS, then architecture)
 
-**Status: revision 2, approved 2026-12-15 with the section 10 recommendations; phase 1 (retrieval, shadow) built
-and measured, and the design amended by it (section 8, "Phase 1 result"): the flat vector retriever replaces the
-tree's beam, and the classifier moves from retrieval to the ranker.** Revision 1 (the three experts and a voting
+**Status: revision 2, approved 2026-12-15 with the section 10 recommendations; phases 1 (retrieval) and 2
+(ranking) built and measured in shadow, and the design amended by them (section 8, "Phase 1 result", "Phase 2
+result"): the flat vector retriever replaces the tree's beam, the classifier moves from retrieval to the ranker, and
+two ranker features (coverage, activity fit) were measured and dropped.** Revision 1 (the three experts and a voting
 panel) is built, measured, and still what `mode="classical"` runs; section 2 shows, stage by stage on every labelled case, why it falls short of the
 goal, and the rest of this document redesigns the agents around that evidence. Revision 1's spec, its phase 1 and
 phase 4 results, stay at the end (section 11) as history.
@@ -120,7 +121,7 @@ stage, so each can be improved and measured on its own:
 | the classifier's probability | ranking (the 252): a trained signal over every industry |
 | **sibling contrast**: the IDF mass of the description's words found in this candidate's Census text and in none of its siblings' (same parent) | sibling confusions (long-distance vs local, audit vs tax) |
 | **group mass**: the sum of the candidates' scores under the same industry group, subsector, sector | evidence spread over siblings still says where the answer is |
-| **activity fit**: how well the theme's activity (install, make, sell, provide, operate) matches the candidate's sector, as P(sector given the activity word) estimated from the Census descriptions themselves | wrong kind of activity (contractor vs manufacturer, groomer vs store) |
+| ~~activity fit~~: P(the candidate's sector given the theme), Naive Bayes at the sector level on the Census text; **measured and dropped in phase 2** (weight -0.0003; a version trained on company text added 0.6 points, not adopted) | wrong kind of activity (contractor vs manufacturer, groomer vs store): still open |
 | index-entry coverage; the theme's and full-text coverage; the Census exclusion hit | as in revision 1 (they become features, not vetoes) |
 
 **Why multi-agent (the justification asked for).** Not for cost (every stage is milliseconds, no tokens) but for
@@ -187,7 +188,7 @@ probability is computed by code that ran; every threshold (K, beam width, the ac
 |---|---|---|
 | **0. Spike** (done) | find where the goal is lost | section 2, `experiments/classical/funnel.py` |
 | **1. Retrieval** (done) | the correct code in the closed list | classifier, index, and hierarchy retrievers return ranked lists; fusion; K and beam width chosen on tune; recall@K reported on dev, tune, validation; **no decision changes yet** (shadow) |
-| **2. Ranking** | the correct code first | ranker features and fit; pick accuracy and MRR against revision 1's panel and the flat classifier, on dev, tune (CV), validation |
+| **2. Ranking** (done) | the correct code first | ranker features and fit; pick accuracy and MRR against revision 1's panel and the flat classifier, on dev, tune (CV), validation |
 | **3. Deciding** | act when it is worth it | calibration check; the bar from the utilities and the measured curve; the coder replaces the panel behind `mode="classical"`; revision 1 kept as a comparison run; sealed run once |
 | **4. Assist, page, docs** | show and use it | the assist agent on the ranker; the page's runs and agents panel follow the new agents; docs updated |
 
@@ -212,6 +213,29 @@ first decide anything (the page's agents panel lists only agents that run).
 
 Phase 2 now has a harder and more useful job: the gold code is in the list three times out of four, but first only
 about one time in five.
+
+### Phase 2 result (2026-12-15)
+
+Built: `jev_naics/agents/ranker.py` (16 features, a logistic regression, `rank()` and `explain()`), its tests
+(`backend/tests/test_ranker.py`), `experiments/classical/ranker.py` (collect, cross-validate, fit, report) and
+`experiments/classical/domain.py` (the company-text sector signal). Still shadow: `mode="classical"` runs revision 1.
+Numbers: CALIBRATION.md, "Revision 2, phase 2".
+
+| Pick accuracy | Dev (50) | Tune (CV) | Validation (5,000) |
+|---|---|---|---|
+| revision 1's panel | 0.700 | 0.193 | 0.220 |
+| the flat classifier (single-agent alternative) | 0.660 | 0.182 | 0.194 |
+| the fused order (phase 1) | 0.680 | 0.219 | 0.240 |
+| **the ranker** | **0.740** | **0.229** | **0.253** |
+
+What it says about the design. The pipeline beats both the panel (+3.4 points on validation) and the single-agent
+alternative (+5.9), both significant, so the multi-agent design stands. But the ranker's own features add only about
+a point over the fused order: the sibling-contrast and group features help a little, and the activity-fit feature
+(the remedy for the wrong-sector errors) did nothing. On real company text the remaining loss is mostly the wrong
+sector (303 of 531 tune misses with the gold in the list), and Census-derived word evidence does not separate it; a
+sector model trained on company text names the right sector far more often (55% against 37%) but moves the pick by
+only 0.6 points. The ranker's real contribution to the next phase is a P(right) far better than the order alone
+(log-loss 0.0742 against 0.0801), which is what the coder decides on.
 
 ## 9. What changes for the user of the page
 

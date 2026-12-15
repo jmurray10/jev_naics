@@ -740,6 +740,49 @@ What the measurements decided (agreed in review, 2026-12-15):
 Speed: under 50 ms per case for all five retrievers together (the index retriever is the slowest), no model, no
 database beyond search.
 
+### Revision 2, phase 2 (2026-12-15): the ranker (shadow)
+
+The ranker (`agents/ranker.py`) orders the closed list by P(right): a pointwise logistic regression over 16
+per-candidate features (the retrievers' reciprocal ranks and relative scores, how many proposed it, the classifier's
+relative log-probability and rank, sibling contrast within the industry group, group and sector mass of the fused
+score, theme coverage, the Census exclusion). Its measure is **pick accuracy**, the first candidate is a gold code.
+Trained on ExioNAICS tune only (`experiments/classical/ranker.py`; 50,000 candidate rows from 1,000 cases); L2 and
+the features chosen by 5-fold cross-validation grouped by case; validation compares designs once the weights were
+fixed, with a paired bootstrap (2,000 resamples); dev and assist dev are reported, never trained on; sealed is not
+read. `RANKER_WEIGHTS` in questions.py holds the fit (L2 1.0, the lowest CV log-loss).
+
+| Pick accuracy | Dev (50) | Tune (1,000; CV) | Validation (5,000) |
+|---|---|---|---|
+| revision 1's panel | 0.700 | 0.193 | 0.220 |
+| search's top hit | 0.660 | 0.195 | 0.217 |
+| the flat classifier alone (the single-agent alternative) | 0.660 | 0.182 | 0.194 |
+| the vector retriever's top hit | 0.700 | 0.222 | 0.224 |
+| the fused list's order (phase 1) | 0.680 | 0.219 | 0.240 |
+| **the ranker** | **0.740** | **0.229** | **0.253** |
+
+On validation the ranker beats the panel by +0.034 (95% interval +0.025 to +0.042), the flat classifier by +0.059
+(+0.049 to +0.069), and the fused order by +0.013 (+0.005 to +0.021). MRR 0.365 (fused order 0.350). Most of the
+gain over revision 1 is retrieval's (phase 1); the ranker's features add about a point. Its log-loss is far better
+than the fused order's alone (CV 0.0742 against 0.0801): its P(right) carries information the order does not, which
+the decision (phase 3) uses.
+
+Ablations (CV on tune, L2 1.0, pick accuracy; all features 0.229): without the retrievers' features 0.220, the
+classifier 0.227, group mass 0.228, revision 1's checks 0.227, sibling contrast 0.229. Two features proposed in the
+design were measured and dropped: **coverage** and **activity fit** (a sector-level Naive Bayes over the theme,
+trained on the Census text) changed nothing (0.229 without either) and activity fit's weight was -0.0003.
+
+**A signal learned from company text** (`experiments/classical/domain.py`, option 2 agreed in review): a sector-level
+Naive Bayes trained on the tune descriptions (alpha 0.3 by CV; nested cross-fitting, so no row's signal saw its own
+label). It names a labelled sector far more often than the Census-trained one (out of fold on tune 0.531 against
+0.372; validation 0.553), but as a ranker feature it adds little: nested CV on tune 0.236 against 0.229 (interval
+-0.003 to +0.017), validation 0.259 against 0.253 (+0.001 to +0.010; 80 cases gained, 51 lost). Not adopted: half a
+point does not pay for shipping a model fitted on third-party text (the elbow, not the minimum).
+
+Where the ranker still misses (tune): the gold is first in 232 cases, lower in the list in 531, not in it in 237. Of
+the 531, the pick is in another sector in 303, the same sector 60, the same subsector 66, the same industry group
+102; 250 of the 531 rows carry several labels, and about 30% of labels are wrong (JEV-57). For scale, Jev on the
+large split coded 57 to 60% with about half matching a label (E14).
+
 ## The eval sets these thresholds are checked against
 
 Quoted from `backend/README.md`'s history sections (JEV-48, JEV-50, JEV-52, JEV-53), all live on

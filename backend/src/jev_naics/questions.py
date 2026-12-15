@@ -204,6 +204,18 @@ RETRIEVAL_RRF_C = 10
 # 0.714 / 0.741 / 0.763 at K 10 / 20 / 30 / 40 / 50 (any depth, all five retrievers: 0.825). 50 keeps the most; phase
 # 2 (the ranker) re-measures whether a shorter list ranks better.
 RETRIEVAL_FUSED_K = 50
+# RANKER_WEIGHTS (agents/ranker.py): the ranker's logistic-regression weights, one per ranker.FEATURES entry (L2 on
+# all but the bias). Fitted 2026-12-15 on ExioNAICS tune (1,000 cases, 50,000 candidate rows; label: the candidate
+# matches one of the row's labels) by experiments/classical/ranker.py; L2 1.0 has the lowest 5-fold CV log-loss
+# (folds grouped by case; 0.07424 / 0.07423 / 0.0743 / 0.07533 at 0.1 / 1 / 10 / 100). Pick accuracy (the first
+# candidate is right): CV on tune 0.229 against the fused order's 0.219; validation 0.253 against the panel's 0.220
+# and the fused order's 0.240 (CALIBRATION.md, "Revision 2, phase 2").
+RANKER_WEIGHTS: dict[str, float] = {
+    "bias": -6.1858, "rr_fused": -0.3224, "rr_search": 0.7419, "rr_index": 0.1226, "rr_vector": 0.8808,
+    "rel_search": 0.0601, "rel_index": 0.9304, "rel_vector": 0.9906, "retrievers": 1.0678, "classifier": 0.301,
+    "rr_classifier": 0.3657, "sibling_contrast": 0.6934, "group_mass": 1.4228, "sector_mass": 0.9359,
+    "theme_coverage": 0.526, "exclusion": 0.6976,
+}
 
 # ---- Spelling (JEV-52): code corrects typed words before search; no model call ---------------------
 # A word that is not in the Census text is corrected to the Census word with the fewest edits (at most

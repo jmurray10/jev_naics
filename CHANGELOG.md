@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **Jev off, revision 2, phase 2 (shadow): the ranker.** `jev_naics/agents/ranker.py` orders the closed list by a
+  logistic regression over 16 code-computed features per candidate (`RANKER_WEIGHTS`, fitted on ExioNAICS tune).
+  Pick accuracy on validation 0.253, against revision 1's panel 0.220, the flat classifier 0.194, and the fused
+  order 0.240. Coverage and activity fit were measured and dropped; a sector model trained on company text added
+  0.6 points and was not adopted (CALIBRATION.md, "Revision 2, phase 2"). No decision changes yet.
 - **Jev off, revision 2, phase 1 (shadow): the retrievers.** `jev_naics/agents/retrieval.py` adds four retrievers
   beside search (Census index entries over every industry, a Naive Bayes classifier trained on the Census text, a
   TF-IDF vector retriever over every industry, and a beam search down the tree) and reciprocal rank fusion. The
