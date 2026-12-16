@@ -1,0 +1,32 @@
+flowchart LR
+    D["Description"] --> RD["Reader (sensor)<br/>readings, theme,<br/>specific words"]
+    subgraph RET["Retrieve: four agents in parallel"]
+        direction TB
+        RS["Search retriever<br/>Postgres full text"]
+        RI["Index retriever<br/>Census index entries"]
+        RV["Vector retriever<br/>TF-IDF, every industry"]
+        RX["Dense retriever<br/>static embeddings, meaning<br/>(Model2Vec, no model call)"]
+    end
+    RD --> RS & RI & RV & RX
+    RS & RI & RV & RX --> FU["Fusion<br/>reciprocal rank fusion:<br/>one closed list of 50"]
+    FU --> RK["Ranker (utility)<br/>logistic regression,<br/>P(right) per candidate"]
+    RK --> CO{{"Coder (utility)<br/>its own learned confidence:<br/>act, or hold with a shortlist"}}
+    CO --> A["Emit a real code"]
+    CO --> HO["Hold (code-owned)"]
+    subgraph LEARN["Learning agent (offline)"]
+        direction TB
+        CR["Critic<br/>evals, regression harness"]
+        PG["Problem generator<br/>cases nearest the bar"]
+        PE["A person labels them"]
+        LE["Learning element<br/>refit ranker and coder"]
+        PG --> PE --> LE --> CR
+    end
+    HO -.-> PG
+    LE -.-> RK
+    LE -.-> CO
+    classDef classical fill:#e3f4ea,stroke:#17784a
+    classDef hold fill:#fdf0e1,stroke:#b5651d
+    classDef person fill:#fff8e1,stroke:#b08900
+    class RD,RS,RI,RV,RX,FU,RK,CO,A,CR,PG,LE classical
+    class HO hold
+    class PE person

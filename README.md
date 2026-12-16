@@ -33,6 +33,8 @@ the judgment that makes acting safe. A model makes an agent far more capable ins
 one-shot prompt that replaces the design gives all of that up. The argument and every number:
 [docs/WHY_PEAS_AND_WHERE_THE_MODEL_GOES.md](docs/WHY_PEAS_AND_WHERE_THE_MODEL_GOES.md).
 
+![Every run is the same PEAS agent: Jev on's three runs put a decision model in the one swappable slot; Jev off's four put classical agents there, with no model](docs/diagrams/09-every-run-one-agent.png)
+
 [![Live assist: a vague description gets one fixed tip, a specific one gets a NAICS code, and a cybersecurity firm gets a pick-list between two codes people often confuse](docs/media/live-assist.gif)](docs/media/demo.mp4)
 
 **Live assist:** the description is checked as a broker types. Too general gets one fixed tip on what
@@ -113,6 +115,12 @@ more right answers than the panel (26 against 16 on the 33 examples, with no wro
 panel still decides Jev off. The agents panel groups the two sets of agents, and **Explain** on the
 strip says what each part of the agent is and why it is code or the swappable slot. Design and every
 number: docs/CLASSICAL_AGENTS_PEAS.md, CALIBRATION.md "Revision 2".
+
+![Jev off's flow as agents in nodes: the reader, four retrievers in parallel, fusion, the ranker, the coder, and the offline learning agent](docs/diagrams/10-jev-off-flow.png)
+
+| Run all, Jev off | How the flow ranked the candidates |
+|---|---|
+| ![Run all with Jev off: the panel, the tree-walk agent and the search agent hold a long-haul truckload description with the right pick, the flow codes it](docs/media/jev-off-run-all.png) | ![The flow's nodes with their times, then the ranked candidates with the features that moved each](docs/media/jev-off-flow-ranking.png) |
 
 **Classical algorithms doing a model's job.** Jev knows "vet" means veterinary. Jev off learns it
 from the Census text alone: binary search finds the Census words "vet" begins, and the Lesk algorithm
