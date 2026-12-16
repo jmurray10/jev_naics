@@ -1,0 +1,22 @@
+# backend/agents/classical/panel/agent.yaml: the expert panel (Jev off's coordinator). Spec: docs/CLASSICAL_AGENTS_PEAS.md.
+agent:
+  name: "panel"
+  goal: "Act with a code only when acting is worth more than holding."
+  architecture: "utility"   # uncertain outcomes, asymmetric costs; also a multi-agent coordinator (parallel)
+  performance:
+    metrics: ["right codes", "no wrong code", "correct holds", "label matches on the ExioNAICS validation split"]
+    eval: "../../../../experiments/classical/regress.py"
+  environment:
+    type: "partially-observable, stochastic, episodic, static, discrete, multi-agent (cooperative)"
+    source: "the proposals of the search, index, and tree-walk agents; the Census exclusions"
+  sensors:
+    - {name: "proposals", type: "a code and a confidence per agent", from: "search, index, tree_walk (in parallel)"}
+    - {name: "theme", type: "text", from: "the reader (semantic roles)"}
+  actuators:
+    - {name: "emit_naics_code", type: "deterministic", argument: "the candidate, when all three agree or EU(act) > EU(hold), and the fit checks pass"}
+    - {name: "hold", type: "escalation", owner: "code"}
+  judgment:
+    component: "action-selection"
+    decider: "classical"
+    algorithm: "Go-with-Majority; a logistic regression for P(right); maximum expected utility (AIMA 16)"
+    thresholds: ["CLASSICAL_ACT_PROBABILITY", "CLASSICAL_DECISION_WEIGHTS", "CLASSICAL_THEME_MIN_COVERAGE", "CLASSICAL_EXCLUSION_VETO", "CLASSICAL_MIN_SPECIFIC_WORDS"]

@@ -30,6 +30,9 @@ dependencies = [
     # db: `import jev_naics` needs it even when only the tree walk (method="tree") is used, so it
     # cannot live only in the api/dev extras (JEV-55). Kept in those extras too, unchanged.
     "psycopg[binary]>=3.2",
+    # Jev off's dense retriever (jev_naics.vectors): static embeddings, a lookup table and averaging, no model call.
+    # The pinned vectors are fetched separately (python -m jev_naics.vectors; the API image does it at build).
+    "model2vec>=0.13,<0.14",
 ]
 
 [project.urls]

@@ -21,10 +21,15 @@ either names one NAICS 2022 industry or hands the case to a person with a reason
   calibrated on the pinned model. Changing the model pin means re-measuring first.
 - **Replay never invents.** Offline tests and CI answer from transcripts recorded on the real model. A
   missing recording raises.
+- **The model fills a slot; it never replaces the agent.** Jev on and Jev off run the same agent with the judgment
+  slot filled by Jev or by classical agents, so what the model adds is measured, not assumed: code finds the right
+  answer, the model judges it well enough to act. A one-shot prompt in place of this design would lose the closed
+  list, the gates, the calibrated probability, and every stage that can be measured
+  ([docs/WHY_PEAS_AND_WHERE_THE_MODEL_GOES.md](docs/WHY_PEAS_AND_WHERE_THE_MODEL_GOES.md)).
 
 ![The classifier as a PEAS agent](docs/diagrams/01-peas-agent.png)
 
-## The three methods
+## The methods
 
 ### search (find, then judge)
 
@@ -117,6 +122,18 @@ uniform-cost search, the node on the path and up to two other nodes it expanded 
 most probable children and their edge probabilities, the child it took, the path's probability so far, and the
 number of nodes expanded out of the whole tree. The page draws it like Jev's tree walk. Every number is the
 search's own.
+
+**The agents, on the page and the API.** Each Jev-off response names the agent that decided (`classical.agent`:
+name and architecture) and the panel's expected utilities; `GET /v1/agents` serves every classical agent's PEAS spec
+from `backend/agents/classical/` (the API image copies those files; the loader checks their eval paths in source
+checkouts only, since the image does not ship the experiments). The page labels each Jev-off run as its agent and
+shows the specs in a panel, in two groups: revision 1 (the panel, Jev off's decider) and revision 2's flow
+(`group: flow`, the nodes of `backend/agents/classical/pipeline.yaml`, run by `mode: "classical_flow"`, whose
+response's `classical.flow` carries each node's trace and the ranked candidates). The flow's fourth retriever reads
+meaning with local static embeddings (Model2Vec, pinned in `jev_naics/vectors.py`, fetched into the image at build):
+a lookup table and an average, no model call; missing vectors make the flow hold, never skip the retriever. The
+strip's **Explain** toggle says what each part of the agent is (`frontend/js/glossary.js`). Design:
+docs/CLASSICAL_AGENTS_PEAS.md.
 
 **Single-expert runs and Run all.** `classical_tree` and `classical_search` run one classical expert alone, each
 acting only when its own confidence (the tree's path probability, search's score margin) clears a measured bar

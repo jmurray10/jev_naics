@@ -1,0 +1,26 @@
+# backend/agents/classical/learning/agent.yaml: the learning agent (offline). Spec: docs/CLASSICAL_AGENTS_PEAS.md.
+agent:
+  name: "learning"
+  goal: "Improve Jev off's decider (the panel, and the flow's coder), release over release, without a regression."
+  architecture: "learning"   # AIMA: performance element, critic, learning element, problem generator
+  performance:
+    metrics: ["the panel's measure, release over release", "no regression on the harness"]
+    eval: "../../../../experiments/classical/regress.py"
+  environment:
+    type: "offline; the eval sets and the ExioNAICS splits (labels local only)"
+    source: "the dev sets (gold), ExioNAICS tune / validation / sealed (labels)"
+  sensors:
+    - {name: "critic_report", type: "aggregates", from: "the regression harness (the critic; deterministic)"}
+  actuators:
+    - {name: "propose_weights", type: "deterministic", argument: "refit weights and bars, kept only through a measured commit"}
+    - {name: "propose_cases_to_label", type: "deterministic", argument: "held descriptions nearest the bar (active learning)"}
+  parts:
+    performance_element: "panel"
+    critic: "experiments/classical/regress.py"
+    learning_element: "experiments/classical/learn_decision.py; experiments/classical/coder.py fit (reads a person's labels); search_eval.learn_expert_weights"
+    problem_generator: "jev_naics.agents.learning.cases_to_label (uncertainty sampling at the coder's bar); experiments/classical/label_batch.py writes the batch"
+  judgment:
+    component: "learning"
+    decider: "classical"
+    algorithm: "logistic regression (L2, k-fold CV, weighted loss); Go-with-Weighted-Majority (halving)"
+    thresholds: ["CLASSICAL_DECISION_L2", "CLASSICAL_DECISION_GOLD_WEIGHT"]

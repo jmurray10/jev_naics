@@ -52,18 +52,25 @@
           <button role="radio" aria-checked="true" data-mode="hybrid" data-jev="on" title="Search, then Jev picks in one call; only when search is unsure, the tree walk adds its finalists and Jev picks over both">Search + tree fallback</button>
           <button role="radio" aria-checked="false" data-mode="search" data-jev="on" title="Full-text search, then Jev picks among the top results in one call">Search + Jev pick</button>
           <button role="radio" aria-checked="false" data-mode="full" data-jev="on" title="Jev walks the tree level by level, about 5 calls">Tree walk (Jev)</button>
-          <button role="radio" aria-checked="false" data-mode="classical" data-jev="off" hidden title="No model: search, the Census index, and a best-first tree search vote; code acts when all three agree or a learned check clears its bar. No cost.">Expert vote</button>
-          <button role="radio" aria-checked="false" data-mode="classical_tree" data-jev="off" hidden title="No model: a uniform-cost search down the NAICS tree alone; acts only when its path probability clears its bar. No cost.">Tree walk (classical)</button>
-          <button role="radio" aria-checked="false" data-mode="classical_search" data-jev="off" hidden title="No model: full-text search alone; acts only when its top result clearly beats the next. No cost.">Search only (classical)</button>
+          <button role="radio" aria-checked="false" data-mode="classical" data-jev="off" hidden title="The panel, a utility-based agent: consults the search, index, and tree-walk agents, then acts when they all agree or the expected utility of acting beats holding. No model, no cost.">Panel · utility</button>
+          <button role="radio" aria-checked="false" data-mode="classical_flow" data-jev="off" hidden title="The flow (revision 2), agents as nodes: four retrievers in parallel (search, the Census index, every industry's text, and its meaning by static embeddings), fusion, a learned ranker, and a coder that acts on a learned confidence. A comparison run: the panel still decides Jev off. No model, no cost.">Flow · retrieve, rank, code</button>
+          <button role="radio" aria-checked="false" data-mode="classical_tree" data-jev="off" hidden title="The tree-walk agent, goal-based: uniform-cost search over the NAICS tree as a search problem; acts alone only when its path probability clears its bar. No model, no cost.">Tree-walk agent · goal-based</button>
+          <button role="radio" aria-checked="false" data-mode="classical_search" data-jev="off" hidden title="The search agent, simple reflex: full-text search and condition-action rules; acts alone only when its top result clearly beats the next. No model, no cost.">Search agent · simple reflex</button>
         </div>
         <div class="actions">
           <button class="secondary" id="searchGo" title="Full-text search of the official text. No model call, no cost.">Search</button>
-          <button class="secondary" id="runAll" title="Jev on: all six runs side by side. Jev off: only the three no-model runs, so Jev is never called.">Run all</button>
+          <button class="secondary" id="runAll" title="Jev on: all seven runs side by side. Jev off: only the four no-model runs, so Jev is never called.">Run all</button>
           <button class="primary" id="go">Classify</button>
         </div>
       </div>
       <p class="muted small" id="gold" hidden></p>
     </section>
+
+    <details class="card agents-card" id="agents-card" hidden>
+      <summary><b>The classical agents (PEAS)</b> <span class="muted small">no model: each agent's goal, architecture,
+        algorithm, and measure, from its <code>agent.yaml</code></span></summary>
+      <div class="agents" id="agents"></div>
+    </details>
 
     <section class="card" id="runs-card" hidden>
       <h2>Every run, side by side</h2>
@@ -97,7 +104,10 @@
     </section>
 
     <section class="card" id="flow-card" hidden>
-      <h2>How the agent decided</h2>
+      <div class="card-head">
+        <h2>How the agent decided</h2>
+        <button class="secondary small" id="explain" aria-pressed="false" title="Say what each part of the agent is, why it is code or the one slot a model fills, and what each gate prevents">Explain</button>
+      </div>
       <p class="muted small" id="flow-note"></p>
       <ol id="flow" class="flow"></ol>
     </section>
@@ -134,7 +144,7 @@
         <div class="seg" id="assistEngine" role="radiogroup" aria-label="Method">
           <button role="radio" aria-checked="true" data-engine="assist" data-jev="on" title="Jev's completeness checks, then the tree walk: 1 call for vague text, about 5 to a code">Current assist (tree walk)</button>
           <button role="radio" aria-checked="false" data-engine="refine" data-jev="on" title="Experimental: a wide pick over every industry, then a verify step">Refine</button>
-          <button role="radio" aria-checked="false" data-engine="classical" data-jev="off" hidden title="No model: search, the Census index, and a best-first tree search vote on each pause. No cost.">Expert vote</button>
+          <button role="radio" aria-checked="false" data-engine="classical" data-jev="off" hidden title="The assist agent, model-based reflex: reads the panel's result onto the meter on each pause. No model, no cost.">Assist agent · model-based reflex</button>
         </div>
         <textarea id="assistText" rows="4" maxlength="4000" placeholder="e.g. We install and maintain commercial HVAC systems for office buildings."></textarea>
         <div class="meter" id="assistMeter" aria-live="polite">

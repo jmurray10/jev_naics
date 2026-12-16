@@ -34,7 +34,6 @@ from __future__ import annotations
 
 import bisect
 import gzip
-import heapq
 import math
 import re
 import time
@@ -46,30 +45,31 @@ from typing import Any
 
 from psycopg import Error as DatabaseError
 
+from jev_naics.agents.search import Problem, uniform_cost_search
 from jev_naics.assist import AssistResult, _deepest_shared, picklist_for
 from jev_naics.full import FullResult
 from jev_naics.questions import (
     CLASSICAL_ACT_PROBABILITY,
-    CLASSICAL_DECISION,
+    CLASSICAL_DECISION,  # noqa: F401 - read by agents/naics.py through this module
     CLASSICAL_DECISION_WEIGHTS,
     CLASSICAL_EXCLUSION_VETO,
     CLASSICAL_EXPERT_WEIGHTS,
-    CLASSICAL_HEAD_CHECK,
+    CLASSICAL_HEAD_CHECK,  # noqa: F401 - read by agents/naics.py through this module
     CLASSICAL_MIN_SPECIFIC_WORDS,
     CLASSICAL_READ_ENGLISH_SHARE,
     CLASSICAL_READ_MARGIN,
     CLASSICAL_READ_MAX,
     CLASSICAL_READ_MIN_CHARS,
     CLASSICAL_READ_MIN_GAIN,
-    CLASSICAL_SEARCH_ACT_MARGIN,
-    CLASSICAL_SOFTWARE_VETO,
+    CLASSICAL_SEARCH_ACT_MARGIN,  # noqa: F401 - read by agents/naics.py through this module
+    CLASSICAL_SOFTWARE_VETO,  # noqa: F401 - read by agents/naics.py through this module
     CLASSICAL_SPECIFIC_IDF,
     CLASSICAL_SPELL_MAX_EDITS,
     CLASSICAL_SPELL_MIN_CHARS,
     CLASSICAL_SPLIT_VIEWS,
     CLASSICAL_THEME_MIN_COVERAGE,
     CLASSICAL_THEME_PREDICATES,
-    CLASSICAL_TREE_ACT_PROBABILITY,
+    CLASSICAL_TREE_ACT_PROBABILITY,  # noqa: F401 - read by agents/naics.py through this module
     CLASSICAL_TREE_TEMPERATURE,
     SEARCH_K,
 )
@@ -429,38 +429,66 @@ class TreeVote:
     levels: tuple[dict[str, Any], ...] = ()
 
 
+class NaicsTreeProblem(Problem):
+    """The tree-walk agent's search problem (AIMA 3.1; docs/CLASSICAL_AGENTS_PEAS.md): states are NAICS nodes, the
+    initial state is the root, an action descends to a child, the transition is that child, the goal test is an
+    industry (a leaf), and the step cost is -log P(child | parent, description), where P is a softmax over the
+    children's cosine similarity to the description (TF-IDF vectors of each subtree's Census text) at temperature
+    CLASSICAL_TREE_TEMPERATURE. All costs are non-negative, so uniform-cost search returns the most probable path."""
+
+    def __init__(self, text: str, tree: NaicsTree, k: Knowledge) -> None:
+        super().__init__(ROOT)
+        self.tree, self.k = tree, k
+        self.query = _unit(Counter(tokens(text)), {w: 1.0 for w in tokens(text)})
+        self._costs: dict[str, dict[str, float]] = {}
+
+    def has_evidence(self) -> bool:
+        """At least one word of the description is in the Census text; otherwise every edge is a coin flip."""
+        return any(w in self.k.vectors[ROOT] for w in self.query)
+
+    def edge_costs(self, node: str) -> dict[str, float]:
+        if node not in self._costs:
+            children = self.tree.children(node)
+            logits = [sum(q * self.k.vectors[c].get(w, 0.0) for w, q in self.query.items()) / CLASSICAL_TREE_TEMPERATURE
+                      for c in children]
+            top = max(logits)
+            log_z = top + math.log(sum(math.exp(x - top) for x in logits))
+            self._costs[node] = {c: log_z - lg for c, lg in zip(children, logits)}
+        return self._costs[node]
+
+    def actions(self, state: str) -> list[str]:
+        return [] if self.tree.is_leaf(state) else list(self.edge_costs(state))
+
+    def result(self, state: str, action: str) -> str:
+        return action
+
+    def is_goal(self, state: str) -> bool:
+        return self.tree.is_leaf(state)
+
+    def action_cost(self, state: str, action: str, next_state: str) -> float:
+        return self.edge_costs(state)[action]
+
+
 def tree_vote(text: str, tree: NaicsTree | None = None, k: Knowledge | None = None) -> TreeVote | None:
-    """Uniform-cost search from the root; the first industry popped has the most probable path.
-    None when no word of the description is in the Census text (every edge would be a coin flip)."""
+    """The tree-walk agent's search: formulate NaicsTreeProblem and solve it with uniform-cost search (AIMA 3.4.2);
+    the first industry reached has the most probable path. None when no word of the description is in the Census
+    text."""
     tree, k = tree or load_tree(), k or knowledge()
-    query = _unit(Counter(tokens(text)), {w: 1.0 for w in tokens(text)})
-    if not any(w in k.vectors[ROOT] for w in query):
+    problem = NaicsTreeProblem(text, tree, k)
+    if not problem.has_evidence():
         return None
-
-    def cosine(node: str) -> float:
-        vec = k.vectors[node]
-        return sum(q * vec.get(w, 0.0) for w, q in query.items())
-
-    frontier: list[tuple[float, str, tuple[str, ...]]] = [(0.0, ROOT, ())]
-    reached: dict[str, float] = {ROOT: 0.0}  # each node's path cost (a tree: one path per node)
+    found = uniform_cost_search(problem)
+    if found.goal is None:
+        return None
+    goal = found.goal
+    path = tuple(n.state for n in goal.path()[1:])
+    reached = {n.state: n.path_cost for n in goal.path()}
     expansions: dict[int, list[tuple[float, str, list[tuple[str, float]]]]] = {}
-    while frontier:
-        cost, node, path = heapq.heappop(frontier)
-        if tree.is_leaf(node):
-            return TreeVote(code=node, path=path, probability=math.exp(-cost),
-                            expanded=sum(len(v) for v in expansions.values()), nodes=len(k.vectors),
-                            levels=_levels(path, expansions, reached, tree))
-        children = tree.children(node)
-        logits = [cosine(c) / CLASSICAL_TREE_TEMPERATURE for c in children]
-        top = max(logits)
-        log_z = top + math.log(sum(math.exp(x - top) for x in logits))
-        edges = []
-        for child, logit in zip(children, logits):
-            reached[child] = cost + (log_z - logit)
-            edges.append((child, math.exp(logit - log_z)))
-            heapq.heappush(frontier, (reached[child], child, path + (child,)))
-        expansions.setdefault(len(path), []).append((cost, node, edges))
-    return None
+    for node in found.expansions:
+        edges = [(c, math.exp(-cost)) for c, cost in problem.edge_costs(node.state).items()]
+        expansions.setdefault(node.depth, []).append((node.path_cost, node.state, edges))
+    return TreeVote(code=goal.state, path=path, probability=math.exp(-goal.path_cost), expanded=found.expanded,
+                    nodes=len(k.vectors), levels=_levels(path, expansions, reached, tree))
 
 
 def _levels(path: tuple[str, ...], expansions: dict[int, list[tuple[float, str, list[tuple[str, float]]]]],
@@ -487,9 +515,13 @@ def tree_text(text: str) -> str:
 
 def classify_classical(description: str, *, searcher: Searcher, data: SearchData | None = None,
                        tree: NaicsTree | None = None, k: int = SEARCH_K, expert: str | None = None) -> FullResult:
-    """Jev off. With `expert` ("tree" or "search") one expert alone decides instead of the vote: its pick, judged by
-    its own confidence against a measured bar (the tree's path probability, search's score margin), through the
-    same vagueness, theme, and exclusion checks. No model either way."""
+    """Jev off. By default (or `expert="panel"`) revision 1's panel decides: the three experts' vote. "flow" is revision
+    2's flow (retrieve, rank, code; classify_flow), a comparison run until it holds the dev sets' must-hold cases
+    (docs/CLASSICAL_AGENTS_PEAS.md, phase 3). "tree" or "search" is one expert alone, its pick judged by its own
+    confidence against a measured bar (the tree's path probability, search's score margin), through the same
+    vagueness, theme, and exclusion checks. No model in any of them."""
+    if expert == "flow":
+        return classify_flow(description, searcher=searcher, data=data, tree=tree, k=k)
     data, tree = data or load_search_data(), tree or load_tree()
     started = time.perf_counter()
     rows: list[dict[str, Any]] = []
@@ -524,17 +556,23 @@ def classify_classical(description: str, *, searcher: Searcher, data: SearchData
     if not codes:
         return hold("no_match", "No NAICS industry's official text matches these words.")
 
-    # Decorrelated views (the ensemble lesson, ML trees: averaging cannot remove the correlated error rho*sigma^2):
-    # search reads the whole description, the index and the tree read only its theme when it has enough words.
+    # The panel (a utility-based coordinator) consults its three agents, each of which perceives the read text:
+    # the index agent updates its state from its model (the Census index); the tree-walk agent formulates and
+    # solves its search problem. Their proposals are the votes the response reports (agents/naics.py).
+    from jev_naics.agents.base import Act, Percept
+    from jev_naics.agents.naics import AGENTS, Panel
+
     span, theme = theme_words(description, readings)
     view = reading_text(span, [r for r in readings if r["typed"] in span.lower()]) \
         if CLASSICAL_SPLIT_VIEWS and len(theme) >= CLASSICAL_MIN_SPECIFIC_WORDS - 1 else read
     detail["views"] = {"search": "description", "index": "theme" if view is not read else "description",
                        "tree": "theme" if view is not read else "description"}
-    scores = index_scores(view, codes)
-    branch = tree_vote(tree_text(view), tree)
-    votes = {"search": codes[0], "index": index_vote(scores) if len(codes) > 1 else None,
-             "tree": branch.code if branch else None}
+    percept = Percept(description=description, read=read, readings=readings, codes=codes, rows=rows, words=words,
+                      span=span, theme=theme, scores={}, branch=None, data=data, tree=tree, detail=detail, view=view)
+    panel = Panel()
+    proposals = panel.consult(percept)
+    scores, branch = percept.scores, percept.branch
+    votes = {e: proposals[e].code for e in EXPERTS}
     detail.update(votes=votes, tree_path=list(branch.path) if branch else [],
                   tree_probability=round(branch.probability, 4) if branch else None,
                   tree_search={"expanded": branch.expanded, "nodes": branch.nodes, "levels": [
@@ -556,40 +594,86 @@ def classify_classical(description: str, *, searcher: Searcher, data: SearchData
     if len(words) < CLASSICAL_MIN_SPECIFIC_WORDS:
         return hold("too_vague", f"Only {len(words)} specific word{'' if len(words) == 1 else 's'} "
                     f"({', '.join(words) or 'none'}); at least {CLASSICAL_MIN_SPECIFIC_WORDS} are needed.")
-    if expert:
-        return _single_expert(expert, votes, rows, branch, span, theme, read, detail, data, tree, done, hold)
-    decision = decide(votes, rows, theme, words, readings, branch, read, data)
-    detail["decision"] = decision
-    if CLASSICAL_DECISION:
-        return _act_on_decision(decision, votes, span, theme, detail, data, tree, done, hold)
-    if len(codes) == 1:
-        return hold("no_consensus", f"Search found one industry ({codes[0]}): the index has nothing to compare, "
-                    "so a person decides.")
-    named = ", ".join(f"{e} {votes[e] or 'abstained'}" for e in EXPERTS)
-    if len(set(votes.values())) != 1 or None in votes.values():
-        return hold("no_consensus", f"The experts did not agree ({named}).")
-    code = codes[0]
-    covered = theme_coverage(theme, code)
-    head = theme_head(span, theme)
-    detail["theme"] = {"text": span, "words": theme, "coverage": None if covered is None else round(covered, 4),
-                       **({"head": head} if CLASSICAL_HEAD_CHECK else {})}
-    if covered is not None and covered < CLASSICAL_THEME_MIN_COVERAGE:
-        detail["vetoed_by"] = "theme"
-        return hold("misfit", f"All three chose {code}, but its Census text has none of what the business does "
-                    f"(\"{span}\": {', '.join(theme)}).")
-    if CLASSICAL_HEAD_CHECK and head and head not in knowledge().words[code]:
-        detail["vetoed_by"] = "theme"
-        return hold("misfit", f"All three chose {code}, but its Census text lacks the head of what the business does "
-                    f"(\"{span}\": {head}).")
-    score, where, activity = exclusion_match(read, code, data)
-    if where is not None:
-        detail["exclusion"] = {"score": round(score, 4), "classified_in": where, "activity": activity}
-    if score >= CLASSICAL_EXCLUSION_VETO:
-        detail["vetoed_by"] = "exclusion"
-        return hold("misfit", f"All three chose {code}, but the description matches what the Census says {code} is "
-                    f"not ({activity[:80]}…, classified in {where}).")
-    return done(gate="auto_act", code=code, title=data.industries[code].title, path=tree.path(code),
-                hold_reason=None, reason=f"Search, the Census index, and the tree search all chose {code}.")
+    agent = AGENTS[expert]() if expert in AGENTS else panel
+    detail["agent"] = {"name": agent.name, "architecture": agent.architecture}
+    action = agent.program(percept)
+    # The actuators: emit a code from the closed list, or hold (code-owned).
+    if isinstance(action, Act):
+        result = done(gate="auto_act", code=action.code, title=data.industries[action.code].title,
+                      path=tree.path(action.code), hold_reason=None, reason=action.reason)
+        result.probability = action.probability
+        return result
+    return hold(action.reason, action.why)
+
+
+# ---- revision 2: the flow (agents/pipeline.py) ------------------------------------------------------------------
+
+FLOW_SHOWN = 10  # how many ranked candidates the response lists (display only; not a threshold)
+
+
+def classify_flow(description: str, *, searcher: Searcher, data: SearchData | None = None,
+                  tree: NaicsTree | None = None, k: int = SEARCH_K) -> FullResult:
+    """Jev off, revision 2: the reader, four retrievers in parallel, fusion, the ranker, and the coder, run as nodes by
+    the orchestrator (pipeline.yaml). Holds, all code-owned: service_error (search failed, or a node's output failed
+    its check), no_match (no retriever found an industry), too_vague (as revision 1), low_probability (the coder's
+    P(right) for the best candidate is under its bar; the response names the candidate and a shortlist)."""
+    from jev_naics.agents import pipeline as F
+    from jev_naics.agents.ranker import explain
+
+    data, tree = data or load_search_data(), tree or load_tree()
+    started = time.perf_counter()
+    detail: dict[str, Any] = {"votes": {}, "specific_words": [], "tree_path": [], "tree_probability": None,
+                              "exclusion": None, "outcome": None, "min_specific_words": CLASSICAL_MIN_SPECIFIC_WORDS,
+                              "readings": read_abbreviations(description), "agent": {"name": "coder",
+                                                                                     "architecture": "utility"}}
+    rows: list[dict[str, Any]] = []
+
+    def done(**kwargs) -> FullResult:
+        detail["outcome"] = kwargs["hold_reason"] or kwargs["gate"]
+        return FullResult(probability=None, path_score=None, finalists=rows, model=None, calls=0,
+                          seconds=round(time.perf_counter() - started, 3), classical=detail, **kwargs)
+
+    def hold(reason: str, why: str) -> FullResult:
+        return done(gate="hold", code=None, title=None, path=[], hold_reason=reason, reason=why)
+
+    try:
+        flow = F.run(description, searcher=searcher, search_k=k, data=data)
+    except F.FlowError as exc:
+        return hold("service_error", f"A step of the flow failed its check: {exc}. Held (fail closed).")
+    r = flow.retrieval
+    detail["specific_words"] = flow.words
+    detail["flow"] = {"trace": flow.trace,
+                      "retrievers": {n: [{"code": c, "score": round(s, 4)} for c, s in lst[:5]]
+                                     for n, lst in r.lists.items()},
+                      "fused": [c for c, _ in r.fused[:FLOW_SHOWN]], "ranked": []}
+    if r.errors:
+        failed = ", ".join(f"{name} ({kind})" for name, kind in sorted(r.errors.items()))
+        return hold("service_error", f"A retriever could not run: {failed}. Held (fail closed).")
+    if not r.fused:
+        return hold("no_match", "No NAICS industry's official text matches these words.")
+    if len(flow.words) < CLASSICAL_MIN_SPECIFIC_WORDS:
+        return hold("too_vague", f"Only {len(flow.words)} specific word{'' if len(flow.words) == 1 else 's'} "
+                    f"({', '.join(flow.words) or 'none'}); at least {CLASSICAL_MIN_SPECIFIC_WORDS} are needed.")
+    rank_of = {name: {c: n for n, (c, _s) in enumerate(lst, start=1)} for name, lst in r.lists.items()}
+    for x in flow.ranked[:FLOW_SHOWN]:
+        rows.append({"code": x.code, "title": data.industries[x.code].title, "p": round(x.p, 4), "fit": None,
+                     "path_score": None, "search_rank": rank_of.get("search", {}).get(x.code),
+                     "search_score": None, "source": "ranker", "index_score": None, "votes": []})
+        detail["flow"]["ranked"].append({"code": x.code, "title": data.industries[x.code].title, "p": round(x.p, 4),
+                                         "why": explain(x)})
+    d = flow.decision
+    detail["decision"] = {"candidate": d.code, "probability": round(d.probability, 4), "bar": d.bar,
+                          "features": d.features, "vetoed": None, "expected_utility": d.expected_utility}
+    title = data.industries[d.code].title
+    if d.act:
+        result = done(gate="auto_act", code=d.code, title=title, path=tree.path(d.code), hold_reason=None,
+                      reason=f"The ranker put {d.code} ({title}) first; the coder's P(right) {d.probability:.2f} "
+                      f"reaches the bar {d.bar}.")
+        result.probability = round(d.probability, 4)
+        return result
+    others = ", ".join(c["code"] for c in d.shortlist[1:4])
+    return hold("low_probability", f"The ranker's best candidate is {d.code} ({title}), but the coder's P(right) "
+                f"{d.probability:.2f} is under the bar {d.bar}; a person decides (next: {others}).")
 
 
 # ---- the learned decision (CLASSICAL_DECISION = 1): a utility-based agent's P(right) ------------------------
@@ -669,71 +753,6 @@ def expert_confidence(expert: str, rows: list[dict[str, Any]], branch: TreeVote 
     top = searched[0]["search_score"] if searched else 0.0
     second = searched[1]["search_score"] if len(searched) > 1 else 0.0
     return (top - second) / top if top > 0 else 0.0
-
-
-def _single_expert(expert, votes, rows, branch, span, theme, read, detail, data, tree, done, hold) -> FullResult:
-    bar = {"tree": CLASSICAL_TREE_ACT_PROBABILITY, "search": CLASSICAL_SEARCH_ACT_MARGIN}[expert]
-    code = votes[expert]
-    confidence = expert_confidence(expert, rows, branch)
-    measure = "path probability" if expert == "tree" else "score margin"
-    detail["single"] = {"expert": expert, "candidate": code, "confidence": round(confidence, 4), "bar": bar,
-                        "measure": measure}
-    if code is None:
-        return hold("no_match", f"The {expert} expert named no industry.")
-    if confidence < bar:
-        return hold("low_probability", f"The {expert} expert chose {code}, but its {measure} {confidence:.2f} is "
-                    f"under the bar {bar}.")
-    covered = theme_coverage(theme, code)
-    detail["theme"] = {"text": span, "words": theme, "coverage": None if covered is None else round(covered, 4)}
-    if covered is not None and covered < CLASSICAL_THEME_MIN_COVERAGE:
-        detail["vetoed_by"] = "theme"
-        return hold("misfit", f"The {expert} expert chose {code}, but its Census text has none of what the business "
-                    f"does (\"{span}\": {', '.join(theme)}).")
-    score, where, activity = exclusion_match(read, code, data)
-    if where is not None:
-        detail["exclusion"] = {"score": round(score, 4), "classified_in": where, "activity": activity}
-    if score >= CLASSICAL_EXCLUSION_VETO:
-        detail["vetoed_by"] = "exclusion"
-        return hold("misfit", f"The {expert} expert chose {code}, but the description matches what the Census says "
-                    "it is not.")
-    result = done(gate="auto_act", code=code, title=data.industries[code].title, path=tree.path(code),
-                  hold_reason=None, reason=f"The {expert} expert chose {code}; its {measure} {confidence:.2f} clears "
-                  f"the bar {bar}.")
-    return result
-
-
-def _act_on_decision(decision, votes, span, theme, detail, data, tree, done, hold) -> FullResult:
-    code, p = decision["candidate"], decision["probability"]
-    detail["exclusion"] = decision["exclusion"]
-    who = [e for e in EXPERTS if votes[e] == code]
-    named = ", ".join(f"{e} {votes[e] or 'abstained'}" for e in EXPERTS)
-    unanimous = len(set(votes.values())) == 1 and None not in votes.values()
-    if not unanimous and p < CLASSICAL_ACT_PROBABILITY:
-        return hold("no_consensus", f"The experts did not all agree ({named}), and the learned check gives {code} "
-                    f"P(right) {p:.2f}, under the bar {CLASSICAL_ACT_PROBABILITY}.")
-    if decision["vetoed"] == "theme":
-        detail["vetoed_by"] = "theme"
-        covered = theme_coverage(theme, code)
-        detail["theme"] = {"text": span, "words": theme, "coverage": None if covered is None else round(covered, 4)}
-        return hold("misfit", f"{code} clears the learned bar, but its Census text has none of what the business "
-                    f"does (\"{span}\": {', '.join(theme)}).")
-    if CLASSICAL_SOFTWARE_VETO and decision["features"].get("sw_mismatch"):
-        detail["vetoed_by"] = "software"
-        return hold("misfit", f"The description sells software, but {code} is the customers' industry, not a software "
-                    "one: a person decides which the business is.")
-    if decision["vetoed"] == "exclusion":
-        detail["vetoed_by"] = "exclusion"
-        return hold("misfit", f"{code} clears the learned bar, but the description matches what the Census says it "
-                    "is not.")
-    covered = theme_coverage(theme, code)
-    detail["theme"] = {"text": span, "words": theme, "coverage": None if covered is None else round(covered, 4)}
-    result = done(gate="auto_act", code=code, title=data.industries[code].title, path=tree.path(code),
-                  hold_reason=None,
-                  reason=(f"Search, the Census index, and the tree search all chose {code}." if unanimous
-                          else f"{' and '.join(who)} chose {code}; the learned check gives P(right) {p:.2f} "
-                          f"(bar {CLASSICAL_ACT_PROBABILITY})."))
-    result.probability = p
-    return result
 
 
 # ---- Live assist with Jev off --------------------------------------------------------------------
@@ -833,9 +852,12 @@ def _experts_picklist(votes: dict[str, str | None], tree: NaicsTree) -> dict[str
 
 def assess_classical(description: str, *, searcher: Searcher, data: SearchData | None = None,
                      tree: NaicsTree | None = None) -> AssistResult:
-    """Live assist with Jev off: classify_classical, read onto the assist's meter. No call, no key."""
+    """Live assist with Jev off: the panel's result, read onto the assist's meter by the assist agent (a model-based
+    reflex agent; agents/naics.py). No call, no key."""
+    from jev_naics.agents.naics import AssistAgent
+
     tree = tree or load_tree()
-    return classical_assist(classify_classical(description, searcher=searcher, data=data, tree=tree), tree)
+    return AssistAgent().program(classify_classical(description, searcher=searcher, data=data, tree=tree), tree)
 
 
 __all__ = ["EXPERTS", "Knowledge", "TreeVote", "assess_classical", "classical_assist", "classify_classical",

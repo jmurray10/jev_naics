@@ -26,10 +26,15 @@ the agent's safety comes from its design, and a model is one way, not the only w
 
 ## Jev on or off, and Run all
 
-Both tabs have a **Jev on / Jev off** toggle; it offers only the runs of that kind. With Jev off on Classify there are
-three: the **expert vote** (three classical experts and the learned check), the **classical tree walk** (the
-uniform-cost search alone), and **search only**. Each sits beside its Jev counterpart: search + tree fallback, search
-+ Jev pick, and Jev's tree walk. **Run all** runs all six on one description and lists them side by side, with how
+Both tabs have a **Jev on / Jev off** toggle; it offers only the runs of that kind. With Jev off, every run is a
+classical agent with its own PEAS spec (`backend/agents/classical/`), labelled by its architecture: on Classify the
+**panel · utility** (it consults the search, index, and tree-walk agents, then acts when they agree or the expected
+utility of acting beats holding), the **tree-walk agent · goal-based** (uniform-cost search alone), and the **search
+agent · simple reflex**; on Live assist the **assist agent · model-based reflex**. Each sits beside its Jev
+counterpart: search + tree fallback, search + Jev pick, and Jev's tree walk. A **"The classical agents (PEAS)"**
+panel lists every agent's goal, architecture, algorithm, performance measure, sensors, and actuators (and the
+tree-walk agent's search problem), from `GET /v1/agents`; the strip's Decide box names the agent that decided and,
+for the panel, EU(act) against EU(hold). **Run all** runs all six on one description and lists them side by side, with how
 many agree and how many of those needed no model.
 
 Run all follows the toggle: with Jev off it runs only the three no-model runs, so Jev is never called. A hold shows
@@ -59,6 +64,23 @@ Every result, on Classify and on Live assist, draws the loop as five boxes, fill
 A hold explains itself: the ✗ marks the exact check that stopped it, and the checks after it are greyed as not
 reached. With Jev on, the API does not report the order Jev's gates ran in, so a hold there marks only the gate
 that fired and claims nothing about the others.
+
+**Explain.** The strip's **Explain** button adds, to each box, what that part of a PEAS agent is and why it is code
+or the one swappable slot, and to each gate the failure it prevents ("a service error becomes a hold, not a
+guess"). The agents panel gives each agent's AIMA architecture in a sentence. The words are fixed copy
+(`frontend/js/glossary.js`); the numbers on the strip are still only the response's own.
+
+## The flow (Jev off, revision 2): agents as nodes
+
+**Flow · retrieve, rank, code** (`mode: "classical_flow"`) runs Jev off as a cooperative pipeline of agents, each
+its own PEAS spec, wired by `backend/agents/classical/pipeline.yaml`: the reader; four retrievers in parallel
+(search, the Census index, every industry's text by TF-IDF cosine, and its meaning by local static embeddings);
+fusion into one closed list; a learned ranker; and a coder that acts on its own learned confidence or holds with the
+ranker's shortlist. Its Decide box shows the ranker's top three and the coder's P(right) and expected utilities; a
+second view, **How the flow ranked the candidates**, lists each node with its time and the ranked candidates with
+the features that moved each. On the 33 examples it codes 26 right and none wrong (the panel 16, Jev 32). It is a
+comparison run: it still codes some descriptions that should be held, so the panel decides Jev off
+(docs/CLASSICAL_AGENTS_PEAS.md; CALIBRATION.md, "Revision 2, the dense retriever").
 
 ## Visual 2: how the tree search navigated (Jev off)
 
@@ -120,7 +142,8 @@ Every piece is a textbook algorithm from the course notes this project drew on (
 
 ## What it can and cannot do (measured)
 
-Measured on the dev sets the rules were set on (CALIBRATION.md, "Jev off" and "Jev off refinements"):
+This table is the panel, Jev off's decider; the flow's numbers are in the section above and in CALIBRATION.md,
+"Revision 2". Measured on the dev sets the rules were set on (CALIBRATION.md, "Jev off" and "Jev off refinements"):
 
 | | Jev off now | Jev off at first | With Jev (replayed) |
 |---|---|---|---|

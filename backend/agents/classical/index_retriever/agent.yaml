@@ -1,0 +1,20 @@
+# backend/agents/classical/index_retriever/agent.yaml: a retriever (revision 2). Spec: docs/CLASSICAL_AGENTS_PEAS.md.
+agent:
+  name: "index_retriever"
+  goal: "Put the correct industry in the candidates, from the Census index entries the description states."
+  architecture: "model-based-reflex"   # its model is the Census index (about 20,000 phrases)
+  performance:
+    metrics: ["recall@K of its list", "MRR"]
+    eval: "../../../../experiments/classical/retrieval.py"
+  environment:
+    type: "partially-observable, stochastic, episodic, static, discrete, single-agent"
+    source: "the Census NAICS 2022 index entries and titles, over all 1,012 industries"
+  sensors:
+    - {name: "read_description", type: "text", from: "the reader (with modern terms' Census wording)"}
+  actuators:
+    - {name: "propose_list", type: "deterministic", argument: "up to RETRIEVAL_DEPTH industries, by their best entry's coverage"}
+  judgment:
+    component: "retrieval"
+    decider: "classical"
+    algorithm: "index-entry coverage by IDF mass (phrase_score), over an inverted index of the entries"
+    thresholds: ["RETRIEVAL_DEPTH"]

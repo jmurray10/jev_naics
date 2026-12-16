@@ -181,6 +181,58 @@ CLASSICAL_EXPERT_WEIGHTS = {"search": 0.9697, "index": 0.0152, "tree": 0.0152}
 # picks' 0.16-0.82): keyword evidence cannot tell the customer from the activity. It is left as measured.
 CLASSICAL_EXCLUSION_VETO = 8.0
 
+# ---- Jev off, revision 2 (agents/retrieval.py): the retrievers and fusion, no model ----------------------
+# Measured 2026-12-15 on ExioNAICS tune (1,000 company descriptions, noisy labels; a code matching any label counts)
+# with experiments/classical/retrieval.py; dev, assist dev, and validation reported, not chosen on. The goal is
+# recall@K: the gold code in the closed list. Search's own 10 hold it on 53.5% of tune.
+# RETRIEVAL_DEPTH: how many industries each retriever returns. 50: the fused list is cut at RETRIEVAL_FUSED_K, so
+# a retriever's list deeper than that adds nothing.
+RETRIEVAL_DEPTH = 50
+# RETRIEVAL_NB_ALPHA: the Naive Bayes classifier's Laplace smoothing. MRR 0.266 / 0.281 / 0.286 / 0.276 / 0.256 at
+# 0.01 / 0.03 / 0.1 / 0.3 / 1.0. The classifier is not fused (it added about a point, within noise); it is kept as
+# a ranker feature for phase 2.
+RETRIEVAL_NB_ALPHA = 0.1
+# RETRIEVAL_BEAM_WIDTH: the hierarchy retriever's beam (local beam search down the tree). Measured and rejected for
+# fusion: recall@30 0.327 / 0.385 / 0.433 / 0.431 at width 10 / 20 / 50 / 100, against 0.689 for the vector
+# retriever (every industry scored, no tree), and adding it lowered the fused recall. Kept for comparison runs.
+RETRIEVAL_BEAM_WIDTH = 50
+# RETRIEVAL_RRF_C: reciprocal rank fusion's constant, 1 / (c + rank). Search + index + vector: recall@50 0.763 at
+# every c from 5 to 60, recall@30 0.714 throughout, MRR 0.334 / 0.332 / 0.329 / 0.329 / 0.328 at 5 / 10 / 20 /
+# 30 / 60. Flat; 10 sits mid-plateau.
+RETRIEVAL_RRF_C = 10
+# RETRIEVAL_FUSED_K: the closed candidate list's length. Search + index + vector at c = 10: recall 0.554 / 0.679 /
+# 0.714 / 0.741 / 0.763 at K 10 / 20 / 30 / 40 / 50 (any depth, all five retrievers: 0.825). 50 keeps the most; phase
+# 2 (the ranker) re-measures whether a shorter list ranks better.
+RETRIEVAL_FUSED_K = 50
+# RANKER_WEIGHTS (agents/ranker.py): the ranker's logistic-regression weights, one per ranker.FEATURES entry (L2 on
+# all but the bias). Refitted 2026-12-15 with the dense retriever in the fused list, on ExioNAICS tune (1,000 cases,
+# 50,000 candidate rows; label: the candidate matches one of the row's labels) by experiments/classical/ranker.py; L2
+# 1.0 has the lowest 5-fold CV log-loss (folds grouped by case; 0.07909 / 0.07907 / 0.07917 / 0.08063 at 0.1 / 1 /
+# 10 / 100). Pick accuracy (the first candidate is right), CV on tune 0.257 against the fused order's 0.254; validation
+# and dev: CALIBRATION.md, "Revision 2, the dense retriever".
+RANKER_WEIGHTS: dict[str, float] = {
+    "bias": -6.4417, "rr_fused": 0.1162, "rr_search": 0.5966, "rr_index": -0.2298, "rr_vector": 0.5546,
+    "rr_dense": 0.9097, "rel_search": -0.1078, "rel_index": 0.8401, "rel_vector": -0.0337, "rel_dense": 2.2202,
+    "retrievers": 0.9275, "classifier": 0.0876, "rr_classifier": 0.043, "sibling_contrast": 0.68, "group_mass": 1.3786,
+    "sector_mass": -0.0461, "theme_coverage": 0.4624, "exclusion": 0.2218,
+}
+
+# CODER_WEIGHTS and CODER_ACT_PROBABILITY (agents/coder.py): the coder's confidence model (a logistic regression
+# over agents.coder.CONFIDENCE_FEATURES) and its act bar. Refitted 2026-12-15 with the dense retriever by
+# experiments/classical/coder.py on ExioNAICS tune (1,000) and the dev sets (72 past the vagueness gate, weighted
+# CLASSICAL_DECISION_GOLD_WEIGHT); L2 0.1 by 5-fold CV log-loss (0.5391 / 0.539 / 0.541 / 0.5531 at 0.01 / 0.1 / 1 /
+# 10). The bar serves the comparison run (classical_flow), not Jev off's decision: at 0.5 the dev sets' cross-fitted
+# outcome is 45 right, 0 wrong codes, 5 must-hold cases coded; validation 765 coded, 425 label matches (56%), against
+# the panel's 438 and 212. Nothing is coded on dev only from 0.85 (13 right) (CALIBRATION.md, "Revision 2, the dense
+# retriever").
+CODER_WEIGHTS: dict[str, float] = {
+    "bias": -2.2588, "rank_logit": -3.5732, "margin": 0.1538, "share": 6.6049, "first_in": 0.3829,
+    "retrievers": -0.1166,
+    "theme_coverage": 0.5239, "exclusion": -0.2584, "words": -2.4405, "max_idf": -1.1427, "idf_mass": 2.2416,
+    "coverage": 2.4637, "entropy": -1.2625, "sectors": 0.5574,
+}
+CODER_ACT_PROBABILITY = 0.5
+
 # ---- Spelling (JEV-52): code corrects typed words before search; no model call ---------------------
 # A word that is not in the Census text is corrected to the Census word with the fewest edits (at most
 # SPELL_MAX_EDITS, Levenshtein), then the highest trigram similarity (at least SPELL_MIN_SIMILARITY).

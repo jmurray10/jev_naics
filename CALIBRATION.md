@@ -187,7 +187,14 @@ mostly confident (probability 0.77 to 1.00, fit 0.43 to 0.92), so no threshold r
 0.50**; they are now measured on the refine verify step, and the cost of tightening is quoted above. Not a claim that wrong
 codes are controlled by the gate: they are not.
 
-## Jev off (classical.py, 2026-12-14): three classical experts and a unanimous vote; no model
+## Jev off (classical.py, 2026-12-14): classical experts, no model
+
+In the order they were built, each measured before the next: the first version (below); on Live assist;
+refinements (reading, pick-lists); the theme check; the blind refine_v2 run; at scale on ExioNAICS (and three ideas
+spiked); the learned decision and the regression harness (rounds 1 and 2); round 3 (reading real text, the software
+question); single-expert runs and Run all; Run all on the 33 examples.
+
+### The first version: three classical experts and a unanimous vote
 
 | Constant | Value |
 |---|---|
@@ -409,7 +416,7 @@ digitizer, "app" as appliances); a list of common English words would stop that,
 this set, so it is recorded, not fixed. Where Jev's judgement matters most is exactly these: whether a business sells
 software or the service, and reading short and ordinary wording.
 
-## Jev off at scale (2026-12-14): ExioNAICS, and three more ideas from the course notes
+### Jev off at scale (2026-12-14): ExioNAICS, and three more ideas from the course notes
 
 Jev off makes no model call, so it can be evaluated on far more text than Jev: the public
 [ExioNAICS](https://huggingface.co/datasets/Yvnminc/ExioNAICS) dataset on Hugging Face (apache-2.0; 13,669 distinct
@@ -676,16 +683,174 @@ vote's candidate, or Jev's most probable finalist) was the gold code: the page n
 | Search + tree fallback | on | 32 | 0 | 0 | 0 | 1 | 33 |
 | Search + Jev pick | on | 32 | 0 | 0 | 0 | 1 | 33 |
 | Tree walk (Jev) | on | 29 | 0 | 1 | 2 | 1 | 175 |
-| Expert vote | off | 16 | 0 | 6 | 10 | 1 | 0 |
-| Tree walk (classical) | off | 0 | 0 | 22 | 10 | 1 | 0 |
-| Search only (classical) | off | 1 | 0 | 20 | 11 | 1 | 0 |
+| Panel (the expert vote) | off | 16 | 0 | 6 | 10 | 1 | 0 |
+| Flow (revision 2, comparison; with the dense retriever, 2026-12-15) | off | 26 | 0 | 3 | 3 | 1 | 0 |
+| Tree-walk agent, alone | off | 0 | 0 | 22 | 10 | 1 | 0 |
+| Search agent, alone | off | 1 | 0 | 20 | 11 | 1 | 0 |
 
-Search + Jev pick and search only read the same 10 candidates from the same code; only the decision differs. Search's
+With the dense retriever the flow codes none of the 33 wrong and holds the set's must-hold case; before it, it coded
+that case (20 right, 1 wrong). Search + Jev pick and the search agent alone read the same 10 candidates from the same code; only the decision differs. Search's
 top pick was already right 21 times, but its own confidence (the score margin), like the tree's path probability,
 does not separate right picks from wrong ones, so the only bar that keeps dev clean holds nearly everything. Jev's
 contribution is the calibrated judgment between candidates that are already in the closed list. The classical route
 to more of it is the same methodology, not a fix for these cases: a learned candidate ranker (a regression over each
 candidate's code-computed features), trained on tune, chosen on validation under the harness.
+
+### Revision 2, phase 1 (2026-12-15): the retrievers and the closed list (shadow)
+
+docs/CLASSICAL_AGENTS_PEAS.md, revision 2: retrieve, rank, decide. Phase 1 builds the retrievers
+(`agents/retrieval.py`) and measures **recall@K**, the share of cases whose gold code is in the top K; no decision
+changes. Chosen on ExioNAICS tune (1,000 rows; a code matching any label counts) with
+`experiments/classical/retrieval.py sweep` and `sweep2`; dev and assist dev reported; validation (5,000 rows) read once,
+after the constants were set (`report --validation`).
+
+| Constant | Value |
+|---|---|
+| `RETRIEVAL_DEPTH` | 50 |
+| `RETRIEVAL_NB_ALPHA` | 0.1 |
+| `RETRIEVAL_BEAM_WIDTH` | 50 |
+| `RETRIEVAL_RRF_C` | 10 |
+| `RETRIEVAL_FUSED_K` | 50 |
+
+Each retriever alone, recall@1 / @10 / @30 / @50 and MRR:
+
+| Retriever | Tune | Validation |
+|---|---|---|
+| search (Postgres, its own 10) | 0.195 / 0.535 / 0.535 / 0.535, MRR 0.297 | 0.217 / 0.553 / 0.553 / 0.553, MRR 0.315 |
+| index (entries, every industry) | 0.158 / 0.472 / 0.644 / 0.720, MRR 0.260 | 0.178 / 0.487 / 0.638 / 0.707, MRR 0.277 |
+| classifier (Naive Bayes, a = 0.1) | 0.182 / 0.513 / 0.643 / 0.706, MRR 0.286 | 0.194 / 0.517 / 0.653 / 0.711, MRR 0.300 |
+| vector (TF-IDF cosine, every industry) | 0.222 / 0.536 / 0.689 / 0.754, MRR 0.324 | 0.224 / 0.552 / 0.692 / 0.747, MRR 0.334 |
+| hierarchy (beam, width 50) | 0.091 / 0.292 / 0.433 / 0.491, MRR 0.155 | 0.095 / 0.301 / 0.431 / 0.494, MRR 0.160 |
+| **closed list: search + index + vector, RRF c = 10** | **0.219 / 0.554 / 0.714 / 0.763, MRR 0.332** | **0.240 / 0.578 / 0.705 / 0.756, MRR 0.350** |
+
+On dev (50) and assist dev (11) the closed list holds every gold code (search's 10 already did); no gold code in
+search's list is lost by fusion on any set. Of the 465 tune rows whose gold was not in search's 10, the closed list
+holds 228. The ceiling, every retriever at any depth: 0.825.
+
+What the measurements decided (agreed in review, 2026-12-15):
+
+- **The beam is rejected.** The design proposed local beam search down the tree; it is the weakest retriever, and
+  fused with the others it lowered recall (four retrievers with it: recall@30 0.687 against 0.704 without, c = 60).
+  The flat **vector** retriever, the alternative the design listed, scores every industry at once and is the best
+  single retriever. A step near the root that goes wrong costs the beam the answer; scoring every leaf cannot.
+- **The classifier is not fused.** Search + index + vector + classifier reaches recall@50 0.765 against 0.763
+  without it (c = 10), within noise; it stays as a ranker feature for phase 2.
+- **c and K.** Recall is flat in c (recall@30 0.714 and recall@50 0.763 at every c from 5 to 60); 10 is mid-plateau.
+  K = 50 keeps the most (recall 0.554 / 0.679 / 0.714 / 0.741 / 0.763 at K 10 / 20 / 30 / 40 / 50); phase 2
+  re-measures whether the ranker does better on a shorter list.
+
+Speed: under 50 ms per case for all five retrievers together (the index retriever is the slowest), no model, no
+database beyond search.
+
+### Revision 2, phase 2 (2026-12-15): the ranker (shadow)
+
+The ranker (`agents/ranker.py`) orders the closed list by P(right): a pointwise logistic regression over 16
+per-candidate features (the retrievers' reciprocal ranks and relative scores, how many proposed it, the classifier's
+relative log-probability and rank, sibling contrast within the industry group, group and sector mass of the fused
+score, theme coverage, the Census exclusion). Its measure is **pick accuracy**, the first candidate is a gold code.
+Trained on ExioNAICS tune only (`experiments/classical/ranker.py`; 50,000 candidate rows from 1,000 cases); L2 and
+the features chosen by 5-fold cross-validation grouped by case; validation compares designs once the weights were
+fixed, with a paired bootstrap (2,000 resamples); dev and assist dev are reported, never trained on; sealed is not
+read. `RANKER_WEIGHTS` in questions.py holds the fit (L2 1.0, the lowest CV log-loss).
+
+| Pick accuracy | Dev (50) | Tune (1,000; CV) | Validation (5,000) |
+|---|---|---|---|
+| revision 1's panel | 0.700 | 0.193 | 0.220 |
+| search's top hit | 0.660 | 0.195 | 0.217 |
+| the flat classifier alone (the single-agent alternative) | 0.660 | 0.182 | 0.194 |
+| the vector retriever's top hit | 0.700 | 0.222 | 0.224 |
+| the fused list's order (phase 1) | 0.680 | 0.219 | 0.240 |
+| **the ranker** | **0.740** | **0.229** | **0.253** |
+
+On validation the ranker beats the panel by +0.034 (95% interval +0.025 to +0.042), the flat classifier by +0.059
+(+0.049 to +0.069), and the fused order by +0.013 (+0.005 to +0.021). MRR 0.365 (fused order 0.350). Most of the
+gain over revision 1 is retrieval's (phase 1); the ranker's features add about a point. Its log-loss is far better
+than the fused order's alone (CV 0.0742 against 0.0801): its P(right) carries information the order does not, which
+the decision (phase 3) uses.
+
+Ablations (CV on tune, L2 1.0, pick accuracy; all features 0.229): without the retrievers' features 0.220, the
+classifier 0.227, group mass 0.228, revision 1's checks 0.227, sibling contrast 0.229. Two features proposed in the
+design were measured and dropped: **coverage** and **activity fit** (a sector-level Naive Bayes over the theme,
+trained on the Census text) changed nothing (0.229 without either) and activity fit's weight was -0.0003.
+
+**A signal learned from company text** (`experiments/classical/domain.py`, option 2 agreed in review): a sector-level
+Naive Bayes trained on the tune descriptions (alpha 0.3 by CV; nested cross-fitting, so no row's signal saw its own
+label). It names a labelled sector far more often than the Census-trained one (out of fold on tune 0.531 against
+0.372; validation 0.553), but as a ranker feature it adds little: nested CV on tune 0.236 against 0.229 (interval
+-0.003 to +0.017), validation 0.259 against 0.253 (+0.001 to +0.010; 80 cases gained, 51 lost). Not adopted: half a
+point does not pay for shipping a model fitted on third-party text (the elbow, not the minimum).
+
+Where the ranker still misses (tune): the gold is first in 232 cases, lower in the list in 531, not in it in 237. Of
+the 531, the pick is in another sector in 303, the same sector 60, the same subsector 66, the same industry group
+102; 250 of the 531 rows carry several labels, and about 30% of labels are wrong (JEV-57). For scale, Jev on the
+large split coded 57 to 60% with about half matching a label (E14).
+
+### Revision 2, phase 3 (2026-12-15): the coder and the flow (a comparison run, not the decider)
+
+The flow (`agents/pipeline.py`, nodes from `backend/agents/classical/pipeline.yaml`: reader, three retrievers in
+parallel, fusion, the ranker, the coder; each node's output checked before the next takes it) runs as
+`mode: "classical_flow"`. Revision 1's panel stays Jev off's decider. `experiments/classical/coder.py`.
+
+| Constant | Value |
+|---|---|
+| `CODER_ACT_PROBABILITY` | 0.5 |
+
+**The ranker's P is calibrated, but to the wrong thing for a decision.** On validation the ranker's P for its top
+candidate is well calibrated against label matches (expected calibration error 0.0125; Platt scaling a = 0.93,
+b = -0.015, a near no-op), but it never passes about 0.65 (the labels are noisy) and on the gold dev text it
+under-states badly (P 0.3 to 0.4: right 78%). Platt scaling on the 61 gold cases instead, leave-one-out: at the
+utility bar 0.6, 42 right and 8 wrong. P orders candidates well; it does not say when to act.
+
+**The coder's own confidence model** (a reject option): a logistic regression over 14 features of the top pick
+(the ranker's P, its margin and share, how many retrievers put it first, theme coverage, the exclusion) and of the
+text and list (specific words, rarest IDF, IDF mass, coverage of the top candidate, entropy of the ranker's P, sectors
+among the five best). Trained on tune (1,000) and the dev sets past the vagueness gate (72, weighted 3); L2 1.0 by
+5-fold CV log-loss (0.5155 / 0.5111 / 0.5092 / 0.5252 at 0.01 / 0.1 / 1 / 10). The specificity and ambiguity features
+were added after the first fit coded 4 dev must-hold cases at every bar under 0.775; with them, 2.
+
+| Decider | Dev right | Dev wrong | Dev must-hold coded | Validation coded | Label matches |
+|---|---|---|---|---|---|
+| revision 1's panel | 33 | 0 | 0 | 438 | 212 (48.4%) |
+| coder, bar 0.5 (cross-fitted on dev) | 35 | 0 | 2 | 566 | 311 (54.9%) |
+| coder, bar 0.775 (the lowest with nothing wrong on dev) | 15 | 0 | 0 | 44 | 25 |
+| panel or coder, hold on conflict, 0.775 | 33 | 0 | 0 | 445 | 216 |
+
+The two must-hold cases the coder codes: "We help businesses. Call us for more information." (as 561320, temporary
+help: P 0.71) and a confusable marketing pair from the assist dev set (541613: P 0.69). The panel held them only
+because its experts disagreed.
+
+**The codability agent, measured and not adopted** (`experiments/classical/codability.py`): an agent to judge whether
+the text can support a code at all (specificity, numbers and money, the theme's size, dispersion, confusability; a
+logistic regression trained on the dev sets and refine_shortmodern, must-hold as negatives, and tune as codable).
+Only 11 must-hold cases pass the vagueness gate (all 12 of refine_shortmodern's are stopped by it), too few to learn
+from: no bar kept the gold sets clean (at 0.5 it holds one of the two dev cases and lets the other through), and on
+validation it held 9 of 4,998. Not added to the flow; refine_v2, its planned blind check, was not read.
+
+### Revision 2, the dense retriever (2026-12-15): meaning, from local static embeddings
+
+The spike (docs/CLASSICAL_AGENTS_PEAS.md, "Spike: local dense vectors") chose Model2Vec potion-retrieval-32M (pinned
+in `jev_naics/vectors.py`; DATA.md). Built as the fourth retriever in the flow's parallel stage (`dense_retriever`),
+with two ranker features (`rr_dense`, `rel_dense`); the ranker and the coder refitted, every number re-measured. Tune
+to choose, validation reported, dev reported; sealed not read.
+
+| | Before (three lexical retrievers) | With the dense retriever |
+|---|---|---|
+| the dense retriever alone, recall@50 (validation) | – | 0.806 |
+| the closed list, recall@50 (validation) | 0.756 | **0.807** |
+| the closed list's own order, gold first (validation) | 0.240 | 0.271 |
+| the ranker, gold first: CV on tune | 0.229 | 0.257 |
+| the ranker, gold first: validation | 0.253 | **0.284** (panel 0.220; +0.054 to +0.075 over it) |
+| the ranker, gold first: dev (50) | 0.74 | **0.88** |
+| the coder at 0.5, dev sets (cross-fitted): right, wrong, must-hold coded | 35, 0, 2 | **45, 0, 5** |
+| the coder at 0.5, validation: coded, label matches | 566, 311 (55%) | **765, 425 (56%)** (panel: 438, 212) |
+| the 33 examples: right, wrong, held with the right pick | 20, 1, 6 | **26, 0, 3** (panel: 16, 0, 6) |
+
+The dense retriever reads what the lexical ones cannot (company wording against Census wording), and the gain shows
+at every stage. It also makes the ranker more confident on vague text: the coder now codes 5 of dev's must-hold cases
+at its bar (nothing on dev is coded wrong from 0.85, where it codes 13), so the panel stays Jev off's decider until
+the labelling loop teaches the coder when text cannot support a code. Speed: about 25 ms per description on a CPU
+(the industry matrix is built once per process). The constants `RETRIEVAL_RRF_C` and `RETRIEVAL_FUSED_K` were kept:
+their recall curves were flat (phase 1), and the closed list's recall at 50 with four retrievers is 0.807.
 
 ## The eval sets these thresholds are checked against
 

@@ -1,0 +1,21 @@
+# backend/agents/classical/ranker/agent.yaml: the ranker (revision 2). Spec: docs/CLASSICAL_AGENTS_PEAS.md.
+agent:
+  name: "ranker"
+  goal: "Order the closed candidate list so the correct industry is first."
+  architecture: "utility"   # scores each candidate by P(right): a learned utility over the candidates
+  performance:
+    metrics: ["pick accuracy (the first candidate is right)", "MRR"]
+    eval: "../../../../experiments/classical/ranker.py"
+  environment:
+    type: "partially-observable, stochastic, episodic, static, discrete, single-agent"
+    source: "the retrievers' lists fused (RETRIEVAL_FUSED_K long); the Census text; the classifier"
+  sensors:
+    - {name: "candidates", type: "codes", from: "fusion (reciprocal rank fusion of the four retrievers)"}
+    - {name: "theme", type: "text", from: "the reader (semantic roles)"}
+  actuators:
+    - {name: "rank", type: "deterministic", argument: "the candidates by P(right), with each one's largest contributions"}
+  judgment:
+    component: "ranking"
+    decider: "classical"
+    algorithm: "learning to rank, pointwise: logistic regression (L2, CV grouped by case) over 16 code-computed features"
+    thresholds: ["RANKER_WEIGHTS", "RETRIEVAL_FUSED_K", "RETRIEVAL_RRF_C", "RETRIEVAL_NB_ALPHA"]

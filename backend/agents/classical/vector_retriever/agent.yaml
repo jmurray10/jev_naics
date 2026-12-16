@@ -1,0 +1,20 @@
+# backend/agents/classical/vector_retriever/agent.yaml: a retriever (revision 2). Spec: docs/CLASSICAL_AGENTS_PEAS.md.
+agent:
+  name: "vector_retriever"
+  goal: "Put the correct industry in the candidates, by scoring every industry's Census text at once."
+  architecture: "model-based-reflex"   # its model: one TF-IDF vector per industry
+  performance:
+    metrics: ["recall@K of its list", "MRR"]
+    eval: "../../../../experiments/classical/retrieval.py"
+  environment:
+    type: "partially-observable, stochastic, episodic, static, discrete, single-agent"
+    source: "TF-IDF vectors of each industry's Census text (title, description, examples, index entries)"
+  sensors:
+    - {name: "read_description", type: "text", from: "the reader (with modern terms' Census wording)"}
+  actuators:
+    - {name: "propose_list", type: "deterministic", argument: "up to RETRIEVAL_DEPTH industries, by cosine"}
+  judgment:
+    component: "retrieval"
+    decider: "classical"
+    algorithm: "vector-space retrieval (Rocchio): cosine against every industry, exhaustive; replaced the tree's beam search, measured weaker"
+    thresholds: ["RETRIEVAL_DEPTH"]

@@ -18,7 +18,11 @@ backend/tests
 test_data/
 experiments/
 .playwright-mcp/
-.pytest_cache/
+**/.pytest_cache/
+**/.ruff_cache/
+**/*.py[cod]
+**/.DS_Store
+**/node_modules/
 **/*.csv
 *.pem
 *.key

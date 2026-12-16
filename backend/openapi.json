@@ -1,6 +1,190 @@
 {
  "components": {
   "schemas": {
+   "AgentOut": {
+    "description": "The classical agent that decided (its PEAS spec: GET /v1/agents).",
+    "examples": [
+     {
+      "architecture": "goal-based",
+      "name": "tree_walk"
+     }
+    ],
+    "properties": {
+     "architecture": {
+      "description": "AIMA's: simple-reflex, model-based-reflex, goal-based, utility, learning.",
+      "title": "Architecture",
+      "type": "string"
+     },
+     "name": {
+      "description": "panel, search, tree_walk, ...",
+      "title": "Name",
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "architecture"
+    ],
+    "title": "AgentOut",
+    "type": "object"
+   },
+   "AgentSpecOut": {
+    "description": "A classical agent's PEAS spec, as its backend/agents/classical/<name>/agent.yaml declares it.",
+    "examples": [
+     {
+      "actuators": [
+       {
+        "name": "propose"
+       },
+       {
+        "name": "hold",
+        "type": "escalation"
+       }
+      ],
+      "algorithm": "uniform-cost search (best-first on path cost; AIMA 3.4.2)",
+      "architecture": "goal-based",
+      "environment": {
+       "type": "fully observable, deterministic, sequential, static, discrete"
+      },
+      "goal": "Reach the industry (a leaf of the NAICS tree) by the most probable path.",
+      "group": "panel",
+      "name": "tree_walk",
+      "performance": {
+       "eval": "evals/full_naics.json",
+       "metrics": [
+        "the goal it reaches is the gold industry"
+       ]
+      },
+      "problem": {
+       "goal_test": "the node is an industry (a leaf)",
+       "states": "NAICS nodes"
+      },
+      "sensors": [
+       {
+        "name": "read_description",
+        "type": "text"
+       }
+      ],
+      "thresholds": [
+       "CLASSICAL_TREE_ACT_PROBABILITY"
+      ]
+     }
+    ],
+    "properties": {
+     "actuators": {
+      "description": "What it can do: propose, emit a code, hold, ...",
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Actuators",
+      "type": "array"
+     },
+     "algorithm": {
+      "description": "How it decides.",
+      "title": "Algorithm",
+      "type": "string"
+     },
+     "architecture": {
+      "description": "AIMA's agent architecture.",
+      "title": "Architecture",
+      "type": "string"
+     },
+     "environment": {
+      "additionalProperties": true,
+      "description": "Its task environment: classification and data source.",
+      "title": "Environment",
+      "type": "object"
+     },
+     "goal": {
+      "description": "What the agent is for, in one sentence.",
+      "title": "Goal",
+      "type": "string"
+     },
+     "group": {
+      "description": "panel: revision 1, Jev off's decider (mode classical). flow: revision 2, a node of backend/agents/classical/pipeline.yaml (mode classical_flow, a comparison run).",
+      "enum": [
+       "panel",
+       "flow"
+      ],
+      "title": "Group",
+      "type": "string"
+     },
+     "model": {
+      "description": "Always null: classical agents call no model.",
+      "title": "Model",
+      "type": "null"
+     },
+     "name": {
+      "description": "The agent's name (its config directory).",
+      "title": "Name",
+      "type": "string"
+     },
+     "parts": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "The learning agent's four parts.",
+      "title": "Parts"
+     },
+     "performance": {
+      "additionalProperties": true,
+      "description": "Its own performance measure, and the eval it is measured on.",
+      "title": "Performance",
+      "type": "object"
+     },
+     "problem": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Goal-based agents: the formal search problem.",
+      "title": "Problem"
+     },
+     "sensors": {
+      "description": "What it perceives: name, type, and where from.",
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Sensors",
+      "type": "array"
+     },
+     "thresholds": {
+      "description": "The questions.py bars it uses (values: CALIBRATION.md).",
+      "items": {
+       "type": "string"
+      },
+      "title": "Thresholds",
+      "type": "array"
+     }
+    },
+    "required": [
+     "name",
+     "goal",
+     "architecture",
+     "algorithm",
+     "performance",
+     "environment",
+     "sensors",
+     "actuators",
+     "thresholds",
+     "group"
+    ],
+    "title": "AgentSpecOut",
+    "type": "object"
+   },
    "AskedOut": {
     "description": "One node asked at a level: its children were the options.",
     "properties": {
@@ -812,6 +996,17 @@
    "ClassicalOut": {
     "description": "Jev off: what each classical expert named, and the numbers behind the vote. No model ran.",
     "properties": {
+     "agent": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/AgentOut"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "The classical agent that decided (null on a hold before any agent was consulted)."
+     },
      "decision": {
       "anyOf": [
        {
@@ -833,6 +1028,17 @@
        }
       ],
       "description": "On agreement: the agreed industry's closest Census exclusion."
+     },
+     "flow": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/FlowOut"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "classical_flow (revision 2): the flow's nodes, each retriever's candidates, and the ranker's order. Null for the revision 1 runs."
      },
      "min_specific_words": {
       "anyOf": [
@@ -1012,6 +1218,7 @@
        "full",
        "tree",
        "classical",
+       "classical_flow",
        "classical_tree",
        "classical_search"
       ],
@@ -1146,6 +1353,7 @@
        "full",
        "tree",
        "classical",
+       "classical_flow",
        "classical_tree",
        "classical_search"
       ],
@@ -1522,12 +1730,12 @@
     "description": "Jev off's learned check: a logistic regression on features code computed (classical.decide), its weights\nlearned on the evals. Code acts when all three experts agree, or when P(right) clears the bar; the fit checks\nstill apply. No model call: the probability is arithmetic over these features.",
     "properties": {
      "bar": {
-      "description": "CLASSICAL_ACT_PROBABILITY: P must reach it when the experts do not all agree.",
+      "description": "The panel: CLASSICAL_ACT_PROBABILITY, which P must reach when the experts do not all agree. The coder: CODER_ACT_PROBABILITY.",
       "title": "Bar",
       "type": "number"
      },
      "candidate": {
-      "description": "The code two or more experts named, else search's top.",
+      "description": "The panel: the code two or more experts named, else search's top. classical_flow's coder: the ranker's best candidate.",
       "title": "Candidate",
       "type": "string"
      },
@@ -1542,11 +1750,26 @@
       ],
       "description": "The candidate's closest Census exclusion."
      },
+     "expected_utility": {
+      "anyOf": [
+       {
+        "additionalProperties": {
+         "type": "number"
+        },
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "EU(act) and EU(hold) for the candidate, with U(right) = 1, U(hold) = 0, and U(wrong) derived from the bar (-bar / (1 - bar)): acting when EU(act) >= EU(hold) is acting at P(right) >= the bar.",
+      "title": "Expected Utility"
+     },
      "features": {
       "additionalProperties": {
        "type": "number"
       },
-      "description": "The features the regression read (classical.DECISION_FEATURES).",
+      "description": "The features the regression read (the panel: classical.DECISION_FEATURES; the coder: agents.coder.CONFIDENCE_FEATURES).",
       "title": "Features",
       "type": "object"
      },
@@ -1822,7 +2045,8 @@
        {
         "enum": [
          "search",
-         "tree"
+         "tree",
+         "ranker"
         ],
         "type": "string"
        },
@@ -1830,7 +2054,7 @@
         "type": "null"
        }
       ],
-      "description": "hybrid fallback: where the candidate came from (tree: a walk finalist search never returned; it has no search rank or score).",
+      "description": "hybrid fallback: where the candidate came from (tree: a walk finalist search never returned; it has no search rank or score). classical_flow: ranker (the candidate's place in the ranker's order; `p` is its P(right)).",
       "title": "Source"
      },
      "title": {
@@ -2027,6 +2251,168 @@
      "config_version"
     ],
     "title": "FinalizeOut",
+    "type": "object"
+   },
+   "FlowCandidateOut": {
+    "description": "A candidate one retriever proposed, with that retriever's own score.",
+    "properties": {
+     "code": {
+      "description": "The NAICS 2022 industry.",
+      "title": "Code",
+      "type": "string"
+     },
+     "score": {
+      "description": "The retriever's score: full-text rank, index coverage, or cosine.",
+      "title": "Score",
+      "type": "number"
+     }
+    },
+    "required": [
+     "code",
+     "score"
+    ],
+    "title": "FlowCandidateOut",
+    "type": "object"
+   },
+   "FlowContributionOut": {
+    "description": "One feature's push on a ranked candidate's score (weight times value).",
+    "properties": {
+     "contribution": {
+      "description": "Its weight times its value, on the log-odds scale.",
+      "title": "Contribution",
+      "type": "number"
+     },
+     "feature": {
+      "description": "The ranker feature (agents/ranker.FEATURES).",
+      "title": "Feature",
+      "type": "string"
+     }
+    },
+    "required": [
+     "feature",
+     "contribution"
+    ],
+    "title": "FlowContributionOut",
+    "type": "object"
+   },
+   "FlowOut": {
+    "description": "Jev off's flow, revision 2: four retrievers in parallel, fusion, the ranker, the coder. No model ran.",
+    "properties": {
+     "fused": {
+      "description": "The closed candidate list's first ten, in fusion order.",
+      "items": {
+       "type": "string"
+      },
+      "title": "Fused",
+      "type": "array"
+     },
+     "ranked": {
+      "description": "The candidates in the ranker's order (first ten).",
+      "items": {
+       "$ref": "#/components/schemas/FlowRankedOut"
+      },
+      "title": "Ranked",
+      "type": "array"
+     },
+     "retrievers": {
+      "additionalProperties": {
+       "items": {
+        "$ref": "#/components/schemas/FlowCandidateOut"
+       },
+       "type": "array"
+      },
+      "description": "Each retriever's top five.",
+      "title": "Retrievers",
+      "type": "object"
+     },
+     "trace": {
+      "description": "Each node in order, with the agents it ran and its time.",
+      "items": {
+       "$ref": "#/components/schemas/FlowStepOut"
+      },
+      "title": "Trace",
+      "type": "array"
+     }
+    },
+    "required": [
+     "trace",
+     "retrievers",
+     "fused",
+     "ranked"
+    ],
+    "title": "FlowOut",
+    "type": "object"
+   },
+   "FlowRankedOut": {
+    "description": "A candidate as the ranker ordered it.",
+    "properties": {
+     "code": {
+      "description": "The NAICS 2022 industry.",
+      "title": "Code",
+      "type": "string"
+     },
+     "p": {
+      "description": "The ranker's P(right) for it.",
+      "title": "P",
+      "type": "number"
+     },
+     "title": {
+      "description": "Its official title.",
+      "title": "Title",
+      "type": "string"
+     },
+     "why": {
+      "description": "The features that moved its score most.",
+      "items": {
+       "$ref": "#/components/schemas/FlowContributionOut"
+      },
+      "title": "Why",
+      "type": "array"
+     }
+    },
+    "required": [
+     "code",
+     "title",
+     "p",
+     "why"
+    ],
+    "title": "FlowRankedOut",
+    "type": "object"
+   },
+   "FlowStepOut": {
+    "description": "One node of Jev off's flow (backend/agents/classical/pipeline.yaml), as it ran.",
+    "properties": {
+     "agents": {
+      "description": "The agents the node ran (their PEAS specs: GET /v1/agents).",
+      "items": {
+       "type": "string"
+      },
+      "title": "Agents",
+      "type": "array"
+     },
+     "kind": {
+      "description": "sensor, parallel (several agents at once), component, or agent.",
+      "title": "Kind",
+      "type": "string"
+     },
+     "ms": {
+      "description": "How long the node took, in milliseconds.",
+      "title": "Ms",
+      "type": "number"
+     },
+     "node": {
+      "description": "reader, retrieve, fusion, ranker, or coder.",
+      "title": "Node",
+      "type": "string"
+     }
+    },
+    "required": [
+     "node",
+     "kind",
+     "agents",
+     "ms"
+    ],
+    "title": "FlowStepOut",
     "type": "object"
    },
    "FullTextHitOut": {
@@ -3302,6 +3688,38 @@
  },
  "openapi": "3.1.0",
  "paths": {
+  "/agents": {
+   "get": {
+    "deprecated": true,
+    "description": "Jev off is a set of classical agents (no model). Revision 1 (`group: panel`, Jev off's decider): the panel (utility-based coordinator), the search agent (simple reflex), the index agent (model-based reflex), the tree-walk agent (goal-based: uniform-cost search), the assist agent, and the offline learning agent. Revision 2 (`group: flow`, the classical_flow comparison run): the nodes of `backend/agents/classical/pipeline.yaml`, four retrievers, the ranker, and the coder. Each is declared by a PEAS config, `backend/agents/classical/<name>/agent.yaml`; design and justification: docs/CLASSICAL_AGENTS_PEAS.md. **No model call, no cost.**",
+    "operationId": "legacy_listAgents",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/AgentSpecOut"
+         },
+         "title": "Response Legacy Listagents",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Each agent's PEAS spec, coordinator first."
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "The classical agents (Jev off)",
+    "tags": [
+     "agents"
+    ]
+   }
+  },
   "/classify": {
    "post": {
     "deprecated": true,
@@ -3759,6 +4177,37 @@
     "summary": "Look up a NAICS code",
     "tags": [
      "naics"
+    ]
+   }
+  },
+  "/v1/agents": {
+   "get": {
+    "description": "Jev off is a set of classical agents (no model). Revision 1 (`group: panel`, Jev off's decider): the panel (utility-based coordinator), the search agent (simple reflex), the index agent (model-based reflex), the tree-walk agent (goal-based: uniform-cost search), the assist agent, and the offline learning agent. Revision 2 (`group: flow`, the classical_flow comparison run): the nodes of `backend/agents/classical/pipeline.yaml`, four retrievers, the ranker, and the coder. Each is declared by a PEAS config, `backend/agents/classical/<name>/agent.yaml`; design and justification: docs/CLASSICAL_AGENTS_PEAS.md. **No model call, no cost.**",
+    "operationId": "listAgents",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/AgentSpecOut"
+         },
+         "title": "Response Listagents",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Each agent's PEAS spec, coordinator first."
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "The classical agents (Jev off)",
+    "tags": [
+     "agents"
     ]
    }
   },
@@ -4846,6 +5295,10 @@
   {
    "description": "The official NAICS 2022 text: full-text search, or look up a code. No model call.",
    "name": "naics"
+  },
+  {
+   "description": "Jev off's classical agents and their PEAS specs. No model call.",
+   "name": "agents"
   },
   {
    "description": "Health and the eval descriptions. No model call.",

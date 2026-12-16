@@ -34,7 +34,8 @@ credential (`repositoryCredentials`, a Secrets Manager secret holding a GitHub t
 `read:packages` only), or mirror the images into ECR.
 
 The api image runs as an unprivileged user (uid 10001), listens on port **8095** (fixed), and
-carries the generated NAICS data — no Census spreadsheets, no `.env`, no key. The same image runs
+carries the generated NAICS data — no Census spreadsheets, no `.env`, no key — and Jev off's static embeddings
+(about 130 MB, fetched at build at a pinned revision; building the image needs network access to Hugging Face). The same image runs
 the database build: its command `python -m jev_naics.db_cli build` instead of the default
 `python -m jev_naics --serve`.
 
@@ -90,6 +91,7 @@ The complete list (SECURITY.md has the same table for the backend; keep them in 
 | `NAICS_WEB_ORIGIN` | api | the web page's origin, e.g. `https://naics.example.com` — the one CORS-allowed origin | no |
 | `NAICS_LOG_LEVEL` | migrate, api | `INFO` (default); `DEBUG`, `WARNING`, or `ERROR`. Anything else refuses to start | no |
 | `JEV_DECIDER` | api | **unset** (live with the key). Never `replay` or `record*` in production | no |
+| `NAICS_VECTORS_DIR` | api | **unset**: the image carries the pinned vectors at `/app/models/potion-retrieval-32M` (fetched at build) | no |
 | `NAICS_API_UPSTREAM` | web | **unset** unless the page should reach the API through the web container (Compose sets `http://api:8095`). With it, nginx forwards `/v1/`, `/docs` and `/openapi.json` there and `NAICS_API_ORIGIN` is the page's own origin | no |
 | `NAICS_API_KEY` | web | with `NAICS_API_UPSTREAM`: one of the API's `NAICS_API_KEYS`, added by nginx on the server side. Anyone who can reach the page can use the API through it | **yes**: Secrets Manager |
 | `NAICS_API_ORIGIN` | web | **must be set in production** — the image's own default (`ENV NAICS_API_ORIGIN=http://127.0.0.1:8095`, frontend/Dockerfile) is the local-POC API, and the container still starts on it (a valid origin, just the wrong one), so an omitted variable fails silently: the page loads but every call goes to `127.0.0.1:8095` in the browser, not the real API. Set it to the API's origin as browsers reach it, e.g. `https://naics-api.example.com` | no |

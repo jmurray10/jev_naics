@@ -122,6 +122,7 @@ app = FastAPI(
         {"name": "classify", "description": "Description in, NAICS code or a hold out (costs TypeSafe credits)."},
         {"name": "naics", "description": "The official NAICS 2022 text: full-text search, or look up a code. "
                                          "No model call."},
+        {"name": "agents", "description": "Jev off's classical agents and their PEAS specs. No model call."},
         {"name": "service", "description": "Health and the eval descriptions. No model call."},
     ],
 )
@@ -210,7 +211,8 @@ class ClassifyIn(BaseModel):
     """A description of what the business does."""
 
     description: str = Field(max_length=4000, description="The description of operations. Must not be blank.")
-    mode: Literal["hybrid", "search", "full", "tree", "classical", "classical_tree", "classical_search"] = Field(
+    mode: Literal["hybrid", "search", "full", "tree", "classical", "classical_flow", "classical_tree",
+                  "classical_search"] = Field(
         default="hybrid", description="hybrid: search first; only when search holds because the right industry may "
         "be missing, the tree walk adds its finalists and Jev picks once over both (1 call, about 7 on a "
         "fallback). search: full-text search, then Jev picks among the results (one call). full: walk all of "
@@ -285,9 +287,10 @@ class FinalistOut(BaseModel):
                             "between (one search result) or the pick was malformed.")
     path_score: float | None = Field(default=None, description="full: its path score from the walk.")
     search_rank: int | None = Field(default=None, description="search: its place in the results (1 = best).")
-    source: Literal["search", "tree"] | None = Field(
+    source: Literal["search", "tree", "ranker"] | None = Field(
         default=None, description="hybrid fallback: where the candidate came from (tree: a walk finalist search "
-        "never returned; it has no search rank or score).")
+        "never returned; it has no search rank or score). classical_flow: ranker (the candidate's place in the "
+        "ranker's order; `p` is its P(right)).")
     search_score: float | None = Field(default=None, description="search: its full-text score.")
     fit: float | None = Field(description="Probability this industry describes the business.")
     index_score: float | None = Field(default=None, description="classical: how fully the description holds its "
@@ -325,17 +328,61 @@ class SingleOut(BaseModel):
     measure: str = Field(description="What the confidence is.")
 
 
+class AgentOut(BaseModel):
+    """The classical agent that decided (its PEAS spec: GET /v1/agents)."""
+
+    name: str = Field(description="panel, search, tree_walk, ...")
+    architecture: str = Field(description="AIMA's: simple-reflex, model-based-reflex, goal-based, utility, learning.")
+    model_config = ConfigDict(json_schema_extra={"examples": [{"name": "tree_walk", "architecture": "goal-based"}]})
+
+
+class AgentSpecOut(BaseModel):
+    """A classical agent's PEAS spec, as its backend/agents/classical/<name>/agent.yaml declares it."""
+
+    name: str = Field(description="The agent's name (its config directory).")
+    goal: str = Field(description="What the agent is for, in one sentence.")
+    architecture: str = Field(description="AIMA's agent architecture.")
+    algorithm: str = Field(description="How it decides.")
+    performance: dict[str, Any] = Field(description="Its own performance measure, and the eval it is measured on.")
+    environment: dict[str, Any] = Field(description="Its task environment: classification and data source.")
+    sensors: list[dict[str, Any]] = Field(description="What it perceives: name, type, and where from.")
+    actuators: list[dict[str, Any]] = Field(description="What it can do: propose, emit a code, hold, ...")
+    thresholds: list[str] = Field(description="The questions.py bars it uses (values: CALIBRATION.md).")
+    problem: dict[str, Any] | None = Field(default=None, description="Goal-based agents: the formal search problem.")
+    parts: dict[str, Any] | None = Field(default=None, description="The learning agent's four parts.")
+    group: Literal["panel", "flow"] = Field(description="panel: revision 1, Jev off's decider (mode classical). flow: "
+                                            "revision 2, a node of backend/agents/classical/pipeline.yaml "
+                                            "(mode classical_flow, a comparison run).")
+    model: None = Field(default=None, description="Always null: classical agents call no model.")
+    model_config = ConfigDict(json_schema_extra={"examples": [{
+        "name": "tree_walk", "goal": "Reach the industry (a leaf of the NAICS tree) by the most probable path.",
+        "architecture": "goal-based", "algorithm": "uniform-cost search (best-first on path cost; AIMA 3.4.2)",
+        "performance": {"metrics": ["the goal it reaches is the gold industry"], "eval": "evals/full_naics.json"},
+        "environment": {"type": "fully observable, deterministic, sequential, static, discrete"},
+        "sensors": [{"name": "read_description", "type": "text"}],
+        "actuators": [{"name": "propose"}, {"name": "hold", "type": "escalation"}],
+        "thresholds": ["CLASSICAL_TREE_ACT_PROBABILITY"],
+        "problem": {"states": "NAICS nodes", "goal_test": "the node is an industry (a leaf)"}, "parts": None,
+        "group": "panel", "model": None}]})
+
+
 class DecisionOut(BaseModel):
     """Jev off's learned check: a logistic regression on features code computed (classical.decide), its weights
     learned on the evals. Code acts when all three experts agree, or when P(right) clears the bar; the fit checks
     still apply. No model call: the probability is arithmetic over these features."""
 
-    candidate: str = Field(description="The code two or more experts named, else search's top.")
+    candidate: str = Field(description="The panel: the code two or more experts named, else search's top. "
+                           "classical_flow's coder: the ranker's best candidate.")
     probability: float = Field(description="P(right) for the candidate, from the learned weights.")
-    bar: float = Field(description="CLASSICAL_ACT_PROBABILITY: P must reach it when the experts do not all agree.")
-    features: dict[str, float] = Field(description="The features the regression read (classical.DECISION_FEATURES).")
+    bar: float = Field(description="The panel: CLASSICAL_ACT_PROBABILITY, which P must reach when the experts do not "
+                       "all agree. The coder: CODER_ACT_PROBABILITY.")
+    features: dict[str, float] = Field(description="The features the regression read (the panel: "
+                                       "classical.DECISION_FEATURES; the coder: agents.coder.CONFIDENCE_FEATURES).")
     vetoed: Literal["theme", "exclusion"] | None = Field(description="A fit check that would hold the candidate.")
     exclusion: ExclusionOut | None = Field(default=None, description="The candidate's closest Census exclusion.")
+    expected_utility: dict[str, float] | None = Field(default=None, description=(
+        "EU(act) and EU(hold) for the candidate, with U(right) = 1, U(hold) = 0, and U(wrong) derived from the bar "
+        "(-bar / (1 - bar)): acting when EU(act) >= EU(hold) is acting at P(right) >= the bar."))
 
 
 class ThemeOut(BaseModel):
@@ -382,6 +429,47 @@ class TreeSearchOut(BaseModel):
     levels: list[TreeSearchLevelOut] = Field(description="Sector to industry.")
 
 
+class FlowStepOut(BaseModel):
+    """One node of Jev off's flow (backend/agents/classical/pipeline.yaml), as it ran."""
+
+    node: str = Field(description="reader, retrieve, fusion, ranker, or coder.")
+    kind: str = Field(description="sensor, parallel (several agents at once), component, or agent.")
+    agents: list[str] = Field(description="The agents the node ran (their PEAS specs: GET /v1/agents).")
+    ms: float = Field(description="How long the node took, in milliseconds.")
+
+
+class FlowCandidateOut(BaseModel):
+    """A candidate one retriever proposed, with that retriever's own score."""
+
+    code: str = Field(description="The NAICS 2022 industry.")
+    score: float = Field(description="The retriever's score: full-text rank, index coverage, or cosine.")
+
+
+class FlowContributionOut(BaseModel):
+    """One feature's push on a ranked candidate's score (weight times value)."""
+
+    feature: str = Field(description="The ranker feature (agents/ranker.FEATURES).")
+    contribution: float = Field(description="Its weight times its value, on the log-odds scale.")
+
+
+class FlowRankedOut(BaseModel):
+    """A candidate as the ranker ordered it."""
+
+    code: str = Field(description="The NAICS 2022 industry.")
+    title: str = Field(description="Its official title.")
+    p: float = Field(description="The ranker's P(right) for it.")
+    why: list[FlowContributionOut] = Field(description="The features that moved its score most.")
+
+
+class FlowOut(BaseModel):
+    """Jev off's flow, revision 2: four retrievers in parallel, fusion, the ranker, the coder. No model ran."""
+
+    trace: list[FlowStepOut] = Field(description="Each node in order, with the agents it ran and its time.")
+    retrievers: dict[str, list[FlowCandidateOut]] = Field(description="Each retriever's top five.")
+    fused: list[str] = Field(description="The closed candidate list's first ten, in fusion order.")
+    ranked: list[FlowRankedOut] = Field(description="The candidates in the ranker's order (first ten).")
+
+
 class ClassicalOut(BaseModel):
     """Jev off: what each classical expert named, and the numbers behind the vote. No model ran."""
 
@@ -407,6 +495,10 @@ class ClassicalOut(BaseModel):
                                          "enough specific words to reach it).")
     single: SingleOut | None = Field(default=None, description="classical_tree and classical_search: the one expert "
                                      "that decided, its confidence, and its bar.")
+    agent: AgentOut | None = Field(default=None, description="The classical agent that decided (null on a hold "
+                                   "before any agent was consulted).")
+    flow: FlowOut | None = Field(default=None, description="classical_flow (revision 2): the flow's nodes, each "
+                                 "retriever's candidates, and the ranker's order. Null for the revision 1 runs.")
     readings: list[ReadingOut] = Field(default_factory=list, description="Words the Census text lacks, read as the "
                                        "Census words they abbreviate; every expert read them.")
 
@@ -414,7 +506,8 @@ class ClassicalOut(BaseModel):
 class ClassifyOut(BaseModel):
     """The result: a NAICS code, or a hold, and how Jev got there."""
 
-    mode: Literal["hybrid", "search", "full", "tree", "classical", "classical_tree", "classical_search"] = Field(
+    mode: Literal["hybrid", "search", "full", "tree", "classical", "classical_flow", "classical_tree",
+                  "classical_search"] = Field(
         description="Which classifier ran: echoes what was sent (full and tree are the same walk).")
     gate: Literal["auto_act", "hold"] = Field(description="auto_act: code emitted. hold: a person decides.")
     code: str | None = Field(description="The NAICS 2022 code; null on a hold.")
@@ -1171,6 +1264,32 @@ CODE = PathParam(description="A NAICS 2022 code (2 to 6 digits, or a range secto
 
 
 @router.get(
+    "/agents", dependencies=_PROTECTED, response_model=list[AgentSpecOut], tags=["agents"],
+    summary="The classical agents (Jev off)", response_description="Each agent's PEAS spec, coordinator first.",
+    description=(
+        "Jev off is a set of classical agents (no model). Revision 1 (`group: panel`, Jev off's decider): the panel "
+        "(utility-based coordinator), the search agent (simple reflex), the index agent (model-based reflex), the "
+        "tree-walk agent (goal-based: uniform-cost search), the assist agent, and the offline learning agent. "
+        "Revision 2 (`group: flow`, the classical_flow comparison run): the nodes of "
+        "`backend/agents/classical/pipeline.yaml`, four retrievers, the ranker, and the coder. Each is declared by a "
+        "PEAS config, "
+        "`backend/agents/classical/<name>/agent.yaml`; design and justification: docs/CLASSICAL_AGENTS_PEAS.md. "
+        "**No model call, no cost.**"
+    ),
+)
+def list_agents() -> list[dict[str, Any]]:
+    from jev_naics.agents.peas import list_classical_agents
+    from jev_naics.agents.pipeline import load_pipeline
+
+    flow = {a for node in load_pipeline() for a in node.agents}
+    return [{"name": s.name, "group": "flow" if s.name in flow else "panel", "goal": s.goal,
+             "architecture": s.architecture, "algorithm": s.algorithm,
+             "performance": s.performance, "environment": s.environment, "sensors": s.sensors,
+             "actuators": s.actuators, "thresholds": list(s.thresholds), "problem": s.problem, "parts": s.parts,
+             "model": None} for s in list_classical_agents()]
+
+
+@router.get(
     "/naics/search", dependencies=_PROTECTED, response_model=SearchOut,
     responses={**_AUTH_ERRORS, 422: _err("q is blank or too long, or limit is outside 1-50."),
                503: _err("The search database is not configured or not reachable, or service authentication "
@@ -1312,6 +1431,7 @@ def health(response: Response) -> dict:
 # function name, via generate_unique_id_function on both includes.
 _OPERATION_IDS = {
     "classify_endpoint": "classify",
+    "list_agents": "listAgents",
     "consensus_endpoint": "consensus",
     "triage_endpoint": "triage",
     "tree_first_endpoint": "treeFirst",

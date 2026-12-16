@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 Rules for working in this repository. Shared rules for every coding agent live in `AGENTS.md` and
-are imported here; this file adds what is specific to Claude Code.
+are imported here; this file adds repo context and the commands.
 
 @AGENTS.md
 
@@ -54,6 +54,11 @@ sources and checksums), SECURITY.md, `docs/CUSTOM_CLASS_CODES.md` (a future exte
 
 ## Where things go
 
+- The classical (Jev-off) agents: `jev_naics/agents/` (AIMA search framework, the agents; revision 2's flow:
+  `retrieval.py`, `ranker.py`, `coder.py`, run as nodes by `pipeline.py` from `backend/agents/classical/pipeline.yaml`;
+  the problem generator `learning.py`), each specified by a PEAS config in `backend/agents/classical/<agent>/agent.yaml`;
+  design: `docs/CLASSICAL_AGENTS_PEAS.md`; what Jev on and off show: `docs/WHY_PEAS_AND_WHERE_THE_MODEL_GOES.md`.
+- The dense retriever's pinned static embeddings: `jev_naics/vectors.py` (fetched into the git-ignored `backend/models/`).
 - The PEAS spec: `backend/agents/naics/agent.yaml`, loaded by `jev_naics._jev.agent_config`. It
   names questions and actuators; it never restates a threshold.
 - Questions and thresholds: `backend/src/jev_naics/questions.py` only.
@@ -89,6 +94,7 @@ cd backend && ../.venv/Scripts/python -m jev_naics --hybrid-eval --heldout   # p
 cd backend && ../.venv/Scripts/python -m jev_naics --search-eval             # search + Jev pick eval
 cd backend && ../.venv/Scripts/python -m jev_naics --classical-eval          # Jev off: no model, no key, no database
 cd backend && ../.venv/Scripts/python ../experiments/classical/regress.py check   # Jev off regression check (needs .scratch/exionaics)
+cd backend && ../.venv/Scripts/python -m jev_naics.vectors                        # fetch Jev off's pinned static embeddings
 
 .venv/Scripts/python tools/uat.py                  # Chrome UAT against the running compose stack
 

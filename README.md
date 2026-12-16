@@ -24,6 +24,15 @@ free-text output, nothing to parse. Jev cannot invent a code, because it is neve
 cannot choose "none of the above", because that is not an option either: a hold is an actuator that
 code owns.
 
+**What Jev on and Jev off show.** The same agent runs with Jev filling its judgment slot, or with classical agents
+and no model at all, so the difference is what the model adds, measured. Code finds the right answer: it is among
+search's candidates for every dev case with a code. With the same ten candidates, Jev codes 32 of the 33 page
+examples and the classical search agent codes 1, holding 20 whose pick was right; the best classical design codes 26.
+The design gives the safety (a closed list, gates that fail closed, measured bars, code-owned holds); the model gives
+the judgment that makes acting safe. A model makes an agent far more capable inside a slot of a PEAS design; a
+one-shot prompt that replaces the design gives all of that up. The argument and every number:
+[docs/WHY_PEAS_AND_WHERE_THE_MODEL_GOES.md](docs/WHY_PEAS_AND_WHERE_THE_MODEL_GOES.md).
+
 [![Live assist: a vague description gets one fixed tip, a specific one gets a NAICS code, and a cybersecurity firm gets a pick-list between two codes people often confuse](docs/media/live-assist.gif)](docs/media/demo.mp4)
 
 **Live assist:** the description is checked as a broker types. Too general gets one fixed tip on what
@@ -51,7 +60,8 @@ Three methods, one set of gates (see [DESIGN.md](DESIGN.md)):
 | **hybrid** (recommended) | Search first; only when search holds, the tree walk adds its finalists and Jev picks once over both | 1, or about 7 on a fallback |
 | search | Postgres full-text search of the official Census text, then Jev picks among the top 10 | 1 |
 | tree | Jev walks the NAICS tree from the 20 sectors down, keeping the 3 best paths, then picks among the finalists | about 5 |
-| classical (**Jev off**: the expert vote) | No model: search, the Census index, and a best-first tree search each name an industry; code acts when all three agree, or two agree and a learned check (logistic regression over code-computed features) clears its bar. A baseline that shows what Jev adds | 0 |
+| classical (**Jev off**: the panel) | No model: search, the Census index, and a best-first tree search each name an industry; code acts when all three agree, or two agree and a learned check (logistic regression over code-computed features) clears its bar. A baseline that shows what Jev adds | 0 |
+| classical_flow (**Jev off**, revision 2) | No model: four retrievers (search, the Census index, a TF-IDF vector over every industry, and local static embeddings for meaning), fused, ranked by a learned ranker, and a coder that acts on a learned confidence; a comparison run while the panel decides (docs/CLASSICAL_AGENTS_PEAS.md) | 0 |
 | classical_tree, classical_search (**Jev off**) | No model: one classical expert alone, the tree search or search, acting only when its own confidence clears a measured bar; it holds nearly everything, which shows why the vote and Jev matter | 0 |
 
 The API and the page call the tree walk `full` (`mode: "full"`); the library and this README call
@@ -92,6 +102,18 @@ it took, and how few of the tree's 2,126 nodes it expanded (8 for the vet clinic
 Jev's tree walk, so the two can be compared, and it shows where classical search goes wrong too: on a
 cabinet shop it scores Retail above Manufacturing at the first level.
 
+**The flow (Jev off, revision 2), a comparison run.** **Flow · retrieve, rank, code** runs Jev off as
+agents in nodes (`backend/agents/classical/pipeline.yaml`): four retrievers in parallel (search, the
+Census index, every industry's text by TF-IDF cosine, and its meaning by local static embeddings,
+Model2Vec, no model call), fused into one closed list, a learned ranker that gives each candidate a
+P(right), and a coder that acts on its own learned confidence or holds with the ranker's shortlist. Its
+view shows each node as it ran and the ranked candidates with the features that moved them. It codes
+more right answers than the panel (26 against 16 on the 33 examples, with no wrong code; 425 against
+212 label matches on 5,000 company profiles) but codes some descriptions that should be held, so the
+panel still decides Jev off. The agents panel groups the two sets of agents, and **Explain** on the
+strip says what each part of the agent is and why it is code or the swappable slot. Design and every
+number: docs/CLASSICAL_AGENTS_PEAS.md, CALIBRATION.md "Revision 2".
+
 **Classical algorithms doing a model's job.** Jev knows "vet" means veterinary. Jev off learns it
 from the Census text alone: binary search finds the Census words "vet" begins, and the Lesk algorithm
 picks the one whose industries share the description's other words ("small animals" → veterinary,
@@ -117,10 +139,15 @@ descriptions right, one more than Jev's assist, and offers the right code on the
 "Jev off refinements" and "The theme check".
 
 **Jev on, Jev off, and Run all.** Both tabs have a **Jev on / Jev off** toggle that offers only that kind
-of run. On Classify, **Run all** sends one description to all six runs (search + tree fallback, search
-+ Jev pick, and Jev's tree walk; the expert vote, the classical tree walk, and search alone) and lists
-them side by side. Every result carries a badge read from the reply's own count of model calls:
-**"Jev: 5 calls"** or **"No model: 0 calls"**, so you always know whether Jev was used.
+of run. Jev off is a set of classical agents, each specified by its own PEAS config and listed by its
+architecture: the **panel** (utility-based, coordinating the others), the **tree-walk agent** (goal-based:
+uniform-cost search over the NAICS tree), and the **search agent** (simple reflex); Live assist's is the
+**assist agent** (model-based reflex). With Jev off, a **"The classical agents (PEAS)"** panel shows each
+agent's goal, architecture, algorithm, and measure (`GET /v1/agents`), and the strip names the agent that
+decided and its expected utilities. On Classify, **Run all** sends one description to every run (with Jev
+off, only the no-model ones) and lists them side by side; every result carries a badge read from the reply's
+own count of model calls, **"Jev: 5 calls"** or **"No model: 0 calls"**. Design and justification:
+[docs/CLASSICAL_AGENTS_PEAS.md](docs/CLASSICAL_AGENTS_PEAS.md).
 
 **See how the agents navigate:** [docs/HOW_THE_AGENT_NAVIGATES.md](docs/HOW_THE_AGENT_NAVIGATES.md)
 walks through the strip, the tree-search view, the Jev off pipeline, and the HVAC example, with
@@ -255,6 +282,7 @@ Outside Docker, build the search database yourself once `NAICS_DATABASE_URL` is 
 ```
 python -m jev_naics.db_cli build     # migrate, then load
 python -m jev_naics.db_cli verify    # counts, data version, a known query; exit 1 on a problem
+python -m jev_naics.vectors          # the pinned vectors for Jev off's dense retriever (the image does this at build)
 ```
 
 As a library:
@@ -327,17 +355,31 @@ agent architectures survive the arrival of LLMs, with one component swapped.
 
 ## Docs
 
+**How it works**
+- [docs/WHY_PEAS_AND_WHERE_THE_MODEL_GOES.md](docs/WHY_PEAS_AND_WHERE_THE_MODEL_GOES.md): what Jev on and off show about agent design, and where a model belongs
 - [DESIGN.md](DESIGN.md): architecture, methods, gates, failure modes
 - [PEAS.md](PEAS.md): the agent as performance, environment, actuators, sensors
+- [docs/HOW_THE_AGENT_NAVIGATES.md](docs/HOW_THE_AGENT_NAVIGATES.md): the page's pictures of the agent, Jev on and off, Run all
+- [docs/diagrams/](docs/diagrams/README.md): every diagram, with its Mermaid source
+
+**Evidence**
 - [CALIBRATION.md](CALIBRATION.md): every threshold, its value, and how it was measured
-- [DATA.md](DATA.md): the Census sources, checksums, and what is derived from them
+- [experiments/EXPERIMENT.md](experiments/EXPERIMENT.md): every experiment, its method, and what it decided
+- [DATA.md](DATA.md): the Census sources, checksums, the word list, and what is derived from them
+
+**Running it**
 - [db/README.md](db/README.md): building the Postgres database
 - [DEPLOY.md](DEPLOY.md): production on AWS: the images, RDS, every variable, deploy order, rollback
 - [SECURITY.md](SECURITY.md): reporting a vulnerability, keys, what evals may hold, the leak scan
+
+**Contributing**
 - [CONTRIBUTING.md](CONTRIBUTING.md): what is worth sending, and the rules a change has to keep
 - [CHANGELOG.md](CHANGELOG.md): what changed, release by release
-- [experiments/EXPERIMENT.md](experiments/EXPERIMENT.md): every experiment, its method, and what it decided
 - [AGENTS.md](AGENTS.md) / [CLAUDE.md](CLAUDE.md): rules for coding agents working in this repo
+- [NOTICE](NOTICE) and [LICENSE](LICENSE): the MIT licence and what it does not cover
+
+**Specs and future work**
+- [docs/CLASSICAL_AGENTS_PEAS.md](docs/CLASSICAL_AGENTS_PEAS.md): the Jev-off side as classical PEAS agents, designed and measured phase by phase
 - [docs/CUSTOM_CLASS_CODES.md](docs/CUSTOM_CLASS_CODES.md): extending to class codes
 - [docs/specs/2026-09-30-repo-design.md](docs/specs/2026-09-30-repo-design.md): the design for this repo
 

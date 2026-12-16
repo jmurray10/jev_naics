@@ -2,6 +2,57 @@
 
 ## Unreleased
 
+- **Jev off's flow reads meaning: a dense retriever.** `dense_retriever`, the flow's fourth retriever, scores every
+  industry by cosine between local static embeddings (Model2Vec potion-retrieval-32M, MIT, pinned in
+  `jev_naics/vectors.py`; a lookup and an average, no model call). New dependency `model2vec`; the API image fetches
+  the pinned vectors at build (`python -m jev_naics.vectors` for a source checkout; `NAICS_VECTORS_DIR`); missing
+  vectors make the flow hold. The ranker gains `rr_dense` and `rel_dense`; `RANKER_WEIGHTS` and `CODER_WEIGHTS`
+  refitted. Validation: recall@50 0.756 to 0.807, the ranker's pick 0.253 to 0.284; the 33 examples: 26 right and
+  none wrong (was 20 and 1). The coder still codes 5 of dev's must-hold cases, so the panel stays the decider
+  (CALIBRATION.md, "Revision 2, the dense retriever").
+- **Explain, on the page (the learning-UI design, phase L1).** A toggle on "How the agent decided" says what each part
+  of the PEAS agent is, why it is code or the swappable slot, and what each gate prevents; agent cards say what their
+  AIMA architecture means (`frontend/js/glossary.js`).
+- Two lines in CLAUDE.md and backend/AGENTS.md reworded to name no tool.
+- **Spike: local dense vectors for Jev off** (`experiments/classical/vectors.py`; not built into the flow). Model2Vec
+  potion-retrieval-32M as a retriever reaches recall@50 0.806 on validation alone (the three lexical retrievers fused:
+  0.756), and as a ranker feature lifts pick accuracy 0.253 to 0.283 on validation and 0.74 to 0.88 on dev; fastText's
+  averaged word vectors add nothing (docs/CLASSICAL_AGENTS_PEAS.md, "Spike: local dense vectors").
+- **Design for review: the page as a teaching tool** (docs/specs/2026-12-15-learn-ui-design.md): Explain on every
+  strip, a Learn tab (the agent, side by side Jev on and off, lessons from the measurements), and guided examples.
+- **What Jev on and off show, written down.** docs/WHY_PEAS_AND_WHERE_THE_MODEL_GOES.md: the controlled comparison
+  (the same agent, the judgment slot filled by Jev or by classical agents), what the design contributes (a closed
+  list, fail-closed gates, measured bars, a deterministic critic), what the model adds (judgment calibrated enough to
+  act on), and why a model belongs in a slot of a PEAS design rather than a one-shot prompt in place of it. Linked
+  from README, DESIGN (a new principle), and PEAS.
+- **The labelling loop.** `jev_naics.agents.learning.cases_to_label`, the learning agent's problem generator
+  (uncertainty sampling at the coder's bar, spread over sectors), and `experiments/classical/label_batch.py` (make a
+  batch from ExioNAICS tune; apply a person's labels); `coder.py` reads them as gold. Batches and labels stay local.
+- **The page shows the flow (revision 2, phase 4).** A new run, **Flow · retrieve, rank, code**
+  (`classical_flow`), in Run all; its strip shows the ranker's top three and the coder's P(right) and gates, and a
+  "How the flow ranked the candidates" view shows each node and the ranked candidates with their largest features.
+  `GET /v1/agents` adds `group` (`panel` or `flow`); the agents panel shows the two groups. Finalists' `source` may be
+  `ranker`. On the 33 examples the flow is 20 right and 1 wrong (the must-hold case) against the panel's 16 and 0.
+- **Jev off, revision 2, phase 3: the flow, as a comparison run.** `mode: "classical_flow"` (and
+  `method="classical_flow"`) runs revision 2 as nodes from `backend/agents/classical/pipeline.yaml`: the reader, three
+  retrievers in parallel, fusion, the ranker, and the coder (`jev_naics/agents/pipeline.py`, `agents/coder.py`), each
+  node's output checked before the next takes it, failing closed. The response's `classical.flow` carries the trace,
+  each retriever's top five, and the ranked candidates with their largest feature contributions. Five new PEAS
+  configs. The coder acts on a learned confidence (`CODER_WEIGHTS`, `CODER_ACT_PROBABILITY`). Revision 1's panel stays
+  Jev off's decider: the coder beats it on validation (311 label matches against 212) but codes 2 of dev's 20
+  must-hold cases. A codability agent was measured and not adopted (CALIBRATION.md, "Revision 2, phase 3").
+- **Jev off, revision 2, phase 2 (shadow): the ranker.** `jev_naics/agents/ranker.py` orders the closed list by a
+  logistic regression over 16 code-computed features per candidate (`RANKER_WEIGHTS`, fitted on ExioNAICS tune).
+  Pick accuracy on validation 0.253, against revision 1's panel 0.220, the flat classifier 0.194, and the fused
+  order 0.240. Coverage and activity fit were measured and dropped; a sector model trained on company text added
+  0.6 points and was not adopted (CALIBRATION.md, "Revision 2, phase 2"). No decision changes yet.
+- **Jev off, revision 2, phase 1 (shadow): the retrievers.** `jev_naics/agents/retrieval.py` adds four retrievers
+  beside search (Census index entries over every industry, a Naive Bayes classifier trained on the Census text, a
+  TF-IDF vector retriever over every industry, and a beam search down the tree) and reciprocal rank fusion. The
+  closed list (search + index + vector, 50 long) holds the gold code on 76.3% of ExioNAICS tune and 75.6% of
+  validation, against search's 53.5% and 55.3%. The beam was measured and rejected; the classifier becomes a
+  ranker feature (docs/CLASSICAL_AGENTS_PEAS.md; CALIBRATION.md, "Revision 2, phase 1"). New constants
+  `RETRIEVAL_*` in questions.py. No decision, response, or page changes yet.
 - **Jev off** (`method="classical"`, `mode: "classical"`, the page's "Jev off" button): the same PEAS agent with
   the action-selection slot filled by classical code and no model. Three deterministic experts (search's top
   result, Census index-entry coverage, a uniform-cost search down the NAICS tree) and a unanimous vote, with a
@@ -61,6 +112,15 @@
   by side, `frontend/js/runs.js`); every result badged "Jev: N calls" or "No model: 0 calls" from the reply itself.
   Run all follows the toggle (Jev off never calls Jev); a hold shows its pick, and a picked example adds a "vs answer"
   column.
+- **Jev off as classical PEAS agents (phase 1 of docs/CLASSICAL_AGENTS_PEAS.md):** `jev_naics/agents/` (AIMA's search
+  framework; the search agent, simple reflex; the index agent, model-based reflex; the tree-walk agent, goal-based,
+  uniform-cost search over `NaicsTreeProblem`; the panel, utility-based multi-agent coordinator; the assist agent) and
+  a PEAS config per agent in `backend/agents/classical/`. Every decision identical to before on 8,108 descriptions.
+- **The agents on the page and the API (phase 4 of docs/CLASSICAL_AGENTS_PEAS.md):** Jev-off runs are labelled as
+  their agents (panel · utility, tree-walk agent · goal-based, search agent · simple reflex; assist agent ·
+  model-based reflex); a "The classical agents (PEAS)" panel from the new `GET /v1/agents`; each response's
+  `classical.agent` and the panel's `expected_utility`; the strip names the deciding agent. The API image now copies
+  `backend/agents/`.
 - **Docs and pictures:** docs/HOW_THE_AGENT_NAVIGATES.md (the strip, the tree-search view, the Jev off pipeline,
   the HVAC example, the algorithms and their sources); diagrams 07-jev-off-method and 08-how-agents-navigate;
   screenshots in docs/media/jev-off-*.png.

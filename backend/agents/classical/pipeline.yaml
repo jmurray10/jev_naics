@@ -1,0 +1,17 @@
+# backend/agents/classical/pipeline.yaml: the Jev-off flow, revision 2 (docs/CLASSICAL_AGENTS_PEAS.md, section 5).
+# An orchestration config (AI agents notes, concept 07 and 09): it names the nodes in order and references each
+# agent's own directory; it contains no agent. Loaded and checked by jev_naics.agents.pipeline.
+system:
+  name: "jev-off"
+  pattern: "workflow"            # a sequential pipeline; one stage runs its agents in parallel
+  nodes:
+    - {name: "reader", kind: "sensor"}                       # readings, the theme, the specific words
+    - {name: "retrieve", kind: "parallel", agents: ["search_retriever", "index_retriever", "vector_retriever",
+                                                          "dense_retriever"]}
+    - {name: "fusion", kind: "component"}                    # reciprocal rank fusion: the closed candidate list
+    - {name: "ranker", kind: "agent", agent: "ranker"}       # P(right) per candidate
+    - {name: "coder", kind: "agent", agent: "coder"}         # act on the best candidate, or hold
+  orchestration:
+    type: "sequential"
+    validation_between_nodes: true   # each node's output is checked before the next node takes it
+    on_error: "hold"                 # gates fail closed

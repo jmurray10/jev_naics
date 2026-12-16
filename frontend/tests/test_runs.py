@@ -22,11 +22,11 @@ def call(name, *args):
     return json.loads(out.stdout)
 
 
-def test_the_runs_are_three_with_jev_and_three_without() -> None:
+def test_the_runs_are_three_with_jev_and_four_without() -> None:
     runs = call("RUNS")
     assert [(r["mode"], r["jev"]) for r in runs] == [
-        ("hybrid", True), ("search", True), ("full", True),
-        ("classical", False), ("classical_tree", False), ("classical_search", False)]
+        ("hybrid", True), ("search", True), ("full", True), ("classical", False), ("classical_flow", False),
+        ("classical_tree", False), ("classical_search", False)]
     assert all(call("isClassical", r["mode"]) == (not r["jev"]) for r in runs)
 
 
@@ -53,8 +53,9 @@ def test_the_summary_says_how_many_agree_and_whether_a_model_was_needed() -> Non
 
 
 def test_run_all_follows_the_jev_toggle_so_jev_off_never_calls_jev() -> None:
-    assert [r["mode"] for r in call("runsFor", "off")] == ["classical", "classical_tree", "classical_search"]
-    assert [r["mode"] for r in call("runsFor", "on")] == [r["mode"] for r in call("RUNS")]  # all six, to compare
+    assert [r["mode"] for r in call("runsFor", "off")] == ["classical", "classical_flow", "classical_tree",
+                                                           "classical_search"]
+    assert [r["mode"] for r in call("runsFor", "on")] == [r["mode"] for r in call("RUNS")]  # all seven, to compare
 
 
 def test_a_hold_shows_what_the_run_had_picked() -> None:

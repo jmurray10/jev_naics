@@ -1,0 +1,22 @@
+# backend/agents/classical/coder/agent.yaml: the coder (revision 2), Jev off's decision. Spec: docs/CLASSICAL_AGENTS_PEAS.md.
+agent:
+  name: "coder"
+  goal: "Act on the ranker's best candidate only when acting is worth more than holding; otherwise hold with a shortlist."
+  architecture: "utility"   # maximum expected utility with a reject option
+  performance:
+    metrics: ["right codes", "no wrong code on the dev sets", "correct holds", "label matches on the ExioNAICS validation split"]
+    eval: "../../../../experiments/classical/regress.py"
+  environment:
+    type: "partially-observable, stochastic, episodic, static, discrete, single-agent"
+    source: "the ranker's list; how specific the description is"
+  sensors:
+    - {name: "ranked", type: "codes with P(right)", from: "the ranker"}
+    - {name: "specific_words", type: "count", from: "the reader"}
+  actuators:
+    - {name: "emit_naics_code", type: "deterministic", argument: "the best candidate, when its P(right) reaches the bar"}
+    - {name: "hold", type: "escalation", owner: "code", argument: "with the best candidate and the next ones as a shortlist"}
+  judgment:
+    component: "action-selection"
+    decider: "classical"
+    algorithm: "a confidence model (logistic regression over the top pick's evidence) and a reject option; maximum expected utility (AIMA 16)"
+    thresholds: ["CODER_ACT_PROBABILITY", "CODER_WEIGHTS", "CLASSICAL_MIN_SPECIFIC_WORDS"]

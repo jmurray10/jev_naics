@@ -1,0 +1,20 @@
+# backend/agents/classical/search_retriever/agent.yaml: a retriever (revision 2). Spec: docs/CLASSICAL_AGENTS_PEAS.md.
+agent:
+  name: "search_retriever"
+  goal: "Put the correct industry in the candidates, from its official text."
+  architecture: "simple-reflex"   # the percept (the read text) alone decides its list
+  performance:
+    metrics: ["recall@K of its list", "MRR"]
+    eval: "../../../../experiments/classical/retrieval.py"
+  environment:
+    type: "partially-observable, stochastic, episodic, static, discrete, single-agent"
+    source: "the Postgres full-text index of every industry's Census text (spelling, modern terms)"
+  sensors:
+    - {name: "read_description", type: "text", from: "the reader"}
+  actuators:
+    - {name: "propose_list", type: "deterministic", argument: "up to SEARCH_K industries, by full-text rank"}
+  judgment:
+    component: "retrieval"
+    decider: "classical"
+    algorithm: "full-text retrieval, IDF-weighted ranking (Postgres ts_rank)"
+    thresholds: ["SEARCH_K"]
