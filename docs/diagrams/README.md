@@ -14,6 +14,8 @@ everything else is code.
 | [06-one-description-end-to-end](06-one-description-end-to-end.png) | For non-technical readers: one real description (the retail bakery) followed from typing to answer, with the actual numbers at each step. Yellow is the person, green is code and the database, blue dashed is Jev. |
 | [07-jev-off-method](07-jev-off-method.png) | Jev off, no model: reading abbreviations, three experts, the unanimous vote, the theme check, the exclusion veto, and Live assist's pick-lists. Green is classical code, amber a hold. |
 | [08-how-agents-navigate](08-how-agents-navigate.png) | The same PEAS agent with one swappable slot: Jev's tree walk (dashed, model calls) or three classical experts and a uniform-cost search (0 calls). Walkthrough: [../HOW_THE_AGENT_NAVIGATES.md](../HOW_THE_AGENT_NAVIGATES.md) |
+| [09-every-run-one-agent](09-every-run-one-agent.png) | Every run on the page is the same PEAS agent: Jev on's three runs (dashed, a decision model in the slot) and Jev off's four (the panel, the flow, and two single agents; no model), with what each side scores on the 33 examples. The argument: [../WHY_PEAS_AND_WHERE_THE_MODEL_GOES.md](../WHY_PEAS_AND_WHERE_THE_MODEL_GOES.md) |
+| [10-jev-off-flow](10-jev-off-flow.png) | Jev off's flow (revision 2) as agents in nodes: the reader, four retrievers in parallel (one dense, by static embeddings), fusion, the ranker, the coder; and the offline learning agent (problem generator, a person's labels, refit, critic). Design: [../CLASSICAL_AGENTS_PEAS.md](../CLASSICAL_AGENTS_PEAS.md) |
 
 ## Re-rendering
 

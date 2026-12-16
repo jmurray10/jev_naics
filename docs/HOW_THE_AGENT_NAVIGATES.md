@@ -26,6 +26,8 @@ the agent's safety comes from its design, and a model is one way, not the only w
 
 ## Jev on or off, and Run all
 
+![Every run is the same PEAS agent: Jev on's three runs and Jev off's four, each filling the one slot](diagrams/09-every-run-one-agent.png)
+
 Both tabs have a **Jev on / Jev off** toggle; it offers only the runs of that kind. With Jev off, every run is a
 classical agent with its own PEAS spec (`backend/agents/classical/`), labelled by its architecture: on Classify the
 **panel · utility** (it consults the search, index, and tree-walk agents, then acts when they agree or the expected
@@ -70,6 +72,8 @@ or the one swappable slot, and to each gate the failure it prevents ("a service 
 guess"). The agents panel gives each agent's AIMA architecture in a sentence. The words are fixed copy
 (`frontend/js/glossary.js`); the numbers on the strip are still only the response's own.
 
+![How the agent decided, with Explain on: the flow coding a long-haul truckload description, each box with what it is and why, each gate with the failure it prevents](media/jev-off-flow-explain.png)
+
 ## The flow (Jev off, revision 2): agents as nodes
 
 **Flow · retrieve, rank, code** (`mode: "classical_flow"`) runs Jev off as a cooperative pipeline of agents, each
@@ -81,6 +85,21 @@ second view, **How the flow ranked the candidates**, lists each node with its ti
 the features that moved each. On the 33 examples it codes 26 right and none wrong (the panel 16, Jev 32). It is a
 comparison run: it still codes some descriptions that should be held, so the panel decides Jev off
 (docs/CLASSICAL_AGENTS_PEAS.md; CALIBRATION.md, "Revision 2, the dense retriever").
+
+![The flow as agents in nodes, and the learning agent that improves it](diagrams/10-jev-off-flow.png)
+
+![How the flow ranked the candidates: each node with its time, then the candidates by P(right), with the features that moved each](media/jev-off-flow-ranking.png)
+
+Run all with Jev off, on the same description: the three revision 1 runs found the right code and held it (the
+panel and the tree-walk agent on a Census exclusion that word overlap misreads, the search agent on a score margin);
+the flow coded it.
+
+![Run all with Jev off: four no-model runs side by side](media/jev-off-run-all.png)
+
+The agents panel shows every classical agent's PEAS spec, in two groups: revision 1 (the panel decides) and the
+flow's nodes.
+
+![The classical agents panel: revision 1's agents and the flow's, each with its goal, architecture, algorithm, and measure](media/jev-off-agents-panel.png)
 
 ## Visual 2: how the tree search navigated (Jev off)
 

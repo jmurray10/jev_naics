@@ -142,6 +142,10 @@ panel stays as a third run for comparison.
 
 ## 5. How they work together
 
+![The flow as built: the reader, four retrievers in parallel (the fourth dense, added after the vectors spike), fusion, the ranker, the coder, and the offline learning agent](diagrams/10-jev-off-flow.png)
+
+The design as first written (three lexical retrievers and the classifier; the build changed it, section 8):
+
 ```
 description -> reader (sensor: readings, theme, specific words, boilerplate dropped)
                  |

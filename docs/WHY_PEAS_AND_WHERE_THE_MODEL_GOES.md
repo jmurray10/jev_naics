@@ -7,6 +7,8 @@ search, a learned ranker, a utility-based coder, with no model at all. Whatever 
 model adds; whatever they share is what the design gives. Every number below is measured in this repo (CALIBRATION.md
 has each one and how it was run).
 
+![Every run is the same PEAS agent: Jev on's three runs and Jev off's four, each filling the one slot](diagrams/09-every-run-one-agent.png)
+
 ## What the experiment shows
 
 **1. Finding the answer is the design's job, and the design does it.** On the dev sets the correct code is among

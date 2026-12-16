@@ -1,0 +1,31 @@
+flowchart LR
+    subgraph AGENT["One PEAS agent (code): the same sensors, closed list, gates, and actuators in every run"]
+        direction LR
+        ENV["Environment<br/>the broker's description"] --> SEN["Sensors (code)<br/>search, spelling, modern terms,<br/>Census index, the tree"]
+        SEN --> DEC{{"Decide<br/>the one swappable slot"}}
+        DEC --> GAT["Gates (code)<br/>fail closed"]
+        GAT --> ACT["Actuator (code)<br/>act with a real code,<br/>or hold for a person"]
+    end
+    subgraph ON["Jev on: a decision model fills the slot"]
+        direction TB
+        H["Search + tree fallback<br/>(hybrid, the default)"]
+        S["Search + Jev pick"]
+        T["Tree walk (Jev)"]
+    end
+    subgraph OFF["Jev off: classical agents fill it, no model"]
+        direction TB
+        P["Panel · utility<br/>three experts vote<br/>(Jev off's decider)"]
+        F["Flow · retrieve, rank, code<br/>agents as nodes<br/>(comparison run)"]
+        TW["Tree-walk agent · goal-based<br/>alone"]
+        SA["Search agent · simple reflex<br/>alone"]
+    end
+    DEC -.-> ON
+    DEC --> OFF
+    ON -.- R1["33 examples: Jev 32 right, 0 wrong"]
+    OFF --- R2["33 examples: flow 26, panel 16, 0 wrong;<br/>the classical runs hold what they cannot trust"]
+    classDef model stroke-dasharray: 5 5,fill:#e8ecfd,stroke:#2f4bd8
+    classDef classical fill:#e3f4ea,stroke:#17784a
+    classDef note fill:#fff8e1,stroke:#b08900
+    class H,S,T model
+    class P,F,TW,SA classical
+    class R1,R2 note

@@ -132,7 +132,11 @@ shows the specs in a panel, in two groups: revision 1 (the panel, Jev off's deci
 response's `classical.flow` carries each node's trace and the ranked candidates). The flow's fourth retriever reads
 meaning with local static embeddings (Model2Vec, pinned in `jev_naics/vectors.py`, fetched into the image at build):
 a lookup table and an average, no model call; missing vectors make the flow hold, never skip the retriever. The
-strip's **Explain** toggle says what each part of the agent is (`frontend/js/glossary.js`). Design:
+strip's **Explain** toggle says what each part of the agent is (`frontend/js/glossary.js`).
+
+![Every run is the same PEAS agent, with Jev or classical agents in the decision slot](docs/diagrams/09-every-run-one-agent.png)
+
+![Jev off's flow: agents as nodes](docs/diagrams/10-jev-off-flow.png) Design:
 docs/CLASSICAL_AGENTS_PEAS.md.
 
 **Single-expert runs and Run all.** `classical_tree` and `classical_search` run one classical expert alone, each
