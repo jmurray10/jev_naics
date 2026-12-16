@@ -1,8 +1,11 @@
 # The page as a teaching tool: PEAS, AI agents, and where a model belongs (design for review)
 
 **Status: approved 2026-12-15 with the recommendations (a third tab; the panel by default in the side-by-side view,
-with a switch to the flow; typed text shows the Jev side as needing a key). Phase L1 (the glossary and Explain on
-the strip and the agent cards) is built; L2 to L4 are next.**
+with a switch to the flow; typed text shows the Jev side as needing a key). All four phases are built: L1 (the
+glossary, Explain on the strip and the agent cards), L2 and L3 (the Learn tab: the agent, side by side, the lessons,
+the guided examples; `frontend/js/learn.js`, `learn-view.js`), and L4 (docs/HOW_THE_AGENT_NAVIGATES.md, "The Learn
+tab", and the README). One change from the plan: guided step 5 is the generic "We help businesses" page example (a
+correct hold) rather than a mixed business, which has no recorded Jev answer.**
 
 ## Goal
 

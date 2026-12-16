@@ -1,4 +1,5 @@
 import { initAssist } from "./assist.js";
+import { initLearn } from "./learn-view.js";
 import { agentFlow, flowRanking, renderFlow, renderFlowRanking, renderTreeSearch } from "./flow.js";
 import { agentCard, agentGroups } from "./agents.js";
 import { finalistsHeading } from "./labels.js";
@@ -489,7 +490,7 @@ $("example").addEventListener("change", () => {
   gold.textContent = ex.expect_hold ? "Gold answer: hold (too vague)." : `Gold answer: ${ex.expect_code}.`;
 });
 
-// Two tabs: Classify (every method so far) and Live assist. Switching keeps each tab's state.
+// Three tabs: Classify (every method so far), Live assist, and Learn. Switching keeps each tab's state.
 for (const tab of document.querySelectorAll('[role="tab"]')) {
   tab.addEventListener("click", () => {
     for (const t of document.querySelectorAll('[role="tab"]')) {
@@ -498,6 +499,7 @@ for (const tab of document.querySelectorAll('[role="tab"]')) {
       $(t.getAttribute("aria-controls")).hidden = !on;
     }
     if (tab.dataset.tab === "assist") $("assistText").focus();
+    if (tab.dataset.tab === "learn") initLearn();
   });
 }
 initAssist();

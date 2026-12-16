@@ -35,6 +35,13 @@ one-shot prompt that replaces the design gives all of that up. The argument and 
 
 ![Every run is the same PEAS agent: Jev on's three runs put a decision model in the one swappable slot; Jev off's four put classical agents there, with no model](docs/diagrams/09-every-run-one-agent.png)
 
+**The Learn tab** teaches it on the page: the PEAS agent part by part, the five AI agent architectures with the
+agents here that use them, one description run side by side through Jev on and Jev off with the difference computed
+from the two responses, five guided examples, and the measured lessons
+([docs/HOW_THE_AGENT_NAVIGATES.md](docs/HOW_THE_AGENT_NAVIGATES.md#the-learn-tab-the-same-agent-two-ways-to-decide)).
+
+![The Learn tab, side by side: Jev codes the long-haul truckload industry; the classical flow ranks local trucking first and its own gate holds it](docs/media/learn-side-by-side.png)
+
 [![Live assist: a vague description gets one fixed tip, a specific one gets a NAICS code, and a cybersecurity firm gets a pick-list between two codes people often confuse](docs/media/live-assist.gif)](docs/media/demo.mp4)
 
 **Live assist:** the description is checked as a broker types. Too general gets one fixed tip on what

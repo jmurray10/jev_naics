@@ -92,6 +92,11 @@ NAICS code." That gives up, at once, everything listed above:
 The model is the agent's best component when the agent is designed around it, and a liability when it replaces the
 design.
 
+## See it on the page
+
+The page's **Learn** tab runs this comparison live: one description through Jev on and Jev off, the two strips side by
+side, and the difference computed from the two responses (docs/HOW_THE_AGENT_NAVIGATES.md, "The Learn tab").
+
 ## Where this goes next
 
 The classical side improves the classical way: a person labels the cases the coder is least sure of (the learning

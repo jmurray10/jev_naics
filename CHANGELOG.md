@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **The Learn tab.** A third tab teaches PEAS, the AI agent architectures, and what a model adds without replacing the
+  design. It shows the agent part by part (what each is, why it is code or the slot, where it is in the code), the five
+  architectures with the agents here that use them, and one description side by side through Jev on and Jev off (the
+  panel or the flow), with the difference computed from the two responses. Five guided examples and six measured
+  lessons, each checked by a test against the doc it cites (`frontend/js/learn.js`, `learn-view.js`;
+  docs/specs/2026-12-15-learn-ui-design.md, phases L2 to L4).
 - **Jev off's flow reads meaning: a dense retriever.** `dense_retriever`, the flow's fourth retriever, scores every
   industry by cosine between local static embeddings (Model2Vec potion-retrieval-32M, MIT, pinned in
   `jev_naics/vectors.py`; a lookup and an average, no model call). New dependency `model2vec`; the API image fetches

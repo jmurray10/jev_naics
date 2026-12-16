@@ -28,6 +28,7 @@
     <div class="tabs" role="tablist" aria-label="Mode">
       <button role="tab" id="tabClassifyBtn" aria-selected="true" aria-controls="tabClassify" data-tab="classify">Classify</button>
       <button role="tab" id="tabAssistBtn" aria-selected="false" aria-controls="tabAssist" data-tab="assist">Live assist</button>
+      <button role="tab" id="tabLearnBtn" aria-selected="false" aria-controls="tabLearn" data-tab="learn">Learn</button>
     </div>
 
     <div class="tab-panel" id="tabClassify" role="tabpanel" aria-labelledby="tabClassifyBtn">
@@ -178,6 +179,54 @@
         </details>
       </section>
       <section class="card final" id="assistFinal" hidden></section>
+    </div>
+    <div class="tab-panel" id="tabLearn" role="tabpanel" aria-labelledby="tabLearnBtn" hidden>
+      <section class="card">
+        <h2>How AI agents work, and what a model adds</h2>
+        <p class="small">Every run on this page is one <b>PEAS agent</b> written in code: it perceives (sensors), decides,
+          checks its decision (gates), and acts or holds (actuator). One part, <b>Decide</b>, can be filled by a decision
+          model (Jev) or by classical agents with no model. Comparing the two shows what each contributes: the design
+          finds the answer and keeps the agent safe; the model adds the judgment that makes acting safe. A model makes an
+          agent far more capable inside the design. It should not replace the design with a one-shot prompt.</p>
+      </section>
+
+      <section class="card">
+        <h2>1. The agent</h2>
+        <p class="muted small">Click a part of the PEAS agent: what it is, why it is code or the swappable slot, where it
+          lives in the code, and what it did on the last side-by-side run.</p>
+        <div class="learn-parts" id="learnParts" role="group" aria-label="The parts of the PEAS agent"></div>
+        <div class="learn-part-box" id="learnPart"></div>
+        <h3>The five AI agent architectures, each with the agents here that use it</h3>
+        <div class="learn-archs" id="learnArchs"></div>
+      </section>
+
+      <section class="card">
+        <h2>2. Side by side: the same agent, two ways to decide</h2>
+        <p class="muted small">Guided steps (each a page example with a recorded Jev answer), or pick any example, or
+          type your own (Jev's side then needs a key).</p>
+        <div class="learn-steps" id="learnSteps" role="group" aria-label="Guided steps"></div>
+        <p class="small learn-teaches" id="learnTeaches"></p>
+        <div class="row">
+          <select id="learnExample" aria-label="Example"></select>
+          <div class="seg" id="learnOffSeg" role="radiogroup" aria-label="Jev off side">
+            <button role="radio" aria-checked="true" data-off="panel" title="Jev off's decider: three classical experts vote">Jev off: the panel</button>
+            <button role="radio" aria-checked="false" data-off="flow" title="The comparison run: retrievers, a ranker, a coder">Jev off: the flow</button>
+          </div>
+          <label class="small"><input type="checkbox" id="learnExplain"> Explain</label>
+          <button class="primary" id="learnRun">Run both</button>
+        </div>
+        <textarea id="learnText" rows="3" aria-label="Description of operations" placeholder="A description of operations"></textarea>
+        <ul class="learn-compare" id="learnCompare"></ul>
+        <div class="learn-sides">
+          <div><h3 id="learnTitleOn">Jev on</h3><ol id="learnFlowOn" class="flow flow-stacked"></ol></div>
+          <div><h3 id="learnTitleOff">Jev off</h3><ol id="learnFlowOff" class="flow flow-stacked"></ol></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>3. What the measurements show</h2>
+        <div class="learn-lessons" id="learnLessons"></div>
+      </section>
     </div>
   </main>
 
