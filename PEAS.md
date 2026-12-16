@@ -136,6 +136,10 @@ mode `classical_flow` while the panel still decides. Why each architecture, why 
 justification: [docs/CLASSICAL_AGENTS_PEAS.md](docs/CLASSICAL_AGENTS_PEAS.md). What the comparison shows about the
 design and the model: [docs/WHY_PEAS_AND_WHERE_THE_MODEL_GOES.md](docs/WHY_PEAS_AND_WHERE_THE_MODEL_GOES.md).
 
+![Every run on the page is this one agent, with Jev or classical agents in the decision slot](docs/diagrams/09-every-run-one-agent.png)
+
+![Jev off's flow: agents as nodes, each with its own PEAS spec](docs/diagrams/10-jev-off-flow.png)
+
 ## What Jev is never offered
 
 Codes outside the candidate list, a "hold" or "none" option, or free text. Every Choice is built from

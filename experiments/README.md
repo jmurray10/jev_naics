@@ -9,7 +9,9 @@ controlled, so the history of a decision stays with the code that made it.
 experiments/
   README.md                 this file: conventions and the index
   EXPERIMENT.md             the running log: every experiment, its method, its result, and what it decided
-  <name>/                   one folder per line of work (refine/, ...)
+  <name>/                   one folder per line of work (refine/, classical/, ...)
+  classical/                Jev off: the loss funnel, retrieval, ranker, coder, codability, vectors, the labelling
+                            batch, and the regression harness (regress.py; baseline.json is aggregates only)
     spike.py                the harness, if any (no data inside)
     runs/<RUN-ID>.json      a run's summary: synthetic descriptions only
 ```
