@@ -6,6 +6,7 @@ Every number in the screenshots is real output from the running app (`docker com
 buttons); nothing here is a mock-up.
 
 - [The one idea](#the-one-idea-the-same-agent-one-swappable-slot)
+- [The Learn tab](#the-learn-tab-the-same-agent-two-ways-to-decide)
 - [Visual 1: how the agent decided](#visual-1-how-the-agent-decided-both-tabs)
 - [Visual 2: how the tree search navigated](#visual-2-how-the-tree-search-navigated-jev-off)
 - [The Jev off pipeline](#the-jev-off-pipeline-start-to-finish)
@@ -23,6 +24,29 @@ answer fit) and the actuators (act with a code, or hold for a person). One compo
 closed list of real industries that code built. With Jev on, Jev fills it. With **Jev off**, three classical
 experts vote instead, and no model runs at all. Everything else is the same code either way, which is the point:
 the agent's safety comes from its design, and a model is one way, not the only way, to fill the decision.
+
+## The Learn tab: the same agent, two ways to decide
+
+The page's third tab teaches what the rest of the page shows. Everything on it is computed from real responses or
+taken from the measurements, with no mock-ups.
+
+1. **The agent.** The PEAS parts as buttons. Each says what the part is, why it is code or the one swappable slot,
+   where it lives in the code, and what it did on the last side-by-side run. Below, the five AI agent architectures
+   (simple reflex, model-based reflex, goal-based, utility-based, learning), each with the real agents here that use
+   it, from revision 1 and from the flow.
+2. **Side by side.** One description runs twice, through Jev on (Search + Jev pick) and through Jev off (the panel,
+   or the flow), drawn as two strips. Lines computed from the two responses say whether both decided over the same
+   candidates, who acted, and, on a page example, who was right. Five guided steps each teach one thing: the loop
+   end to end, siblings, what a business does against what it handles, modern words and software sold to an
+   industry, and holding as an answer. Typed text runs too; Jev's side then needs the API to have a key.
+3. **What the measurements show.** Six lesson cards, each a claim with its numbers and the doc they come from (a test
+   checks every number against that doc).
+
+![The Learn tab's side by side: a long-haul trucking example; Jev codes 484121, the flow ranks 484110 first and its own gate holds it](media/learn-side-by-side.png)
+
+| The agent, and the five architectures | What the measurements show |
+|---|---|
+| ![The PEAS parts as buttons, the Decide slot explained, and the five architectures with their agents](media/learn-the-agent.png) | ![Six lesson cards, each a measured claim and its source](media/learn-lessons.png) |
 
 ## Jev on or off, and Run all
 

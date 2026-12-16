@@ -53,6 +53,14 @@ the status and every word of the tip.
 from `backend/transcripts/`. Re-record any of them with `tools/record_demo.py` (`--videos all` writes the
 clips, their GIFs, and the full video; copy them into `docs/media/`).*
 
+
+**The Learn tab** teaches it on the page: the PEAS agent part by part, the five AI agent architectures with the
+agents here that use them, one description run side by side through Jev on and Jev off with the difference computed
+from the two responses, five guided examples, and the measured lessons
+([docs/HOW_THE_AGENT_NAVIGATES.md](docs/HOW_THE_AGENT_NAVIGATES.md#the-learn-tab-the-same-agent-two-ways-to-decide)).
+
+![The Learn tab, side by side: Jev codes the long-haul truckload industry; the classical flow ranks local trucking first and its own gate holds it](docs/media/learn-side-by-side.png)
+
 ## How it classifies
 
 Three methods, one set of gates (see [DESIGN.md](DESIGN.md)):
